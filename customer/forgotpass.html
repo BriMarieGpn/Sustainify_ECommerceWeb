@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sustainify – Forgot Password</title>
+
+<style>
+    /* VARIABLES */
+    :root {
+        --green: #4a6f12;
+        --light: #e8f3d9;
+        --gray: #d9d9d9; /* Default button/placeholder color */
+        --card-bg: #e6e7d4; 
+        --btn-color: #84a633; /* Primary action button color */
+        --input-border: #c8caab;
+        --footer-bg: #ebe8ca;
+    }
+
+    /* BASE STYLES */
+    * {
+        color: #4a6f12 !important; 
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #ffffff;
+    }
+
+    /* --- HEADER STYLES --- */
+    header {
+        width: 100%;
+        padding: 15px 40px;
+        background: var(--footer-bg); 
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .left-head {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        font-weight: bold;
+        font-size: 30px;
+    }
+
+    .left-head img {
+        width: 85px;
+        height: 100px;
+        object-fit: contain;
+    }
+
+    .right-head {
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+    
+    /* --- PAGE LAYOUT (Main Content) --- */
+    .page-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 100px; 
+        padding: 50px 0;
+    }
+    
+    .big-image-area {
+        width: 400px; 
+    }
+
+    .big-image {
+        width: 400px;
+        height: 350px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+    }
+
+    .big-image img {
+        width: 85%;
+        height: 85%;
+        object-fit: contain;
+        opacity: 0.8;
+    }
+
+    .tagline-area {
+        text-align: center;
+        width: 400px;
+        margin-top: 20px;
+        font-size: 18px;
+        line-height: 26px;
+    }
+
+    /* FORGOT PASSWORD CARD */
+    .forgot-password-box {
+        width: 500px; 
+        background: var(--card-bg); 
+        padding: 40px 60px 50px; 
+        border-radius: 10px;
+        border: 1px solid #c8caab;
+        box-shadow: 0px 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .forgot-password-box h2 {
+        text-align: center;
+        font-size: 24px; 
+        margin-bottom: 20px;
+    }
+    
+    .forgot-password-box p {
+        text-align: center;
+        font-size: 14px;
+        margin-bottom: 30px;
+        line-height: 1.5;
+    }
+    
+    /* --- FORM INPUT FIELD STYLING --- */
+    .form-field-wrapper {
+        margin-bottom: 25px;
+    }
+    
+    /* Input Style: Rectangular Box */
+    input[type="text"],
+    input[type="email"] {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #c8caab;
+        background: white;
+        border-radius: 4px;
+        color: black !important;
+        outline: none;
+        font-size: 16px;
+    }
+    
+    /* RESET PASSWORD BUTTON */
+    .btn {
+        width: 100%;
+        margin-top: 5px;
+        padding: 12px;
+        background: var(--gray); 
+        color: var(--green) !important;
+        opacity: 0.8;
+        border: none;
+        border-radius: 4px; 
+        cursor: pointer;
+        font-size: 17px;
+        font-weight: bold;
+    }
+    
+    .btn.primary {
+        /* Primary color for the main Reset Password button */
+        background: var(--btn-color); 
+        color: white !important; 
+        opacity: 1;
+    }
+
+    .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+    
+    /* BACK TO LOGIN LINK */
+    .back-to-login {
+        text-align: center;
+        margin-top: 25px;
+        font-size: 14px;
+    }
+
+    /* Error message styling */
+    .error-message {
+        color: #d32f2f !important;
+        font-size: 13px;
+        margin-top: 5px;
+        display: none;
+    }
+    
+    /* Success message styling */
+    .success-message {
+        background-color: #e8f5e9;
+        color: #2e7d32 !important;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        display: none;
+    }
+
+    /* Loading spinner */
+    .spinner {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 2px solid #ffffff;
+        border-radius: 50%;
+        border-top-color: transparent;
+        animation: spin 0.8s linear infinite;
+        margin-right: 8px;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    /* --- FOOTER STYLES --- */
+    footer {
+        background: var(--footer-bg); 
+        padding: 40px 40px 20px 40px;
+        margin-top: 70px;
+        border-top: none;
+        color: #4a6f12;
+        font-size: 14px;
+        font-weight: 400;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 10px;
+        align-items: flex-start;
+    }
+
+    footer > div.footer-section {
+        width: 23%;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    footer > div.footer-section.follow-us {
+        margin-left: auto;
+    }
+
+    footer h3 {
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    footer ul {
+        list-style-type: none;
+        padding-left: 0;
+        margin: 0;
+    }
+
+    footer ul li {
+        margin: 5px 0;
+        font-weight: 400;
+        cursor: pointer;
+    }
+
+    .payment-logos {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        grid-template-rows: repeat(3, auto);
+        gap: 8px 40px;
+        justify-content: start;
+        align-items: center;
+    }
+
+    .payment-logos img {
+        height: 115px;
+        width: auto;
+        object-fit: contain;
+        cursor: pointer;
+        filter: none;
+    }
+
+    .footer-separator {
+        border-top: 1px solid #4a6f12;
+        margin: 15px 0 10px 0;
+        width: 100%;
+        opacity: 0.6;
+    }
+
+    footer p.copyright {
+        text-align: left;
+        font-size: 13px;
+        margin: 0;
+        color: #4a6f12;
+        opacity: 0.8;
+        font-weight: 400;
+        width: 100%;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="left-head">
+        <img src="logo.png" alt="Logo">
+        <span>Sustainify</span>
+    </div>
+
+    <div class="right-head">
+        <span>Start Selling&nbsp;&nbsp;|&nbsp;&nbsp;Follow Us On</span> 
+    </div>
+</header>
+
+<div class="page-container">
+
+    <div class="big-image-area">
+        <div class="big-image">
+            <img src="logo.png" alt="Placeholder Logo">
+        </div>
+        <p class="tagline-area">Shop smart, live green. Every cart<br>makes a difference.</p>
+    </div>
+
+    <div class="forgot-password-box">
+        <h2>Forgot Password</h2>
+        <p>Enter your email address and we'll send you instructions to reset your password.</p>
+        
+        <form id="forgotPasswordForm" action="forgot_password.php" method="post">
+            <div class="success-message" id="successMessage">
+                If an account with this email exists, you will receive password reset instructions shortly.
+            </div>
+            
+            <div class="form-field-wrapper">
+                <input type="email" name="email" id="emailInput" placeholder="Enter your email address" required>
+                <div class="error-message" id="emailError"></div>
+            </div>
+
+            <button type="submit" class="btn primary" id="resetButton">Reset Password</button>
+            
+            <p class="back-to-login">
+                Remember your password? <a href="Login.html">Back to Log In</a>
+            </p>
+        </form>
+    </div>
+
+</div>
+
+<footer>
+    <div class="footer-section">
+        <h3>Customer Service</h3>
+        <ul>
+            <li>Addresses</li>
+            <li>Payment Methods</li>
+            <li>Sustainify Coins</li>
+            <li>Return & Refund</li>
+        </ul>
+    </div>
+    <div class="footer-section">
+        <h3>About Sustainify</h3>
+        <ul>
+            <li>About Us</li>
+            <li>Policies</li>
+            <li>Flash Deals</li>
+            <li>Contact Us</li>
+        </ul>
+    </div>
+    <div class="footer-section">
+        <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PAYMENT</strong>
+        <div class="payment-logos" aria-label="Payment methods">
+            <a href="#" aria-label="GCash"><img src="logo2.webp" alt="GCash" style="width: 200px; height: 100px;"/></a>
+        </div>
+    </div>
+    <div class="footer-section follow-us">
+        <h3>Follow Us</h3>
+        <ul>
+            <li>Facebook</li>
+            <li>Instagram</li>
+        </ul>
+    </div>
+    <div class="footer-separator"></div>
+    <p class="copyright">© 2025 Sustainify. All Rights Reserved</p>
+</footer>
+
+<script>
+    // Email validation function
+    function validateEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+
+    // Handle form submission
+    document.getElementById('forgotPasswordForm').addEventListener('submit', function(e) {
+        // Clear previous error messages
+        document.getElementById('emailError').style.display = 'none';
+        document.getElementById('successMessage').style.display = 'none';
+        
+        let isValid = true;
+        
+        // Validate email
+        const email = document.getElementById('emailInput').value.trim();
+        if (email === '') {
+            document.getElementById('emailError').textContent = 'Please enter your email address';
+            document.getElementById('emailError').style.display = 'block';
+            isValid = false;
+        } else if (!validateEmail(email)) {
+            document.getElementById('emailError').textContent = 'Please enter a valid email address';
+            document.getElementById('emailError').style.display = 'block';
+            isValid = false;
+        }
+        
+        if (!isValid) {
+            e.preventDefault();
+            return false;
+        }
+        
+        // Show loading state
+        const resetButton = document.getElementById('resetButton');
+        const originalText = resetButton.innerHTML;
+        resetButton.innerHTML = '<span class="spinner"></span>Sending...';
+        resetButton.disabled = true;
+        
+        // Simulate API call (in real implementation, this would be handled by the backend)
+        setTimeout(function() {
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Reset form
+            document.getElementById('emailInput').value = '';
+            
+            // Reset button
+            resetButton.innerHTML = originalText;
+            resetButton.disabled = false;
+            
+            // Prevent form submission since we're simulating
+            e.preventDefault();
+            
+            // Hide success message after 5 seconds
+            setTimeout(function() {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+            
+        }, 2000);
+        
+        // If you want the form to actually submit to forgot_password.php, 
+        // remove the setTimeout block and return true instead
+        return false;
+    });
+
+    // Clear error message when user starts typing
+    document.getElementById('emailInput').addEventListener('input', function() {
+        document.getElementById('emailError').style.display = 'none';
+    });
+</script>
+
+</body>
+</html>

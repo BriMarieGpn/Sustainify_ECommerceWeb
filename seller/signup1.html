@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sustainify Register</title>
+
+<style>
+  /* Base Reset & Font */
+  * {
+    box-sizing: border-box;
+    margin: 0; padding: 0;
+    font-family: 'Roboto', Arial, sans-serif;
+  }
+
+  body {
+    background: #f0faf0;
+    color: #2e3a2f;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* HEADER */
+  .header-bar {
+    height: 77px;
+    background: #e6e7d4;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    user-select: none;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-box {
+    width: 45px; 
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+
+  .logo-img {
+    width: 130%;
+    height: 130%;
+    object-fit: contain;
+    animation: leaf-sway 3s ease-in-out infinite;
+  }
+
+  @keyframes leaf-sway {
+    0%, 100% { transform: rotate(0deg);}
+    50% { transform: rotate(10deg);}
+  }
+
+  .header-title {
+    font-weight: 700;
+    font-size: 20px;
+    color: #4a6f12;
+    user-select: none;
+  }
+
+  .header-right {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2e3a2f;
+    cursor: pointer;
+    transition: color 0.3s, transform 0.3s;
+  }
+
+  .header-right:hover {
+    color: #4caf50;
+    transform: translateY(-2px);
+  }
+
+  /* MAIN CONTENT */
+  main {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+  }
+
+  .welcome-box {
+    background: #dadccd;
+    width: 100%;
+    max-width: 700px;
+    border-radius: 12px;
+    padding: 3rem 2rem;
+    box-shadow: 0 8px 20px rgba(38, 166, 91, 0.2);
+    text-align: center;
+    animation: fadeInScale 0.5s ease forwards;
+  }
+
+  @keyframes fadeInScale {
+    from {
+      opacity: 0; 
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .welcome-image-placeholder {
+    width: 120px;
+    height: 120px;
+    background: #dadccd;
+    margin: 0 auto 1.5rem;
+    border-radius: 16px;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .logo-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  h1 {
+    font-weight: 700;
+    font-size: 1.75rem;
+    color: #243b02;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    font-weight: 400;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    color: #4a6f12;
+  }
+
+  /* START BUTTON */
+  .start-registration-btn {
+    background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 1rem 2.5rem;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(76,175,80,0.6);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .start-registration-btn:hover {
+    background: linear-gradient(135deg, #388e3c 0%, #1b4d18 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(56,142,60,0.8);
+  }
+
+  .start-registration-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 4px 12px rgba(56,142,60,0.5);
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .welcome-box {
+      padding: 2rem 1.2rem;
+    }
+
+    .welcome-image-placeholder {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="header-bar">
+  <div class="header-left">
+    <div class="logo-box" aria-label="Sustainify logo" role="img" tabindex="0">
+      <img src="logo.png" alt="Sustainify Logo" class="logo-img">
+    </div>
+    <div class="header-title"><strong>Sustainify</strong> Register</div>
+  </div>
+</header>
+
+<main>
+  <section class="welcome-box" role="main">
+    <div class="welcome-image-placeholder"> <img src="logo.png" alt="Sustainify Logo" class="logo-img"> </div> 
+    <h1>Welcome To Sustainify!</h1>
+    <p>Join us and lead the change toward eco-friendly commerce.</p>
+    <button class="start-registration-btn" id="startRegBtn" type="button" aria-describedby="regDesc">
+      Start Registration
+    </button>
+  </section>
+</main>
+
+<script>
+  document.getElementById('startRegBtn').addEventListener('click', () => {
+    // Redirect to signup page
+    window.location.href = 'signup2.html';
+  });
+</script>
+</body>
+</html>

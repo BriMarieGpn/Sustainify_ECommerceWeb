@@ -1,0 +1,200 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+.top-nav{
+    background:#eee;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 20px;
+}
+
+.links-left a{
+    margin-right:10px;
+    font-size:14px;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.searchbar{
+    display:flex;
+    gap:3px;
+}
+.searchbar input{
+    width:260px;
+    height:28px;
+}
+.searchbar button{
+    width:40px;
+    height:28px;
+    background:#ccc;
+    border:1px solid #999;
+}
+
+.links-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.wrapper{
+    display:flex;
+}
+
+.sidebar{
+    width:230px;
+    background:#e6e6e6;
+    padding:20px;
+    min-height:600px;
+}
+
+.profile{
+    text-align:center;
+    margin-bottom:30px;
+}
+.avatar{
+    width:60px;
+    height:60px;
+    background:#999;
+    border-radius:50%;
+    margin:auto;
+}
+.username{
+    margin-top:10px;
+    font-weight:bold;
+}
+.edit{
+    font-size:12px;
+}
+
+.side-menu{
+    list-style:none;
+    margin-top:10px;
+}
+.side-menu .title{
+    font-weight:bold;
+    margin-top:15px;
+}
+.side-btn{
+    padding:7px 0;
+    cursor:pointer;
+}
+.side-btn:hover{
+    font-weight:bold;
+}
+
+.content{
+    flex:1;
+    padding:20px;
+}
+
+
+.tabs{
+    display:flex;
+    gap:25px;
+    border-bottom:2px solid #bbb;
+}
+.tab-btn{
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding-bottom:10px;
+}
+.tab-btn.active{
+    border-bottom:3px solid black;
+    font-weight:bold;
+}
+
+
+.empty-box{
+    margin-top:25px;
+    width:100%;
+    height:420px;
+    background:#d9d9d9;
+    border-radius:4px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+.empty-box .icon{
+    font-size:60px;
+}
+
+
+.order-card{
+    background:#f2f2f2;
+    border:1px solid #ccc;
+    margin-top:25px;
+    padding:15px;
+}
+
+
+.order-header,
+.order-footer{
+    display:flex;
+    justify-content:space-between;
+}
+
+
+.order-body{
+    display:flex;
+    align-items:center;
+    margin:15px 0;
+}
+
+
+.prod-img{
+    width:70px;
+    height:70px;
+    background:#bbb;
+}
+
+
+.prod-info{
+    margin-left:12px;
+}
+.prod-price{
+    margin-left:auto;
+    font-size:16px;
+    font-weight:bold;
+}
+
+
+.pending{
+    background:#ccc;
+    padding:5px 15px;
+    border:none;
+}
+
+.footer{
+    background:#ddd;
+    display:flex;
+    justify-content:space-around;
+    padding:20px 0;
+    margin-top:20px;
+}
+.payment-box{
+    width:110px;
+    height:60px;
+    background:#ccc;
+}
+
+
+.copyright{
+    background:#ddd;
+    text-align:center;
+    padding:10px;
+    font-size:12px;
+}
+
+
+
+

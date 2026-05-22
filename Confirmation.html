@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Confirmation</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff;
+        }
+
+        header {
+            background: #ddd;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 16px;
+        }
+        header a {
+            text-decoration: none;
+            color: black;
+        }
+
+        .wrapper {
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+        .left-box {
+            text-align: center;
+            margin-right: 50px;
+        }
+        .img-area {
+            width: 280px;
+            height: 280px;
+            background: #d0d0d0;
+            margin: auto;
+            border-radius: 8px;
+        }
+
+        .right-box {
+            width: 320px;
+            background: #f1f1f1;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .steps div {
+            width: 32%;
+            text-align: center;
+            color: #777;
+        }
+        .active {
+            font-weight: bold;
+            color: #000;
+        }
+
+        .terms-area {
+            background: #e0e0e0;
+            height: 180px;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-y: auto;
+            font-size: 14px;
+            margin-bottom: 10px;
+            white-space: pre-line;
+        }
+
+        input {
+            margin-right: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: gray;
+            color: white;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: black;
+        }
+
+        .back-btn {
+            background: #b5b5b5;
+        }
+        .back-btn:hover {
+            background: black;
+        }
+
+        a {
+            color: #0073e6;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #ddd;
+            padding: 30px;
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div><b>Sustainify</b> Sign Up</div>
+    <a href="#">Start Selling</a>
+</header>
+
+<div class="wrapper">
+
+    <div class="left-box">
+        <div class="img-area"></div>
+        <p>Shop smart, live green. Every cart makes a difference.</p>
+    </div>
+
+    <div class="right-box">
+
+        <h2 style="text-align:center;margin-top:4px;">Sign Up</h2>
+
+        <div class="steps">
+            <div>1 Basic</div>
+            <div>2 Contact</div>
+            <div class="active">3 Confirm</div>
+        </div>
+
+        <p><b>Terms and Conditions</b></p>
+
+        <div class="terms-area">
+These Terms and Conditions govern your access to 
+and use of Sustainify. By creating an account, 
+accessing the Platform, or making any transaction, 
+you agree to be bound by these Terms. If you do not 
+agree, do not use the Platform.
+
+1. Account Registration
+1.1 You must create an account to access certain 
+features, including purchasing products and tracking 
+orders.
+1.2 You agree to provide accurate, complete, and 
+current information.
+        </div>
+
+        <label>
+            <input type="checkbox"> I agree to the Terms and Conditions
+        </label>
+
+        <button class="back-btn" onclick="window.location.href='contact.html'">← Back</button>
+        <button>Register</button>
+
+        <p style="text-align:center;margin-top:10px;">
+            Already have an account? <a href="login.html">Log In</a>
+        </p>
+    </div>
+</div>
+
+<footer>
+    <div>
+        <h4>Customer Service</h4>
+        <p>Addresses<br>Payment Methods<br>Sustainify Coins<br>Return & Refund</p>
+    </div>
+    <div>
+        <h4>About Sustainify</h4>
+        <p>About Us<br>Policies<br>Flash Deals<br>Contact Us</p>
+    </div>
+    <div>
+        <h4>Payment</h4>
+        <p>Cards<br>Bank Transfer</p>
+    </div>
+    <div>
+        <h4>Follow Us</h4>
+        <p>Facebook<br>Instagram</p>
+    </div>
+</footer>
+
+</body>
+</html>

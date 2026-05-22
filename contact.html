@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainify - Contact Details</title>
+    <style>
+        body{margin:0;font-family:Arial;background:#f5f5f5;}
+        header{background:#ddd;padding:15px 40px;display:flex;justify-content:space-between;align-items:center;}
+        .container{display:flex;justify-content:center;padding:50px 20px;}
+        .left{text-align:center;margin-right:40px;}
+        .placeholder-img{width:280px;height:280px;background:#ccc;border:1px solid #aaa;display:flex;justify-content:center;align-items:center;}
+        .right{background:white;width:320px;padding:20px;border-radius:8px;box-shadow:0 0 6px rgba(0,0,0,0.1);}
+        .steps{display:flex;justify-content:space-between;margin-bottom:15px;font-size:14px;}
+        .steps div{width:32%;background:#e3e3e3;padding:6px;text-align:center;border-radius:5px;}
+        .active-step{background:#bfbfbf;font-weight:bold;}
+        input{width:100%;padding:9px;margin:7px 0;border:1px solid #ccc;border-radius:5px;}
+        button{width:100%;padding:10px;background:#bfbfbf;border:none;border-radius:5px;margin-top:10px;cursor:pointer;}
+        button:hover{background:black;color:white;}
+        a{text-decoration:none;color:black;font-size:14px;}
+        footer{background:#ddd;padding:30px;display:flex;justify-content:space-around;flex-wrap:wrap;font-size:14px;}
+    </style>
+</head>
+<body>
+
+<header>
+    <div><b>Sustainify</b> SIGN UP</div>
+    <a href="#">Start Selling</a>
+</header>
+
+<div class="container">
+
+    <div class="left">
+        <div class="placeholder-img">Image</div>
+        <p>Shop smart, live green. Every cart makes a difference.</p>
+    </div>
+
+    <div class="right">
+        <div class="steps">
+            <div>1. Basic</div>
+            <div class="active-step">2. Contact</div>
+            <div>3. Confirm</div>
+        </div>
+
+        <h3>Contact Details</h3>
+
+        <input type="text" placeholder="Cellphone Number">
+        <input type="email" placeholder="Email Address">
+        <input type="text" placeholder="Address">
+        <input type="text" placeholder="Street">
+        <input type="text" placeholder="Barangay">
+        <input type="text" placeholder="Zip Code">
+
+        <button onclick="window.location.href='confirmation.html'">Next</button>
+
+        <br><br>
+        <a href="signup.html">← Back to Basic Details</a>
+    </div>
+</div>
+
+<footer>
+    <div>
+        <h4>CUSTOMER SERVICE</h4>
+        <p>Addresses<br>Payment Methods<br>Sustainify Coins<br>Return & Refund</p>
+    </div>
+    <div>
+        <h4>ABOUT SUSTAINIFY</h4>
+        <p>About Us<br>Policies<br>Flash Deals<br>Contact Us</p>
+    </div>
+    <div>
+        <h4>PAYMENT</h4>
+        <p>[Icons Here]</p>
+    </div>
+    <div>
+        <h4>FOLLOW US</h4>
+        <p>Facebook<br>Instagram</p>
+    </div>
+</footer>
+
+</body>
+</html>

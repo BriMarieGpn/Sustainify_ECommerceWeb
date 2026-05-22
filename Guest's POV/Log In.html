@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sustainify – Log In</title>
+
+<style>
+    /* VARIABLES */
+    :root {
+        --green: #4a6f12;
+        --light: #e8f3d9;
+        --gray: #d9d9d9; /* Default button/placeholder color */
+        --card-bg: #e6f2e6; 
+        --btn-color: #4caf50; /* Primary action button color */
+        --input-border: #9ccc65;
+        --footer-bg: #a5d6a7;
+        --text-dark: #2e3a2f;
+    }
+
+    /* BASE STYLES */
+    * {
+        color: var(--text-dark) !important;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Roboto', Arial, sans-serif;
+    }
+
+    body {
+        background: #f0faf0;
+    }
+
+    /* --- HEADER STYLES --- */
+    header {
+        width: 100%;
+        padding: 15px 40px;
+        background: var(--footer-bg);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .left-head {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        font-weight: bold;
+        font-size: 30px;
+        cursor: pointer;
+        color: var(--green);
+    }
+
+    .left-head img {
+        width: 85px;
+        height: 100px;
+        object-fit: contain;
+    }
+
+    .right-head {
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        color: var(--text-dark);
+    }
+    
+    /* --- PAGE LAYOUT --- */
+    .page-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 100px;
+        padding: 50px 0;
+    }
+
+    .big-image-area {
+        width: 400px;
+        text-align: center;
+    }
+
+    .big-image {
+        width: 400px;
+        height: 350px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: var(--light);
+    }
+
+    .big-image img {
+        width: 85%;
+        height: 85%;
+        object-fit: contain;
+        opacity: 0.8;
+    }
+
+    .tagline-area {
+        margin-top: 20px;
+        font-size: 18px;
+        line-height: 26px;
+        color: var(--green);
+        font-weight: 500;
+    }
+
+    /* --- LOGIN CARD --- */
+    .login-box {
+        width: 500px;
+        background: var(--card-bg);
+        padding: 40px 60px 50px;
+        border-radius: 10px;
+        border: 1px solid var(--input-border);
+        box-shadow: 0px 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .login-box h2 {
+        text-align: center;
+        font-size: 24px;
+        margin-bottom: 40px;
+        color: var(--green);
+        font-weight: 700;
+    }
+
+    /* --- FORM INPUT FIELD STYLING --- */
+    .form-field-wrapper {
+        margin-bottom: 25px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid var(--input-border);
+        background: #f6fbf6;
+        border-radius: 6px;
+        color: var(--text-dark);
+        outline: none;
+        font-size: 16px;
+        transition: border-color 0.3s, background-color 0.3s;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+        border-color: var(--btn-color);
+        background: #e2f0d9;
+    }
+
+    /* --- BUTTONS --- */
+    .btn {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn.primary {
+        background: var(--btn-color);
+        color: white;
+        opacity: 1;
+    }
+
+    .btn.primary:hover {
+        background: #388e3c;
+    }
+
+    /* --- LINKS --- */
+    .forgot-password {
+        text-align: right;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    .forgot-password a,
+    .guest-link a,
+    .sign-up-link a {
+        color: var(--btn-color);
+        font-weight: bold;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .forgot-password a:hover,
+    .guest-link a:hover,
+    .sign-up-link a:hover {
+        color: var(--green);
+        text-decoration: underline;
+    }
+
+    .guest-link,
+    .sign-up-link {
+        text-align: center;
+        font-size: 14px;
+        margin-top: 10px;
+    }
+
+    /* --- FOOTER STYLES --- */
+    footer {
+        background: var(--footer-bg);
+        padding: 40px 40px 20px 40px;
+        margin-top: 70px;
+        font-size: 14px;
+        font-weight: 400;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 10px;
+        color: var(--text-dark);
+    }
+
+    footer h3 {
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    footer ul {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    footer ul li {
+        margin: 5px 0;
+        cursor: pointer;
+    }
+
+    .payment-logos img {
+        height: 115px;
+        width: auto;
+        object-fit: contain;
+        cursor: pointer;
+    }
+
+    .footer-separator {
+        border-top: 1px solid var(--text-dark);
+        margin: 15px 0 10px 0;
+        width: 100%;
+        opacity: 0.6;
+    }
+
+    footer p.copyright {
+        color: var(--text-dark);
+        opacity: 0.8;
+        font-size: 13px;
+        margin: 0;
+        width: 100%;
+    }
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="left-head">
+        <img src="logo.png" alt="Logo">
+        <span>Sustainify</span>
+    </div>
+
+    <div class="right-head">
+        <span>Start Selling&nbsp;&nbsp;|&nbsp;&nbsp;Follow Us On</span> 
+    </div>
+</header>
+
+<div class="page-container">
+
+    <div class="big-image-area">
+        <div class="big-image">
+            <img src="logo.png" alt="Placeholder Logo">
+        </div>
+        <p class="tagline-area">Shop smart, live green. Every cart<br>makes a difference.</p>
+    </div>
+
+    <div class="login-box">
+        <h2>Log In</h2>
+        
+        <form>
+            
+            <div class="form-field-wrapper">
+                <input type="text" placeholder="Email / Username">
+            </div>
+
+            <div class="form-field-wrapper">
+                <input type="password" placeholder="Password">
+            </div>
+
+            <button class="btn primary" type="submit" onclick="window.location.href='Homepage.html'; return false;">Log In</button>
+            
+            <p class="forgot-password">
+                <a href="#">Forgot Password</a>
+            </p>
+
+            <p class="guest-link">
+                Continue as <a onclick="window.location.href='Homepage.html'">Guest</a>?
+            </p>
+
+            <p class="sign-up-link">
+                New to Sustainify? <a onclick="window.location.href='Sign Up.html'">Sign Up</a>
+            </p>
+        </form>
+    </div>
+
+</div>
+
+<footer>
+    <div class="footer-section">
+        <h3>Customer Service</h3>
+        <ul>
+            <li>Addresses</li>
+            <li>Payment Methods</li>
+            <li>Sustainify Coins</li>
+            <li>Return & Refund</li>
+        </ul>
+    </div>
+    <div class="footer-section">
+        <h3>About Sustainify</h3>
+        <ul>
+            <li>About Us</li>
+            <li>Policies</li>
+            <li>Flash Deals</li>
+            <li>Contact Us</li>
+        </ul>
+    </div>
+    <div class="footer-section">
+        <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PAYMENT</strong>
+        <div class="payment-logos" aria-label="Payment methods">
+            <a href="#" aria-label="GCash"><img src="logo2.webp" alt="GCash" style="width: 200px; height: 100px;"/></a>
+        </div>
+    </div>
+    <div class="footer-section follow-us">
+        <h3>Follow Us</h3>
+        <ul>
+            <li>Facebook</li>
+            <li>Instagram</li>
+        </ul>
+    </div>
+    <div class="footer-separator"></div>
+    <p class="copyright">© 2025 Sustainify. All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

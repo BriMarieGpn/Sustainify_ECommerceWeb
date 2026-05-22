@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sustainify — My Eco Purchases</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=stylesheet" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    /* GLOBAL COLOR + FONT */
+    * {
+        color: #2e3a2f !important;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Roboto', Arial, sans-serif;
+    }
+
+    body {
+        background: #f0faf0;
+        overflow-x: hidden;
+    }
+
+    /* Animation keyframes */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    @keyframes slideDown {
+        from { 
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes slideUp {
+        from { 
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes slideInLeft {
+        from { 
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes slideInRight {
+        from { 
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    
+    @keyframes leafFloat {
+        0% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-10px) rotate(5deg); }
+        100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    header {
+        background: #a5d6a7;
+        padding: 10px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        border-bottom: 1px solid #8bc34a;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        animation: slideDown 0.5s ease;
+    }
+
+    .header-row1 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header-row1 .start-follow {
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+    
+    .header-row1 .start-follow:hover {
+        color: #145214 !important;
+    }
+
+    .header-row1 .username-dawg {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        padding: 5px 10px;
+        border-radius: 20px;
+        transition: background-color 0.3s ease;
+    }
+    
+    .header-row1 .username-dawg:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .header-row2 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .logo-box {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #4caf50;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 4px 6px rgba(76, 175, 80, 0.4);
+    }
+    
+    .logo-box:hover {
+        transform: scale(1.1) rotate(10deg);
+        box-shadow: 0 6px 10px rgba(76, 175, 80, 0.7);
+    }
+
+    .logo-box img {
+        width: 80%;
+        height: 80%;
+        object-fit: contain;
+    }
+
+    .header-title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-left: 10px;
+        font-family: 'Montserrat', sans-serif;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+    
+    .header-title:hover {
+        color: #145214 !important;
+    }
+
+    .searchbar {
+        flex: 1;
+        display: flex;
+        margin-left: 20px;
+        margin-right: 20px;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+    }
+    
+    .searchbar:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .searchbar input {
+        flex: 1;
+        padding: 12px 15px;
+        border: none;
+        background: white;
+        font-size: 14px;
+        outline: none;
+    }
+
+    .searchbar button {
+        padding: 12px 20px;
+        border: none;
+        background: #4caf50;
+        cursor: pointer;
+        color: white;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+    
+    .searchbar button:hover {
+        background: #388e3c;
+    }
+
+    /* Cart icon styling */
+    .cart-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    .cart-container:hover {
+        transform: scale(1.1);
+    }
+    
+    .cart-icon {
+        font-size: 24px;
+        background: #4caf50;
+        color: white !important;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 6px rgba(76, 175, 80, 0.4);
+        transition: box-shadow 0.3s ease;
+    }
+    
+    .cart-container:hover .cart-icon {
+        box-shadow: 0 6px 10px rgba(76, 175, 80, 0.7);
+    }
+
+    /* ========== MAIN LAYOUT ========== */
+    .main-content {
+        display: flex;
+        padding: 20px;
+        gap: 20px;
+        animation: fadeIn 0.7s ease;
+    }
+
+    /* SIDEBAR */
+    aside {
+        width: 250px;
+        background: white;
+        border: 1px solid #e6f2e6;
+        border-radius: 15px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        animation: slideInLeft 0.7s ease;
+    }
+
+    .profile-header {
+        text-align: center;
+        border-bottom: 1px solid #e6f2e6;
+        padding-bottom: 15px;
+        position: relative;
+    }
+
+    .profile-pic {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background-position: center;
+        background-size: cover;
+        background-color: #e6f2e6;
+        margin: 0 auto 15px;
+        border: 3px solid #4caf50;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .profile-pic:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+    }
+    
+    .profile-pic::after {
+        content: '📷';
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        background: #4caf50;
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .profile-pic:hover::after {
+        opacity: 1;
+    }
+
+    .profile-header p:last-child {
+        font-size: 14px;
+        color: #4caf50;
+        cursor: pointer;
+        font-weight: 500;
+        transition: color 0.3s ease;
+        padding: 8px 15px;
+        border-radius: 20px;
+        background: #e8f5e9;
+        display: inline-block;
+    }
+    
+    .profile-header p:last-child:hover {
+        background: #c8e6c9;
+        color: #388e3c !important;
+    }
+
+    .sidebar-menu {
+        flex: 1;
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar-menu > div {
+        margin-bottom: 10px;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+    
+    .sidebar-menu > div:hover {
+        transform: translateX(5px);
+    }
+
+    .sidebar-menu p {
+        padding: 12px 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        font-weight: 500;
+    }
+    
+    .sidebar-menu p::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 3px;
+        background: #4caf50;
+        transform: scaleY(0);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar-menu p:hover {
+        background: #e8f5e9;
+        color: #388e3c !important;
+        padding-left: 20px;
+    }
+    
+    .sidebar-menu p:hover::before {
+        transform: scaleY(1);
+    }
+
+    .sidebar-menu p.bold {
+        font-weight: 600;
+        color: #2e3a2f;
+    }
+
+    .sidebar-menu p.active-update {
+        background: #e8f5e9;
+        color: #388e3c !important;
+        font-weight: 600;
+        padding-left: 20px;
+    }
+    
+    .sidebar-menu p.active-update::before {
+        transform: scaleY(1);
+    }
+
+    .dropdown .submenu {
+        display: none;
+        padding-left: 20px;
+        background: #f1f8e9;
+        border-radius: 0 0 10px 10px;
+        animation: slideDown 0.3s ease;
+    }
+
+    .dropdown:hover .submenu {
+        display: block;
+    }
+
+    .submenu p {
+        padding: 10px 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        font-size: 14px;
+    }
+    
+    .submenu p::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 3px;
+        background: #4caf50;
+        transform: scaleY(0);
+        transition: transform 0.3s ease;
+    }
+
+    .submenu p:hover {
+        background: #e8f5e9;
+        color: #388e3c !important;
+        padding-left: 25px;
+    }
+    
+    .submenu p:hover::before {
+        transform: scaleY(1);
+    }
+    
+    .submenu p.active-update {
+        background: #e8f5e9;
+        color: #388e3c !important;
+        font-weight: 600;
+        padding-left: 25px;
+    }
+    
+    .submenu p.active-update::before {
+        transform: scaleY(1);
+    }
+
+    /* ========== MAIN CONTENT PANEL ========== */
+    main {
+        flex: 1;
+        background: white;
+        border: 1px solid #e6f2e6;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        animation: slideInRight 0.7s ease;
+    }
+
+    /* Page Title */
+    main h2 {
+        font-size: 24px;
+        margin-bottom: 25px;
+        font-family: 'Montserrat', sans-serif;
+        position: relative;
+        padding-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    main h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: #4caf50;
+        border-radius: 3px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.5s ease;
+    }
+    
+    main:hover h2::after {
+        transform: scaleX(1);
+    }
+    
+    main h2 i {
+        color: #4caf50;
+        animation: leafFloat 3s infinite ease-in-out;
+    }
+
+    /* Eco Badge */
+    .eco-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: #e8f5e9;
+        color: #2e7d32;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-left: 10px;
+    }
+    
+    .eco-badge i {
+        animation: leafFloat 3s infinite ease-in-out;
+    }
+
+    /* Order Tabs */
+    .order-tabs {
+        display: flex;
+        background: #f1f8e9;
+        border-radius: 10px;
+        padding: 5px;
+        margin-bottom: 25px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .order-tabs button {
+        flex: 1;
+        background: none;
+        border: none;
+        padding: 12px 15px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: 'Montserrat', sans-serif;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    
+    .order-tabs button::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 3px;
+        background: #4caf50;
+        border-radius: 3px;
+        transform: translateX(-50%);
+        transition: width 0.3s ease;
+    }
+
+    .order-tabs button.active {
+        background: white;
+        color: #388e3c !important;
+        font-weight: 600;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    
+    .order-tabs button.active::after {
+        width: 70%;
+    }
+    
+    .order-tabs button:hover:not(.active) {
+        background: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Order Card */
+    .order-card {
+        background: #f9f9f9;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        border: 1px solid #e6f2e6;
+        position: relative;
+        overflow: hidden;
+        animation: slideUp 0.5s ease;
+        transition: all 0.3s ease;
+    }
+    
+    .order-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, #4caf50, #388e3c);
+    }
+    
+    .order-card:hover {
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transform: translateY(-3px);
+    }
+
+    .order-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #e6f2e6;
+    }
+    
+    .order-header p {
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 16px;
+    }
+    
+    .order-header span {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+    
+    .status-green {
+        background: #e8f5e9;
+        color: #2e7d32 !important;
+    }
+    
+    .status-blue {
+        background: #e3f2fd;
+        color: #0277bd !important;
+    }
+    
+    .status-orange {
+        background: #fff3e0;
+        color: #e65100 !important;
+    }
+    
+    .status-gray {
+        background: #f5f5f5;
+        color: #616161 !important;
+    }
+
+    .order-body {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+        margin-bottom: 15px;
+    }
+    
+    .product-image {
+        width: 120px;
+        height: 120px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #e6f2e6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        transition: transform 0.3s ease;
+    }
+    
+    .product-image:hover {
+        transform: scale(1.05);
+    }
+    
+    .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .product-image i {
+        font-size: 40px;
+        color: #4caf50;
+    }
+    
+    .eco-tag {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        background: #4caf50;
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+    
+    .product-details {
+        flex: 1;
+    }
+    
+    .product-details p {
+        margin-bottom: 5px;
+    }
+    
+    .product-details p:first-child {
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 16px;
+    }
+    
+    .eco-certification {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: #e8f5e9;
+        color: #2e7d32;
+        padding: 3px 8px;
+        border-radius: 15px;
+        font-size: 12px;
+        font-weight: 500;
+        margin-top: 5px;
+    }
+    
+    .eco-certification i {
+        animation: leafFloat 3s infinite ease-in-out;
+    }
+    
+    .product-price {
+        text-align: right;
+        min-width: 100px;
+    }
+    
+    .product-price p {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+    
+    .product-price h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #4caf50;
+    }
+    
+    .order-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 15px;
+        border-top: 1px solid #e6f2e6;
+    }
+    
+    .order-total {
+        font-size: 16px;
+    }
+    
+    .order-total span {
+        font-weight: 600;
+        color: #4caf50;
+    }
+    
+    .order-actions {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .order-btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: 500;
+        font-family: 'Montserrat', sans-serif;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .order-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+    
+    .order-btn:active {
+        transform: translateY(1px);
+    }
+    
+    .btn-gray {
+        background: #e0e0e0;
+        color: #333 !important;
+    }
+    
+    .btn-gray:hover {
+        background: #bdbdbd;
+    }
+    
+    .btn-green {
+        background: #4caf50;
+        color: white !important;
+    }
+    
+    .btn-green:hover {
+        background: #388e3c;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #666;
+    }
+    
+    .empty-state i {
+        font-size: 48px;
+        margin-bottom: 15px;
+        color: #4caf50;
+        opacity: 0.5;
+    }
+    
+    .empty-state p {
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+        background: #a5d6a7;
+        padding: 40px 40px 20px 40px;
+        margin-top: 40px;
+        border-top: none;
+        color: #2e3a2f;
+        font-size: 14px;
+        font-weight: 400;
+        font-family: 'Roboto', Arial, sans-serif;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 10px;
+        align-items: flex-start;
+        box-shadow: 0 -3px 6px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.3s ease;
+    }
+    
+    footer:hover {
+        background-color: #8bc34a;
+    }
+
+    footer > div.footer-section {
+        width: 23%;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    footer > div.footer-section.follow-us {
+        margin-left: auto;
+    }
+
+    footer h3 {
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    footer ul {
+        list-style-type: none;
+        padding-left: 0;
+        margin: 0;
+    }
+
+    footer ul li {
+        margin: 5px 0;
+        font-weight: 400;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    footer ul li:hover {
+        transform: translateX(5px);
+        color: #145214 !important;
+    }
+
+    .payment-logos {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        grid-template-rows: repeat(3, auto);
+        gap: 8px 40px;
+        justify-content: start;
+        align-items: center;
+    }
+
+    .payment-logos img {
+        height: 115px;
+        width: auto;
+        object-fit: contain;
+        cursor: pointer;
+        filter: none;
+        transition: transform 0.3s ease;
+    }
+    
+    .payment-logos img:hover {
+        transform: scale(1.1);
+    }
+
+    .footer-separator {
+        border-top: 1px solid #2e3a2f;
+        margin: 15px 0 10px 0;
+        width: 100%;
+        opacity: 0.6;
+    }
+
+    footer p.copyright {
+        text-align: left;
+        font-size: 13px;
+        margin: 0;
+        color: #2e3a2f;
+        opacity: 0.8;
+        font-weight: 400;
+        width: 100%;
+    }
+    
+    /* Notification styles */
+    .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 1000;
+        font-weight: 500;
+        animation: slideInRight 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .notification.success {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+    
+    .notification.error {
+        background: #ffebee;
+        color: #c62828;
+    }
+    
+    .notification.info {
+        background: #e3f2fd;
+        color: #0277bd;
+    }
+    
+    .notification i {
+        font-size: 20px;
+    }
+    
+    /* Loading animation */
+    .loading {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255,255,255,.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .main-content {
+            flex-direction: column;
+        }
+        
+        aside {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-menu {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .sidebar-menu > div {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .dropdown .submenu {
+            position: absolute;
+            z-index: 10;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            min-width: 200px;
+        }
+        
+        .order-tabs {
+            flex-wrap: wrap;
+        }
+        
+        .order-tabs button {
+            flex: 1 0 33.33%;
+            margin-bottom: 5px;
+        }
+        
+        .order-body {
+            flex-direction: column;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+        }
+        
+        .product-price {
+            text-align: left;
+            margin-top: 10px;
+        }
+        
+        .order-footer {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-row1">
+        <div class="start-follow">Start Selling | Follow us on</div>
+        <div class="username-dawg">
+            <div role="img" onclick="window.location.href='profile.html?tab=Profile'">👤</div>
+            <p id="headerUsername">Buyer</p>
+        </div>
+    </div>
+
+    <div class="header-row2">
+        <div style="display:flex;align-items:center;">
+            <div class="logo-box" onclick="window.location.href='customer/Homepage.html'">
+                <img src="logoW.png" alt="Sustainify Logo">
+            </div>
+            <div class="header-title" onclick="window.location.href='customer/Homepage.html'">Sustainify</div>
+        </div>
+        <div class="searchbar">
+            <input type="text" id="searchBox" placeholder="Search...">
+            <button onclick="search()">Search</button>
+        </div>
+
+        <div class="cart-container" onclick="window.location.href='cart.html'">
+            <div class="cart-icon">🛒</div>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+    <aside>
+        <div class="profile-header">
+            <div id="sidebarProfilePic" class="profile-pic" style="background-image:url('uploads/profile/default.png');"></div>
+            <p id="sidebarUsername">Buyer</p>
+            <p id="editProfileBtn" onclick="window.location.href='profile.html?tab=Profile'">Edit Profile</p>
+        </div>
+        <div class="sidebar-menu">
+            <div class="dropdown">
+                <p onclick="window.location.href='profile.html?tab=Profile'">My Account</p>
+                <div class="submenu">
+                    <p onclick="window.location.href='profile.html?tab=Profile'">Profile</p>
+                    <p onclick="window.location.href='bankandcards.html?tab=Banks & Cards'">Bank & Cards</p>
+                    <p onclick="window.location.href='Addresses.html?tab=Addresses'">Addresses</p>
+                    <p onclick="window.location.href='security.html?tab=Security'">Security</p>
+                </div>
+            </div>
+            <div class="dropdown">
+                <p onclick="window.location.href='mypurchases.html?tab=pay'">My Purchases</p>
+                <div class="submenu">
+                    <p onclick="window.location.href='mypurchases.html?tab=pay'">To Pay</p>
+                    <p onclick="window.location.href='mypurchases.html?tab=ship'">To Ship</p>
+                    <p onclick="window.location.href='mypurchases.html?tab=receive'">To Receive</p>
+                    <p onclick="window.location.href='mypurchases.html?tab=completed'">Completed</p>
+                    <p onclick="window.location.href='mypurchases.html?tab=cancelled'">Cancelled</p>
+                    <p onclick="window.location.href='mypurchases.html?tab=return'">Return/Refund</p>
+                </div>
+            </div>
+            <div class="dropdown">
+                <p onclick="window.location.href='sustainify updates.html?tab=return'">Notifications</p>
+                <div class="submenu">
+                    <p onclick="window.location.href='ecowallet.html'">Eco Wallet</p>
+                    <p onclick="window.location.href='sustainify updates.html?tab=return'">Sustainify Updates</p>
+                </div>
+            </div>
+            <p onclick="window.location.href='eco voucher.html'" style="cursor:pointer;">My Eco Vouchers</p>
+            <p data-side="updates" class="active-update" onclick="window.location.href='Eco Purchases.html'">My Eco Purchases</p>
+        </div>
+    </aside>
+    <main>
+        <h2>
+            <i class="fas fa-leaf"></i>
+            My Eco Purchases
+            <div class="eco-badge">
+                <i class="fas fa-check-circle"></i>
+                Eco-Friendly
+            </div>
+        </h2>
+        
+        <div class="order-tabs">
+            <button class="active" data-tab="all" onclick="switchTab('all')">All Orders</button>
+            <button data-tab="completed" onclick="switchTab('completed')">Completed</button>
+            <button data-tab="processing" onclick="switchTab('processing')">Processing</button>
+            <button data-tab="shipped" onclick="switchTab('shipped')">Shipped</button>
+        </div>
+
+        
+        <section id="all" class="tab-page" style="display:block;">
+            <div class="order-card">
+                <div class="order-header">
+                    <p>EcoShop</p>
+                    <span class="status-green">COMPLETED</span>
+                </div>
+                <div class="order-body">
+                    <div class="product-image">
+                        <img src="https://picsum.photos/seed/eco1/200/200.jpg" alt="Eco Product">
+                        <div class="eco-tag">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <p>Bamboo Reusable Cutlery Set</p>
+                        <p>Natural Bamboo – 8 pieces</p>
+                        <p>Qty: 1</p>
+                        <div class="eco-certification">
+                            <i class="fas fa-check-circle"></i>
+                            Certified Sustainify Package
+                        </div>
+                    </div>
+                    <div class="product-price">
+                        <p>Total:</p>
+                        <h3>₱299</h3>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <div class="order-total">
+                        Order Total: <span>₱299</span>
+                    </div>
+                    <div class="order-actions">
+                        <button class="order-btn btn-gray" onclick="viewOrderDetails(1)">View Details</button>
+                        <button class="order-btn btn-green" onclick="buyAgain(1)">Buy Again</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="order-card">
+                <div class="order-header">
+                    <p>Green Living Store</p>
+                    <span class="status-blue">PROCESSING</span>
+                </div>
+                <div class="order-body">
+                    <div class="product-image">
+                        <img src="https://picsum.photos/seed/eco2/200/200.jpg" alt="Eco Product">
+                        <div class="eco-tag">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <p>Organic Cotton Tote Bag</p>
+                        <p>Natural Color – Large</p>
+                        <p>Qty: 2</p>
+                        <div class="eco-certification">
+                            <i class="fas fa-check-circle"></i>
+                            Certified Sustainify Package
+                        </div>
+                    </div>
+                    <div class="product-price">
+                        <p>Total:</p>
+                        <h3>₱450</h3>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <div class="order-total">
+                        Order Total: <span>₱450</span>
+                    </div>
+                    <div class="order-actions">
+                        <button class="order-btn btn-gray" onclick="viewOrderDetails(2)">View Details</button>
+                        <button class="order-btn btn-gray" onclick="trackOrder(2)">Track Order</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="order-card">
+                <div class="order-header">
+                    <p>Eco Essentials</p>
+                    <span class="status-orange">SHIPPED</span>
+                </div>
+                <div class="order-body">
+                    <div class="product-image">
+                        <img src="https://picsum.photos/seed/eco3/200/200.jpg" alt="Eco Product">
+                        <div class="eco-tag">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <p>Reusable Silicone Food Bags</p>
+                        <p>Assorted Colors – Set of 4</p>
+                        <p>Qty: 1</p>
+                        <div class="eco-certification">
+                            <i class="fas fa-check-circle"></i>
+                            Certified Sustainify Package
+                        </div>
+                    </div>
+                    <div class="product-price">
+                        <p>Total:</p>
+                        <h3>₱350</h3>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <div class="order-total">
+                        Order Total: <span>₱350</span>
+                    </div>
+                    <div class="order-actions">
+                        <button class="order-btn btn-gray" onclick="viewOrderDetails(3)">View Details</button>
+                        <button class="order-btn btn-green" onclick="trackOrder(3)">Track Order</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+      
+        <section id="completed" class="tab-page" style="display:none;">
+            <div class="order-card">
+                <div class="order-header">
+                    <p>EcoShop</p>
+                    <span class="status-green">COMPLETED</span>
+                </div>
+                <div class="order-body">
+                    <div class="product-image">
+                        <img src="https://picsum.photos/seed/eco1/200/200.jpg" alt="Eco Product">
+                        <div class="eco-tag">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <p>Bamboo Reusable Cutlery Set</p>
+                        <p>Natural Bamboo – 8 pieces</p>
+                        <p>Qty: 1</p>
+                        <div class="eco-certification">
+                            <i class="fas fa-check-circle"></i>
+                            Certified Sustainify Package
+                        </div>
+                    </div>
+                    <div class="product-price">
+                        <p>Total:</p>
+                        <h3>₱299</h3>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <div class="order-total">
+                        Order Total: <span>₱299</span>
+                    </div>
+                    <div class="order-actions">
+                        <button class="order-btn btn-gray" onclick="viewOrderDetails(1)">View Details</button>
+                        <button class="order-btn btn-green" onclick="buyAgain(1)">Buy Again</button>
+                        <button class="order-btn btn-gray" onclick="rateProduct(1)">Rate Product</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       
+        <section id="processing" class="tab-page" style="display:none;">
+            <div class="order-card">
+                <div class="order-header">
+                    <p>Green Living Store</p>
+                    <span class="status-blue">PROCESSING</span>
+                </div>
+                <div class="order-body">
+                    <div class="product-image">
+                        <img src="https://picsum.photos/seed/eco2/200/200.jpg" alt="Eco Product">
+                        <div class="eco-tag">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <p>Organic Cotton Tote Bag</p>
+                        <p>Natural Color – Large</p>
+                        <p>Qty: 2</p>
+                        <div class="eco-certification">
+                            <i class="fas fa-check-circle"></i>
+                            Certified Sustainify Package
+                        </div>
+                    </div>
+                    <div class="product-price">
+                        <p>Total:</p>
+                        <h3>₱450</h3>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <div class="order-total">
+                        Order Total: <span>₱450</span>
+                    </div>
+                    <div class="order-actions">
+                        <button class="order-btn btn-gray" onclick="viewOrderDetails(2)">View Details</button>
+                        <button class="order-btn btn-gray" onclick="trackOrder(2)">Track Order</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="shipped" class="tab-page" style="display:none;">
+            <div class="order-card">
+                <div class="order-header">
+                    <p>Eco Essentials</p>
+                    <span class="status-orange">SHIPPED</span>
+                </div>
+                <div class="order-body">
+                    <div class="product-image">
+                        <img src="https://picsum.photos/seed/eco3/200/200.jpg" alt="Eco Product">
+                        <div class="eco-tag">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <p>Reusable Silicone Food Bags</p>
+                        <p>Assorted Colors – Set of 4</p>
+                        <p>Qty: 1</p>
+                        <div class="eco-certification">
+                            <i class="fas fa-check-circle"></i>
+                            Certified Sustainify Package
+                        </div>
+                    </div>
+                    <div class="product-price">
+                        <p>Total:</p>
+                        <h3>₱350</h3>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <div class="order-total">
+                        Order Total: <span>₱350</span>
+                    </div>
+                    <div class="order-actions">
+                        <button class="order-btn btn-gray" onclick="viewOrderDetails(3)">View Details</button>
+                        <button class="order-btn btn-green" onclick="trackOrder(3)">Track Order</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-section">
+        <h3>Customer Service</h3>
+        <ul>
+            <li>Addresses</li>
+            <li>Payment Methods</li>
+            <li>Sustainify Coins</li>
+            <li>Return & Refund</li>
+        </ul>
+    </div>
+
+    <div class="footer-section">
+        <h3>About Sustainify</h3>
+        <ul>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="policies.html">Policies</a></li>
+            <li>Flash Deals</li>
+            <li><a href="contactus.html">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <div>
+        <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PAYMENT</strong>
+        <div class="payment-logos" aria-label="Payment methods">
+            <a href="#" aria-label="GCash"><img src="logo2.webp" alt="GCash" style="width: 200px; height: 100px;"/></a>
+        </div>
+    </div>
+
+    <div class="footer-section follow-us">
+        <h3>Follow Us</h3>
+        <ul>
+            <li>Facebook</li>
+            <li>Instagram</li>
+        </ul>
+    </div>
+
+    <div class="footer-separator"></div>
+
+    <p class="copyright">© 2025 Sustainify. All Rights Reserved</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const headerUsername = document.getElementById('headerUsername');
+    const sidebarUsername = document.getElementById('sidebarUsername');
+    const sidebarProfilePic = document.getElementById('sidebarProfilePic');
+    
+    // Load user profile data
+    fetch('get_profile.php', {credentials:'include'})
+        .then(res => res.json())
+        .then(data => {
+            if(!data.username) return;
+
+            headerUsername.textContent = data.username || 'Buyer';
+            sidebarUsername.textContent = data.username || 'Buyer';
+
+            const picUrl = data.profile_pic || 'uploads/profile/default.png';
+            sidebarProfilePic.style.backgroundImage = `url('${picUrl}')`;
+        })
+        .catch(e => console.error('Failed loading profile', e));
+    
+    // Load orders for each tab
+    loadOrders('all');
+});
+
+function loadOrders(tab) {
+    // In a real application, you would fetch orders from the server
+    // For now, we'll just show the existing HTML
+    
+    // Add animation to order cards
+    const orderCards = document.querySelectorAll(`#${tab} .order-card`);
+    orderCards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+    });
+}
+
+function switchTab(tab){
+    // Hide all tab pages
+    document.querySelectorAll(".tab-page").forEach(t => t.style.display = "none");
+    document.getElementById(tab).style.display = "block";
+
+    // Remove active from top buttons
+    document.querySelectorAll(".order-tabs button").forEach(b => b.classList.remove("active"));
+    document.querySelector(`[data-tab="${tab}"]`).classList.add("active");
+    
+    // Load orders for this tab
+    loadOrders(tab);
+}
+
+function viewOrderDetails(orderId) {
+    // In a real application, you would navigate to the order details page
+    showNotification(`Viewing details for order #${orderId}`, 'info');
+}
+
+function buyAgain(orderId) {
+    // In a real application, you would add the product to the cart
+    showNotification(`Product from order #${orderId} added to cart`, 'success');
+    
+    // Add animation to the button
+    event.target.innerHTML = '<i class="fas fa-check"></i> Added to Cart';
+    event.target.classList.add('disabled');
+    
+    setTimeout(() => {
+        event.target.innerHTML = 'Buy Again';
+        event.target.classList.remove('disabled');
+    }, 2000);
+}
+
+function trackOrder(orderId) {
+    // In a real application, you would navigate to the order tracking page
+    showNotification(`Tracking order #${orderId}`, 'info');
+}
+
+function rateProduct(orderId) {
+    // In a real application, you would navigate to the product rating page
+    showNotification(`Rating product from order #${orderId}`, 'info');
+}
+
+function showNotification(message, type = 'info') {
+    // Remove any existing notifications
+    const existingNotifications = document.querySelectorAll('.notification');
+    existingNotifications.forEach(notification => {
+        notification.style.animation = 'slideOutRight 0.3s ease';
+        setTimeout(() => {
+            document.body.removeChild(notification);
+        }, 300);
+    });
+    
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    
+    // Add icon based on type
+    let icon = 'fa-info-circle';
+    if (type === 'success') icon = 'fa-check-circle';
+    if (type === 'error') icon = 'fa-exclamation-circle';
+    
+    notification.innerHTML = `
+        <i class="fas ${icon}"></i>
+        <span>${message}</span>
+    `;
+    
+    // Add to page
+    document.body.appendChild(notification);
+    
+    // Auto remove after 3 seconds
+    setTimeout(() => {
+        notification.style.animation = 'slideOutRight 0.3s ease';
+        setTimeout(() => {
+            if (document.body.contains(notification)) {
+                document.body.removeChild(notification);
+            }
+        }, 300);
+    }, 3000);
+}
+
+function search(){
+    let q = document.getElementById("searchBox").value.toLowerCase();
+    if(q.includes("eco")) {
+        showNotification('You are already on the Eco Purchases page.', 'info');
+        return;
+    }
+    
+    showNotification('No matching result found.', 'error');
+}
+
+// Add slide out animation
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideOutRight {
+        from { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+        to { 
+            opacity: 0;
+            transform: translateX(30px);
+        }
+    }
+`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #e6e6e6;
+}
+
+.top-header {
+    background: #d9d9d9;
+    padding: 0 30px 10px;
+}
+
+.header-top-links {
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.header-top-links a {
+    text-decoration: none;
+    color: black;
+}
+
+.header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-box {
+    width: 45px;
+    height: 40px;
+    background: #bdbdbd;
+}
+
+.search-area {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.search-bar {
+    width: 300px;
+    padding: 8px;
+    background: white;
+    border: none;
+}
+
+.search-btn {
+    padding: 8px 12px;
+    background: #bbb;
+    border: none;
+    cursor: pointer;
+}
+
+.right-icons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-dot {
+    width: 12px;
+    height: 12px;
+    background: #bdbdbd;
+    border-radius: 50%;
+}
+
+.page-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 1300px;
+    margin: 30px auto;
+    gap: 20px;
+}
+
+.sidebar {
+    width: 250px;
+    background: #d9d9d9;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.profile-card {
+    text-align: center;
+}
+
+.profile-pic {
+    width: 70px;
+    height: 70px;
+    background: #bbb;
+    border-radius: 50%;
+    margin: 0 auto;
+}
+
+.username {
+    margin: 10px 0 5px;
+    font-weight: bold;
+}
+
+.sidebar-menu {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.sidebar-menu li a {
+    color: black;
+    text-decoration: none;
+}
+
+.sidebar-menu li {
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.sidebar-menu li:hover {
+    background: #c7c7c7;
+    cursor: pointer;
+}
+
+.sidebar-menu .active a {
+    font-weight: bold;
+    color: green;
+}
+
+.menu-title {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.content {
+    flex: 1;
+    background: #d9d9d9;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.subtitle {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.profile-form input {
+    padding: 8px;
+    border: none;
+    background: white;
+}
+
+.email-row, .gender-row, .dob-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.change-link, .add-link {
+    color: blue;
+    text-decoration: none;
+}
+
+.save-btn {
+    padding: 8px 15px;
+    background: #b5b5b5;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+footer {
+    background: white;
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #ccc;
+}
+
+footer h4 {
+    margin-bottom: 10px;
+}
+
+.payment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 60px);
+    grid-template-rows: repeat(3, 30px);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.pay-box {
+    width: 60px;
+    height: 30px;
+    background: #bdbdbd;
+}

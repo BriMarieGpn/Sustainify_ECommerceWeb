@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sustainify My Purchases</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{background:#eee;}
+
+
+header{
+    background:#d9d9d9;
+    padding:10px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    border-bottom:1px solid #bcbcbc;
+} 
+.header-row1{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.header-row1 .start-follow{font-size:14px;}
+.header-row1 .username-dawg{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    cursor:pointer;
+}
+.header-row2{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+.logo-box{
+    width:60px;
+    height:60px;
+    background:#aaa;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    font-size:20px;
+}
+.header-title{
+    font-size:24px;
+    font-weight:bold;
+    margin-left:10px;
+}
+.searchbar{
+    flex:1;
+    display:flex;
+    margin-left:20px;
+    margin-right:20px;
+}
+.searchbar input{
+    flex:1;
+    padding:8px;
+    border:1px solid #999;
+}
+.searchbar button{
+    padding:8px 15px;
+    border:1px solid #777;
+    background:#c8c8c8;
+    cursor:pointer;
+}
+.cart-icon{font-size:24px;}
+
+
+.main-content{
+    display:flex;
+    padding:20px;
+    gap:20px;
+}
+
+
+aside{
+    width:250px;
+    background:#dcdcdc;
+    border:1px solid #bbb;
+    padding:20px;    display:flex;
+    flex-direction:column;
+}
+.profile-header{text-align:center;border-bottom:1px solid #bfbfbf;padding-bottom:15px;}
+.profile-header [role="img"]{
+    font-size:45px;
+    margin-bottom:10px;
+}
+.profile-header p:last-child{font-size:13px;color:#555;cursor:pointer;}
+
+
+.sidebar-menu{
+    flex:1;
+    margin-top:15px;
+    display:flex;
+    flex-direction:column;
+    padding-top:10px;
+}
+.sidebar-menu p{
+    padding:8px 12px;
+    cursor:pointer;
+    transition:0.2s;
+}
+.sidebar-menu p.bold{font-weight:bold;}
+.sidebar-menu p:hover{font-weight:bold; background:#d0d0d0;}
+
+
+
+
+main{
+    flex:1;
+    background:#fff;
+    border:1px solid #cfcfcf;
+    padding:20px;
+}
+
+
+.order-tabs{
+    display:flex;
+    background:#ccc;
+    gap:0;
+    padding:5px 0;
+    border-radius:4px;
+    margin-bottom:20px;
+}
+.order-tabs button{
+    flex:1;
+    background:none;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+    font-size:16px;
+    border-bottom:3px solid transparent;
+}
+.order-tabs button.active{
+    border-bottom:4px solid #000;
+    font-weight:bold;
+}
+
+
+.order-card{
+    background:#f7f7f7;
+    border:1px solid #cfcfcf;
+    padding:20px;
+    margin-bottom:25px;
+}
+.order-header{display:flex;justify-content:space-between;margin-bottom:15px;}
+.status-orange{color:orange;font-weight:bold;}
+.status-gray{color:#333;font-weight:bold;}
+.status-green{color:green;font-weight:bold;}
+.status-blue{color:blue;font-weight:bold;} /* To Ship blue */
+.status-red{color:red;font-weight:bold;} /* For return/refund */
+.order-body{display:flex;gap:20px;align-items:flex-start;}
+.img-placeholder{width:130px;height:130px;background:#cfcfcf;border:1px solid #b3b3b3;}
+.details{flex:1;}
+.details p{margin:3px 0;}
+.price{text-align:right;}
+.order-footer{margin-top:20px;text-align:right;display:flex;justify-content:flex-end;gap:12px;}
+.btn-gray{padding:8px 18px;background:#e0e0e0;border:1px solid #a1a1a1;cursor:pointer;}
+.btn-orange{padding:8px 18px;background:orange;color:black;border:none;cursor:pointer;}
+.btn-green{padding:8px 18px;background:green;color:white;border:none;}
+
+
+
+
+footer{
+    background:#dcdcdc;
+    padding:40px;
+    margin-top:40px;
+    border-top:1px solid #bababa;
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    position:relative;
+}
+footer div{
+    flex:1 1 23%;
+    background:#d9d9d9;
+    padding:15px;
+    border-radius:4px;
+    position:relative;
+}
+footer ul{list-style:none;}
+footer ul li{margin:5px 0;}
+.payment-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-gap:8px;
+    margin-top:10px;
+}
+.payment-grid div{
+    background:#bbb;
+    height:10px;
+}
+
+
+
+
+footer hr{
+    border:none;
+    border-top:2px solid #000;
+    margin:5px 0;
+    width:100%;
+}
+
+
+footer p{
+    text-align:center;
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+
+<header>
+    <div class="header-row1">
+        <div class="start-follow">Start Selling | Follow us on</div>
+        <div class="username-dawg"><div role="img">👤</div><p>Username_Dawg</p></div>
+    </div>
+    <div class="header-row2">
+        <div style="display:flex;align-items:center;">
+            <div class="logo-box">LOGO</div>
+            <div class="header-title">Sustainify</div>
+        </div>
+        <div class="searchbar">
+            <input type="text" id="searchBox" placeholder="Search...">
+            <button onclick="search()">Search</button>
+        </div>
+        <div class="cart-icon">🛒</div>
+    </div>
+</header>
+
+
+<div class="main-content">
+    <aside>
+        <div class="profile-header">
+            <div role="img">👤</div>
+            <p>Username_Dawg</p>
+            <p>Edit Profile</p>
+        </div>
+        <div class="sidebar-menu">
+            <p class="bold">My Account</p>
+            <p>My Purchases</p>
+            <p onclick="switchTab('pay')">To Pay</p>
+            <p onclick="switchTab('ship')">To Ship</p>
+            <p onclick="switchTab('receive')">To Receive</p>
+            <p onclick="switchTab('completed')">Completed</p>
+            <p onclick="switchTab('cancelled')">Cancelled</p>
+            <p onclick="switchTab('return')">Return/Refund</p>
+            <p class="bold">Notifications</p>
+            <p class="bold">My Eco Vouchers</p>
+            <p class="bold">My Eco Purchases</p>
+        </div>
+    </aside>
+
+
+    <main>
+        <div class="order-tabs">
+            <button class="active" data-tab="pay" onclick="switchTab('pay')">To Pay</button>
+            <button data-tab="ship" onclick="switchTab('ship')">To Ship</button>
+            <button data-tab="receive" onclick="switchTab('receive')">To Receive</button>
+            <button data-tab="completed" onclick="switchTab('completed')">Completed</button>
+            <button data-tab="cancelled" onclick="switchTab('cancelled')">Cancelled</button>
+            <button data-tab="return" onclick="switchTab('return')">Return/Refund</button>
+        </div>
+
+
+       
+        <section id="pay" class="tab-page" style="display:block;">
+            <div class="order-card">
+                <div class="order-header"><p>ShopSellerName</p><span class="status-orange">TO PAY</span></div>
+                <div class="order-body">
+                    <div class="img-placeholder"></div>
+                    <div class="details"><p>Eco Bag</p><p>Organic Cotton – Beige</p><p>Qty:1</p></div>
+                    <div class="price"><p>Total:</p><h3>₱999</h3></div>
+                </div>
+                <div class="order-footer"><button class="btn-gray">Cancel Order</button><button class="btn-orange">Proceed to Pay</button></div>
+            </div>
+        </section>
+
+
+     
+        <section id="ship" class="tab-page" style="display:none;">
+            <div class="order-card">
+                <div class="order-header"><p>ShopSellerName</p><span class="status-blue">TO SHIP</span></div>
+                <div class="order-body">
+                    <div class="img-placeholder"></div>
+                    <div class="details"><p>Eco Bottle</p><p>Reusable – Blue</p><p>Qty:2</p></div>
+                    <div class="price"><p>Total:</p><h3>₱499</h3></div>
+                </div>
+                <div class="order-footer"><button class="btn-gray">Contact Seller</button></div>
+            </div>
+        </section>
+
+
+       
+        <section id="receive" class="tab-page" style="display:none;">
+            <div class="order-card">
+                <div class="order-header"><p>ShopSellerName</p><span class="status-green">TO RECEIVE</span></div>
+                <div class="order-body">
+                    <div class="img-placeholder"></div>
+                    <div class="details"><p>Eco Cup</p><p>Reusable – Green</p><p>Qty:1</p></div>
+                    <div class="price"><p>Total:</p><h3>₱299</h3></div>
+                </div>
+                <div class="order-footer">
+                    <button class="btn-gray">Request for Return/Refund</button>
+                    <button class="btn-green">Order Received</button>
+                </div>
+            </div>
+        </section>
+
+
+       
+        <section id="completed" class="tab-page" style="display:none;">
+            <div class="order-card">
+                <div class="order-header"><p>ShopSellerName</p><span class="status-green">COMPLETED</span></div>
+                <div class="order-body">
+                    <div class="img-placeholder"></div>
+                    <div class="details">
+                        <p>Reusable Straw Set</p>
+                        <p>Bamboo – 5 pcs</p>
+                        <p>Qty:2</p>
+                    </div>
+                    <div class="price"><p>Total:</p><h3>₱350</h3></div>
+                </div>
+                <div class="order-footer">
+                    <button class="btn-gray">Rate</button>
+                    <button class="btn-green">Buy Again</button>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="cancelled" class="tab-page" style="display:none;">
+            <div class="order-card">
+                <div class="order-header"><p>ShopSellerName</p><span class="status-red">CANCELLED</span></div>
+                <div class="order-body">
+                    <div class="img-placeholder"></div>
+                    <div class="details"><p>Eco Bag Large</p><p>Black – Large</p><p>Qty:1</p></div>
+                    <div class="price"><p>Total:</p><h3>₱499</h3></div>
+                </div>
+                <div class="order-footer"><button class="btn-gray">Buy Again</button></div>
+            </div>
+        </section>
+
+
+       
+        <section id="return" class="tab-page" style="display:none;">
+            <div class="order-card">
+                <div class="order-header"><p>ShopSellerName</p><span class="status-orange">RETURN/REFUND</span></div>
+                <div class="order-body">
+                    <div class="img-placeholder"></div>
+                    <div class="details">
+                        <p>Reusable Cup</p>
+                        <p>Green – 350ml</p>
+                        <p>Qty:1</p>
+                    </div>
+                    <div class="price"><p>Total:</p><h3>₱250</h3></div>
+                </div>
+                <div class="order-footer">
+                    <button class="btn-gray">Cancel Refund</button>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+
+<footer>
+    <div>
+        <h3>Customer Service</h3>
+        <ul>
+            <li>Addresses</li>
+            <li>Payment Methods</li>
+            <li>Sustainify Coins</li>
+            <li>Return & Refund</li>  
+        </ul>
+    </div>
+    <div>
+        <h3>About Sustainify</h3>
+        <ul>
+            <li>About Us</li>
+            <li>Policies</li>
+            <li>Flash Deals</li>
+            <li>Contact Us</li>
+        </ul>
+    </div>
+    <div>
+        <h3>Payment</h3>
+        <div class="payment-grid">
+            <div></div><div></div><div></div>
+            <div></div><div></div><div></div>
+            <div></div><div></div><div></div>
+        </div>
+    </div>
+    <div>
+        <h3>Follow Us</h3>
+        <ul>
+            <li>Facebook</li>
+            <li>Instagram</li>
+        </ul>
+    </div>
+
+
+    <hr>
+    <p>© 2025 Sustainify. All Rights Reserved</p>
+</footer>
+
+
+<script>
+function switchTab(tab){
+    document.querySelectorAll(".tab-page").forEach(t=>t.style.display="none");
+    document.getElementById(tab).style.display="block";
+    document.querySelectorAll(".order-tabs button").forEach(b=>b.classList.remove("active"));
+    document.querySelector(`[data-tab="${tab}"]`).classList.add("active");
+}
+
+
+function search(){
+    let q = document.getElementById("searchBox").value.toLowerCase();
+    if(q.includes("pay")) return switchTab("pay");
+    if(q.includes("ship")) return switchTab("ship");
+    if(q.includes("receive")) return switchTab("receive");
+    if(q.includes("completed")) return switchTab("completed");
+    if(q.includes("cancelled")) return switchTab("cancelled");
+    if(q.includes("return")) return switchTab("return");
+    alert("No matching result found.");
+}
+</script>
+
+
+</body>
+</html>
+
+
+

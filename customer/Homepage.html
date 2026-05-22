@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Sustainify - Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=stylesheet" rel="stylesheet">
+<style>
+  /* Reset and base styles */
+  * {
+        color: #2e3a2f !important;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Roboto', Arial, sans-serif;
+    }
+
+    body {
+        background: #f0faf0;
+        overflow-x: hidden;
+    }
+
+    /* Animation keyframes */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    @keyframes slideDown {
+        from { 
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes slideUp {
+        from { 
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+
+    header {
+        background: #a5d6a7;
+        padding: 10px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        border-bottom: 1px solid #8bc34a;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        animation: slideDown 0.5s ease;
+    }
+
+    .header-row1 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header-row1 .start-follow {
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+    
+    .header-row1 .start-follow:hover {
+        color: #145214 !important;
+    }
+
+    .header-row1 .username-dawg {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        padding: 5px 10px;
+        border-radius: 20px;
+        transition: background-color 0.3s ease;
+    }
+    
+    .header-row1 .username-dawg:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .header-row2 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .logo-box {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .logo-box img {
+        width: 80%;
+        height: 80%;
+        object-fit: contain;
+    }
+
+    .header-title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-left: 10px;
+        font-family: 'Montserrat', sans-serif;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+    
+    .header-title:hover {
+        color: #145214 !important;
+    }
+
+    .searchbar {
+        flex: 1;
+        display: flex;
+        margin-left: 20px;
+        margin-right: 20px;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+    }
+    
+    .searchbar:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .searchbar input {
+        flex: 1;
+        padding: 12px 15px;
+        border: none;
+        background: white;
+        font-size: 14px;
+        outline: none;
+    }
+
+    .searchbar button {
+        padding: 12px 20px;
+        border: none;
+        background: #4caf50;
+        cursor: pointer;
+        color: white;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+    
+    .searchbar button:hover {
+        background: #388e3c;
+    }
+
+    /* Fixed cart icon styling */
+    .cart-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    .cart-container:hover {
+        transform: scale(1.1);
+    }
+    
+    .cart-icon {
+        font-size: 24px;
+        background: #28bb2d;
+        color: white !important;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 6px rgba(76, 175, 80, 0.4);
+        transition: box-shadow 0.3s ease;
+    }
+    
+    .cart-container:hover .cart-icon {
+        box-shadow: 0 6px 10px rgba(76, 175, 80, 0.7);
+    }
+    
+    .cart-count {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: #ff5252;
+        color: white !important;
+        font-size: 11px;
+        font-weight: bold;
+        min-width: 18px;
+        height: 18px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 4px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        animation: pulse 2s infinite;
+    }
+
+  /* Banner */
+  .banner {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    animation: slideUp 0.7s ease;
+  }
+  .banner-main,
+  .banner-side > div {
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .banner-main:hover,
+  .banner-side > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+  
+  .banner-main {
+    flex: 3;
+    height: 180px;
+    position: relative;
+  }
+  
+  .banner-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .banner-side > div {
+    height: 85px;
+    position: relative;
+  }
+
+  /* Feature navigation */
+  .feature-nav {
+    display: flex;
+    justify-content: space-around;
+    background: #e6f2e6;
+    padding: 15px 0;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    animation: slideUp 0.9s ease;
+  }
+  
+  .feature-nav div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+  
+  .feature-nav div:hover {
+    background-color: rgba(76, 175, 80, 0.1);
+    transform: translateY(-3px);
+  }
+  
+  .feature-nav div img {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 8px;
+    transition: transform 0.3s ease;
+  }
+  
+  .feature-nav div:hover img {
+    transform: scale(1.1);
+  }
+  
+  .feature-nav div span {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* Daily Discover grid */
+  .daily-discover-title {
+    font-weight: bold;
+    background: #e6f2e6;
+    padding: 12px 0;
+    text-align: center;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    animation: slideUp 1.1s ease;
+  }
+  
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    animation: fadeIn 1.3s ease;
+  }
+  
+  .product-item {
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 12px;
+    text-align: center;
+    user-select: none;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+  }
+  
+  .product-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  }
+  
+  .product-item img {
+    background: #e9f7c2;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  
+  .product-item:hover img {
+    transform: scale(1.05);
+  }
+  
+  .product-name {
+    font-weight: 600;
+    margin-bottom: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+  }
+  
+  .product-price {
+    font-weight: 700;
+    font-size: 16px;
+    color: #4caf50 !important;
+  }
+
+  /* See More button */
+  .see-more-btn {
+    display: block;
+    margin: 25px auto 40px;
+    padding: 12px 25px;
+    background: #4caf50;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    color: white !important;
+    font-size: 16px;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+  }
+  
+  .see-more-btn:hover {
+    background: #388e3c;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(76, 175, 80, 0.4);
+  }
+  
+  .see-more-btn:active {
+    transform: translateY(1px);
+  }
+
+  /* Loading indicator */
+  .loading {
+    text-align: center;
+    padding: 20px;
+    font-weight: bold;
+    color: #4a6f12;
+    font-size: 18px;
+    animation: pulse 1.5s infinite alternate;
+  }
+
+  /* Footer */
+  footer {
+        background: #a5d6a7;
+        padding: 40px 40px 20px 40px;
+        text-decoration: none;
+        margin-top: 40px;
+        border-top: none;
+        color: #2e3a2f;
+        font-size: 14px;
+        font-weight: 400;
+        font-family: 'Roboto', Arial, sans-serif;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 10px;
+        align-items: flex-start;
+        box-shadow: 0 -3px 6px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.3s ease;
+    }
+    
+    footer:hover {
+        background-color: #8bc34a;
+    }
+
+    footer > div.footer-section {
+        width: 23%;
+        display: flex;
+        text-decoration: none;
+        flex-direction: column;
+    }
+    
+    footer > div.footer-section.follow-us {
+        margin-left: auto;
+    }
+
+    footer h3 {
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    footer ul {
+        list-style-type: none;
+        padding-left: 0;
+        margin: 0;
+    }
+
+    footer ul li {
+        margin: 5px 0;
+        font-weight: 400;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    footer ul li:hover {
+        transform: translateX(5px);
+        color: #145214 !important;
+    }
+
+    .payment-logos {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        grid-template-rows: repeat(3, auto);
+        gap: 8px 40px;
+        justify-content: start;
+        align-items: center;
+    }
+
+    .payment-logos img {
+        height: 115px;
+        width: auto;
+        object-fit: contain;
+        cursor: pointer;
+        filter: none;
+        transition: transform 0.3s ease;
+    }
+    
+    .payment-logos img:hover {
+        transform: scale(1.1);
+    }
+
+    .footer-separator {
+        border-top: 1px solid #2e3a2f;
+        margin: 15px 0 10px 0;
+        width: 100%;
+        opacity: 0.6;
+    }
+
+    footer p.copyright {
+        text-align: left;
+        font-size: 13px;
+        margin: 0;
+        color: #2e3a2f;
+        opacity: 0.8;
+        font-weight: 400;
+        width: 100%;
+    }
+
+    /* User dropdown styles */
+    .dropdown-wrapper {
+        position: relative;
+        display: inline-block;
+    }
+
+    .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 45px;
+        right: 0;
+        min-width: 160px;
+        background-color: white;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        z-index: 1000;
+        animation: slideDown 0.3s ease;
+    }
+
+    .dropdown-menu a {
+        display: block;
+        padding: 12px 16px;
+        text-decoration: none;
+        color: #2e3a2f !important;
+        font-size: 14px;
+        transition: background 0.2s;
+    }
+
+    .dropdown-menu a:hover {
+        background-color: #e6f2e6;
+    }
+
+    #profilePic {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 8px;
+        border: 2px solid #4CAF50;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    #profilePic:hover {
+        transform: scale(1.1);
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 1200px) {
+        .product-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .product-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        
+        .banner {
+            flex-direction: column;
+        }
+        
+        .banner-main {
+            height: 150px;
+        }
+        
+        .feature-nav {
+            flex-wrap: wrap;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .product-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .header-row2 {
+            flex-direction: column;
+        }
+        
+        .searchbar {
+            width: 100%;
+            margin: 10px 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-row1">
+    <div class="start-follow">Start Selling | Follow us on</div>
+    <div class="dropdown-wrapper">
+      <div class="username-dawg" aria-label="User profile" id="userDropdown">
+        <img id="profilePic" src="uploads/profile/default.png" alt="Profile">
+        <p id="usernameText">Buyer ▼</p>
+      </div>
+      <div class="dropdown-menu" id="dropdownMenu">
+        <a href="profile.html">My Profile</a>
+        <a href="mypurchases.html?tab=pay">My Purchases</a>
+        <a href="logout.php">Log Out</a>
+      </div>
+    </div>
+  </div>
+  <div class="header-row2">
+        <div style="display:flex;align-items:center;">
+            <div class="logo-box"  onclick="window.location.href='Homepage.html?tab=ship'" >
+                <img src="Logo.png" alt="Sustainify Logo">
+            </div>
+            <div class="header-title" onclick="window.location.href='Homepage.html?tab=ship'">Sustainify</div>
+        </div>
+        <div class="searchbar">
+            <input type="text" id="searchBox" placeholder="Search...">
+            <button onclick="search()">Search</button>
+        </div>
+    <!-- Fixed cart structure -->
+    <div class="cart-container" aria-label="Shopping cart" onclick="window.location.href='cart.php'">
+        <div class="cart-icon">🛒</div>
+        <div class="cart-count" id="cartCount">0</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="banner" role="region" aria-label="Promotional banner">
+    <div class="banner-main" tabindex="0" aria-label="Shop smart, live green main banner">
+      <img src="Grass.jpg" alt="Shop smart, live green" style="width:100%; height:100%; object-fit: fill; border-radius: 6px;"/>
+    </div>
+    <div class="banner-side">
+      <div style="background-color:#a7b26e; border-radius:6px; height:85px; position: relative;">
+        <img src="Matcha.jpg" alt="Shop smart, live green" style="width:100%; height:100%; object-fit: none; border-radius: 6px;"/>
+      </div>
+      <div style="background-color:#a7b26e; border-radius:6px; height:85px; position: relative;">
+      <img src="Matcha.jpg" alt="Shop smart, live green" style="width:100%; height:100%; object-fit: cover; border-radius: 6px;"/>
+      </div>
+    </div>
+  </div>
+
+  <nav class="feature-nav" aria-label="Quick access navigation">
+    <div role="link" tabindex="0" aria-label="profile">
+      <img src="Profile.png" onclick="window.location.href='profile.html?tab=Profile'"/>
+      <p onclick="window.location.href='profile.html?tab=Profile'">My Account</p>
+    </div>
+    <div role="link" tabindex="0" aria-label="My Purchases">
+      <img src="Checklist.png" onclick="window.location.href='mypurchases.html?tab=pay'">
+      <span onclick="window.location.href='mypurchases.html?tab=pay'">My Purchases</span>
+    </div>
+    <div role="link" tabindex="0" aria-label="Notifications">
+      <img src="Notif.png" alt="" onclick="window.location.href='sustainify updates.html?tab=return'" />
+      <p onclick="window.location.href='sustainify updates.html?tab=return'">Sustainify Updates</p>
+    </div>
+    <div role="link" tabindex="0" aria-label="My Eco Voucher">
+      <img src="Voucher.png" alt="" onclick="window.location.href='eco voucher.html'" style="cursor:pointer;" />
+      <span onclick="window.location.href='eco voucher.html'" style="cursor:pointer;">My Eco Voucher</span>
+    </div>
+    <div role="link" tabindex="0" aria-label="Eco Purchases">
+      <img src="Purchase.png" alt="" onclick="window.location.href='Eco Purchases.html?tab=return'" />
+      <span onclick="window.location.href='Eco Purchases.html?tab=return'"> My Eco Purchases</span>
+    </div>
+  </nav>
+
+  <section aria-label="Daily Discover products" tabindex="0">
+            <div class="daily-discover-title">DAILY DISCOVER</div>
+            <div class="product-grid" id="productGrid" role="list" aria-label="Product list">
+                <!-- Products will be loaded here via JavaScript -->
+                <div class="loading">Loading products...</div>
+            </div>
+            <button class="see-more-btn" id="seeMoreBtn" aria-label="See more products" style="display:none;">See More</button>
+        </section>
+
+</main>
+
+<footer>
+  <div class="footer-section">
+      <h3>Customer Service</h3>
+      <ul>
+          <li>Addresses</li>
+          <li>Payment Methods</li>
+          <li>Sustainify Coins</li>
+          <li>Return & Refund</li>
+      </ul>
+  </div>
+  <div class="footer-section">
+      <h3>About Sustainify</h3>
+      <ul>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="policies.html">Policies</a></li>
+          <li>Flash Deals</li>
+          <li><a href="contactus.html">Contact Us</a></li>
+      </ul>
+  </div>
+  <div class="footer-section">
+    <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PAYMENT</strong>
+      <div class="payment-logos" aria-label="Payment methods">
+        <a href="#" aria-label="GCash"><img src="logo2.webp" alt="GCash" style="width: 200px; height: 100px;"/></a>
+      </div>
+  </div>
+  <div class="footer-section follow-us">
+      <h3>Follow Us</h3>
+      <ul>
+          <li>Facebook</li>
+          <li>Instagram</li>
+      </ul>
+  </div>
+  <div class="footer-separator"></div>
+  <p class="copyright">© 2025 Sustainify. All Rights Reserved</p>
+</footer>
+
+<script>
+// Global variables
+let offset = 0;
+const limit = 12;
+let isLoading = false;
+let hasMoreProducts = true;
+
+// Dropdown Toggle
+const userDropdown = document.getElementById('userDropdown');
+const dropdownMenu = document.getElementById('dropdownMenu');
+const usernameText = document.getElementById('usernameText');
+
+if (userDropdown && dropdownMenu) {
+    userDropdown.addEventListener('click', function(e){
+        e.preventDefault();
+        dropdownMenu.style.display = dropdownMenu.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(e){
+        const wrapper = document.querySelector('.dropdown-wrapper');
+        if (wrapper && !wrapper.contains(e.target)){
+            dropdownMenu.style.display = 'none';
+        }
+    });
+}
+
+// Fetch username and profile picture from database
+document.addEventListener("DOMContentLoaded", function() {
+    // Load user info
+    fetch('get_userinfo.php', { 
+        credentials: 'include',
+        method: 'GET'
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log('User data:', data); // Debug log
+        
+        // Update username
+        if (data.username && data.username !== 'Guest') {
+            if (usernameText) {
+                usernameText.textContent = data.username + ' ▼';
+            }
+        }
+        
+        // Update profile picture
+        if (data.profile_pic) {
+            const profilePic = document.getElementById('profilePic');
+            if (profilePic) {
+                profilePic.src = 'uploads/profile/' + data.profile_pic;
+                
+                // Handle image load error
+                profilePic.onerror = function() {
+                    this.src = 'uploads/profile/default.png';
+                };
+            }
+        }
+    })
+    .catch(err => {
+        console.error('Error fetching user info:', err);
+    });
+    
+    // Load initial products
+    loadProducts();
+    
+    // Update cart count
+    updateCartCount();
+});
+
+// Function to load products
+function loadProducts(searchTerm = '') {
+    if (isLoading || !hasMoreProducts) return;
+    
+    isLoading = true;
+    
+    // Show loading indicator
+    if (offset === 0) {
+        document.getElementById('productGrid').innerHTML = '<div class="loading">Loading products...</div>';
+    }
+    
+    // Build URL with parameters
+    let url = `get_products.php?offset=${offset}&limit=${limit}`;
+    if (searchTerm) {
+        url += `&search=${encodeURIComponent(searchTerm)}`;
+    }
+    
+    fetch(url)
+    .then(response => response.json())
+    .then(data => {
+        const productGrid = document.getElementById('productGrid');
+        const seeMoreBtn = document.getElementById('seeMoreBtn');
+        
+        // Clear loading indicator
+        if (offset === 0) {
+            productGrid.innerHTML = '';
+        }
+        
+        if (data.products && data.products.length > 0) {
+            // Add products to the grid
+            data.products.forEach((product, index) => {
+                const card = document.createElement("div");
+                card.className = "product-item";
+                card.setAttribute("role", "listitem");
+                card.setAttribute("tabindex", "0");
+                card.setAttribute("onclick", `window.location.href='product.php?id=${product.id}'`);
+                
+                // Add animation delay for staggered effect
+                card.style.animation = `slideUp 0.5s ease ${index * 0.05}s forwards`;
+                card.style.opacity = '0';
+                
+                const imagePath = product.image ? `uploads/products/${product.image}` : 'Logo.png';
+                card.innerHTML = `
+                    <img alt="${product.name}" src="${imagePath}" onerror="this.src='Logo.png'" />
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-price">₱${product.price}</div>
+                `;
+                productGrid.appendChild(card);
+            });
+            
+            // Update offset
+            offset += data.products.length;
+            
+            // Check if there might be more products
+            if (data.products.length < limit) {
+                hasMoreProducts = false;
+                seeMoreBtn.style.display = 'none';
+            } else {
+                seeMoreBtn.style.display = 'block';
+            }
+        } else {
+            // No products found
+            if (offset === 0) {
+                productGrid.innerHTML = '<div class="loading">No products found</div>';
+            }
+            hasMoreProducts = false;
+            seeMoreBtn.style.display = 'none';
+        }
+        
+        isLoading = false;
+    })
+    .catch(err => {
+        console.error('Error fetching products:', err);
+        document.getElementById('productGrid').innerHTML = '<div class="loading">Error loading products</div>';
+        isLoading = false;
+    });
+}
+
+// See More button functionality
+document.getElementById("seeMoreBtn").addEventListener("click", function () {
+    loadProducts();
+});
+
+// Search functionality
+function search() {
+    const searchTerm = document.getElementById('searchBox').value;
+    offset = 0;
+    hasMoreProducts = true;
+    loadProducts(searchTerm);
+}
+
+// Allow search on Enter key
+document.getElementById('searchBox').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        search();
+    }
+});
+
+// Function to update cart count in header - FIXED
+function updateCartCount() {
+    fetch('get_cart_count.php')
+    .then(response => response.json())
+    .then(data => {
+        const cartCountElement = document.getElementById('cartCount');
+        if (cartCountElement) {
+            cartCountElement.textContent = data.count;
+            
+            // Hide count if it's 0
+            if (data.count == 0) {
+                cartCountElement.style.display = 'none';
+            } else {
+                cartCountElement.style.display = 'flex';
+            }
+        }
+    })
+    .catch(error => {
+        console.error('Error updating cart count:', error);
+    });
+}
+</script>
+
+</body>
+</html>

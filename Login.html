@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainify - Login</title>
+
+    <style>
+        body { margin: 0; font-family: Arial; background: #ffffffea; }
+
+        header {
+            background: #8ab135;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .wrapper {
+            display: flex;
+            justify-content: center;
+            padding: 50px 20px;
+        }
+        .info-box {
+            text-align: center;
+            margin-right: 40px;
+        }
+        .img-box {
+            width: 300px;
+            height: 300px;
+            object-fit: contain
+            border-radius: 6px;
+        }
+        .login-box {
+            width: 320px;
+            background: #fff;
+            padding: 25px;
+            border-radius: 6px;
+            box-shadow: 0 0 6px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 300px;
+            padding: 9px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 145px;
+            border: 1px solid #4f4f4f;
+            border-radius: 4px;
+            transition: all 0.2s ease-in;
+            position: relative;
+            overflow: hidden;
+            font-size: 10px;
+            cursor: pointer;
+            color: black;
+            z-index: 1;
+        }
+
+        .button:before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%) scaleY(1) scaleX(1.25);
+            top: 100%;
+            width: 140%;
+            height: 180%;
+            background-color: rgba(0, 0, 0, 0.05);
+            border-radius: 50%;
+            display: block;
+            transition: all 0.5s 0.1s cubic-bezier(0.55, 0, 0.1, 1);
+            z-index: -1;
+        }
+
+        .button:after {
+            content: "";
+            position: absolute;
+            left: 55%;
+            transform: translateX(-50%) scaleY(1) scaleX(1.45);
+            top: 180%;
+            width: 160%;
+            height: 190%;
+            background-color: #12ba12;
+            border-radius: 50%;
+            display: block;
+            transition: all 0.5s 0.1s cubic-bezier(0.55, 0, 0.1, 1);
+            z-index: -1;
+        }
+
+        .button:hover {
+            color: #ffffff;
+            border: 1px solid #8ab135;
+        }
+
+        .button:hover:before {
+            top: -35%;
+            background-color: #8ab135;
+            transform: translateX(-50%) scaleY(1.3) scaleX(0.8);
+        }
+
+        .button:hover:after {
+            top: -45%;
+            background-color: #8ab135;
+            transform: translateX(-50%) scaleY(1.3) scaleX(0.8);        
+        }
+
+        a {
+            text-decoration: none;
+            color: black;
+            font-size: 14px;
+        }
+        footer {
+            background: #8ab135;
+            padding: 30px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div><b>Sustainify</b> Login</div>
+    <a href="##">Start Selling</a>
+</header>
+
+<div class="wrapper">
+    <div class="info-box">
+        <img src="suslogo.png" class="img-box">
+        <p>Shop smart, live green. Every cart makes a difference.</p>
+    </div>
+
+    <div class="login-box">
+        <h3>Log In</h3>
+
+        <input type="text" placeholder="Email">
+        <input type="password" placeholder="Password">
+
+        <button class="button">Log In</button>
+
+        <br><br>
+
+        <a href="#">Forgot Password?</a>
+        <br><br>
+        
+        <p>New to Sustainify?<a href="signup.html" style = "color: #8ab135;"> Sign Up</a></p>
+    </div>
+</div>
+
+<footer>
+    <div>
+        <h4>Customer Service</h4>
+        <p>Addresses<br>Payment Methods<br>Sustainify Coins<br>Return & Refund</p>
+    </div>
+    <div>
+        <h4>About Sustainify</h4>
+        <p>About Us<br>Policies<br>Flash Deals<br>Contact Us</p>
+    </div>
+    <div>
+        <h4>Payment</h4>
+        <p>Cards<br>Online Banking</p>
+    </div>
+    <div>
+        <h4>Follow Us</h4>
+        <p>Facebook<br>Instagram</p>
+    </div>
+</footer>
+
+</body>
+</html>

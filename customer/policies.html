@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Policies | Sustainify</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=stylesheet" rel="stylesheet">
+<style>
+    /* Reset and base styles */
+    * {
+        color: #2e3a2f !important;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Roboto', Arial, sans-serif;
+    }
+
+    body {
+        background: #f0faf0;
+        overflow-x: hidden;
+    }
+
+    /* Animation keyframes */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    @keyframes slideDown {
+        from { 
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes slideUp {
+        from { 
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes slideInLeft {
+        from { 
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes slideInRight {
+        from { 
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+
+    header {
+        background: #a5d6a7;
+        padding: 10px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        border-bottom: 1px solid #8bc34a;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        animation: slideDown 0.5s ease;
+    }
+
+    .header-row1 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header-row1 .start-follow {
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+    
+    .header-row1 .start-follow:hover {
+        color: #145214 !important;
+    }
+
+    .header-row1 .username-dawg {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        padding: 5px 10px;
+        border-radius: 20px;
+        transition: background-color 0.3s ease;
+    }
+    
+    .header-row1 .username-dawg:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .header-row2 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .logo-box {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #4caf50;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 4px 6px rgba(76, 175, 80, 0.4);
+    }
+    
+    .logo-box:hover {
+        transform: scale(1.1) rotate(10deg);
+        box-shadow: 0 6px 10px rgba(76, 175, 80, 0.7);
+    }
+
+    .logo-box img {
+        width: 80%;
+        height: 80%;
+        object-fit: contain;
+    }
+
+    .header-title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-left: 10px;
+        font-family: 'Montserrat', sans-serif;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+    
+    .header-title:hover {
+        color: #145214 !important;
+    }
+
+    .searchbar {
+        flex: 1;
+        display: flex;
+        margin-left: 20px;
+        margin-right: 20px;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+    }
+    
+    .searchbar:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .searchbar input {
+        flex: 1;
+        padding: 12px 15px;
+        border: none;
+        background: white;
+        font-size: 14px;
+        outline: none;
+    }
+
+    .searchbar button {
+        padding: 12px 20px;
+        border: none;
+        background: #4caf50;
+        cursor: pointer;
+        color: white;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+    
+    .searchbar button:hover {
+        background: #388e3c;
+    }
+
+    /* Cart icon styling */
+    .cart-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    .cart-container:hover {
+        transform: scale(1.1);
+    }
+    
+    .cart-icon {
+        font-size: 24px;
+        background: #4caf50;
+        color: white !important;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 6px rgba(76, 175, 80, 0.4);
+        transition: box-shadow 0.3s ease;
+    }
+    
+    .cart-container:hover .cart-icon {
+        box-shadow: 0 6px 10px rgba(76, 175, 80, 0.7);
+    }
+
+    /* Main Content Styles */
+    .policy-hub {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .hub-header {
+        text-align: center;
+        margin-bottom: 50px;
+        padding: 40px 20px;
+        background: linear-gradient(135deg, #e6f2e6 0%, #c8e6c9 100%);
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
+        animation: slideDown 0.7s ease;
+    }
+    
+    .hub-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+        animation: float 8s infinite ease-in-out;
+    }
+
+    .hub-header h1 {
+        font-size: 2.8rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+        font-family: 'Montserrat', sans-serif;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hub-header p {
+        font-size: 1.3rem;
+        color: #2e7d32;
+        position: relative;
+        z-index: 1;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .policy-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+        animation: fadeIn 1s ease;
+    }
+
+    .policy-card {
+        background: white;
+        border: 2px solid #e6f2e6;
+        border-radius: 15px;
+        padding: 30px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transform: translateY(0);
+        opacity: 0;
+        animation: slideUp 0.5s ease forwards;
+    }
+    
+    /* Staggered animation for cards */
+    .policy-card:nth-child(1) { animation-delay: 0.1s; }
+    .policy-card:nth-child(2) { animation-delay: 0.2s; }
+    .policy-card:nth-child(3) { animation-delay: 0.3s; }
+    .policy-card:nth-child(4) { animation-delay: 0.4s; }
+    .policy-card:nth-child(5) { animation-delay: 0.5s; }
+    .policy-card:nth-child(6) { animation-delay: 0.6s; }
+
+    .policy-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, #4caf50, #388e3c);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+    }
+
+    .policy-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        border-color: #4caf50;
+    }
+
+    .policy-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .card-icon {
+        font-size: 3rem;
+        color: #4caf50;
+        margin-bottom: 20px;
+        background: #e8f5e9;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+    
+    .policy-card:hover .card-icon {
+        transform: scale(1.1);
+        background-color: #c8e6c9;
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+        font-family: 'Montserrat', sans-serif;
+        transition: color 0.3s ease;
+    }
+    
+    .policy-card:hover .card-title {
+        color: #388e3c !important;
+    }
+
+    .card-description {
+        font-size: 1rem;
+        color: #37474f;
+        line-height: 1.6;
+    }
+
+    /* Modal Styles */
+    .policy-modal {
+        display: none; /* Hidden by default */
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.6);
+        animation: fadeIn 0.4s ease-out;
+    }
+
+    .modal-content {
+        background-color: #ffffff;
+        margin: 5% auto;
+        padding: 0;
+        border: none;
+        width: 80%;
+        max-width: 800px;
+        border-radius: 15px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        animation: slideInUp 0.5s ease-out;
+        display: flex;
+        flex-direction: column;
+        max-height: 90vh;
+    }
+
+    .modal-header {
+        background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+        color: white;
+        padding: 20px 30px;
+        border-radius: 15px 15px 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .modal-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+        animation: float 10s infinite ease-in-out reverse;
+    }
+
+    .modal-header h2 {
+        font-size: 1.8rem;
+        font-weight: bold;
+        font-family: 'Montserrat', sans-serif;
+        position: relative;
+        z-index: 1;
+    }
+
+    .close {
+        color: white;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s;
+        position: relative;
+        z-index: 1;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .close:hover {
+        transform: rotate(90deg);
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .modal-body {
+        padding: 30px;
+        overflow-y: auto;
+        flex-grow: 1;
+    }
+
+    .modal-body h3 {
+        font-size: 1.3rem;
+        font-weight: bold;
+        margin: 25px 0 15px;
+        color: #2e3a2f;
+        font-family: 'Montserrat', sans-serif;
+        position: relative;
+        padding-bottom: 10px;
+    }
+    
+    .modal-body h3::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: #4caf50;
+        border-radius: 2px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.5s ease;
+    }
+    
+    .modal-body:hover h3::after {
+        transform: scaleX(1);
+    }
+
+    .modal-body p {
+        font-size: 1rem;
+        line-height: 1.7;
+        margin-bottom: 15px;
+        color: #37474f;
+    }
+
+    .modal-body ul {
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 15px;
+    }
+
+    .modal-body li {
+        margin-bottom: 10px;
+        line-height: 1.6;
+        color: #37474f;
+        padding-left: 30px;
+        position: relative;
+    }
+    
+    .modal-body li::before {
+        content: '•';
+        position: absolute;
+        left: 10px;
+        color: #4caf50;
+        font-weight: bold;
+    }
+
+    /* Footer Styles */
+    footer {
+        background: #a5d6a7;
+        padding: 40px 40px 20px 40px;
+        margin-top: 40px;
+        border-top: none;
+        color: #2e3a2f;
+        font-size: 14px;
+        font-weight: 400;
+        font-family: 'Roboto', Arial, sans-serif;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 10px;
+        align-items: flex-start;
+        box-shadow: 0 -3px 6px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.3s ease;
+    }
+    
+    footer:hover {
+        background-color: #8bc34a;
+    }
+
+    footer > div.footer-section {
+        width: 23%;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    footer > div.footer-section.follow-us {
+        margin-left: auto;
+    }
+
+    footer h3 {
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    footer ul {
+        list-style-type: none;
+        padding-left: 0;
+        margin: 0;
+    }
+
+    footer ul li {
+        margin: 5px 0;
+        font-weight: 400;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    footer ul li:hover {
+        transform: translateX(5px);
+        color: #145214 !important;
+    }
+
+    .payment-logos {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        grid-template-rows: repeat(3, auto);
+        gap: 8px 40px;
+        justify-content: start;
+        align-items: center;
+    }
+
+    .payment-logos img {
+        height: 115px;
+        width: auto;
+        object-fit: contain;
+        cursor: pointer;
+        filter: none;
+        transition: transform 0.3s ease;
+    }
+    
+    .payment-logos img:hover {
+        transform: scale(1.1);
+    }
+
+    .footer-separator {
+        border-top: 1px solid #2e3a2f;
+        margin: 15px 0 10px 0;
+        width: 100%;
+        opacity: 0.6;
+    }
+
+    footer p.copyright {
+        text-align: left;
+        font-size: 13px;
+        margin: 0;
+        color: #2e3a2f;
+        opacity: 0.8;
+        font-weight: 400;
+        width: 100%;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .policy-cards-grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .modal-content {
+            width: 95%;
+            margin: 10% auto;
+        }
+        
+        .hub-header h1 {
+            font-size: 2.2rem;
+        }
+        
+        .hub-header p {
+            font-size: 1.1rem;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .policy-cards-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .hub-header h1 {
+            font-size: 1.8rem;
+        }
+        
+        .hub-header p {
+            font-size: 1rem;
+        }
+        
+        .modal-header h2 {
+            font-size: 1.5rem;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-row1">
+        <div class="start-follow">Start Selling | Follow us on</div>
+        <div class="username-dawg">
+            <div role="img" onclick="window.location.href='profile.html?tab=Profile'">👤</div>
+            <p onclick="window.location.href='profile.html?tab=Profile'">Username_Dawg</p>
+        </div>
+    </div>
+
+    <div class="header-row2">
+        <div style="display:flex;align-items:center;">
+            <div class="logo-box" onclick="window.location.href='Homepage.html'">
+                <img src="logoW.png" alt="Sustainify Logo">
+            </div>
+            <div class="header-title" onclick="window.location.href='Homepage.html'">Sustainify</div>
+        </div>
+        <div class="searchbar">
+            <input type="text" placeholder="Search...">
+            <button>Search</button>
+        </div>
+
+        <div class="cart-container" onclick="window.location.href='cart.html'">
+            <div class="cart-icon">🛒</div>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="policy-hub">
+    <div class="hub-header">
+        <h1>Sustainify Policy Hub</h1>
+        <p>Everything you need to know about using our platform responsibly.</p>
+    </div>
+
+    <div class="policy-cards-grid">
+        <!-- Card 1: Terms of Service -->
+        <div class="policy-card" data-policy="terms">
+            <div class="card-icon">📜</div>
+            <div class="card-title">Terms of Service</div>
+            <div class="card-description">Understand rules and guidelines for using Sustainify.</div>
+        </div>
+
+        <!-- Card 2: Refunds & Returns -->
+        <div class="policy-card" data-policy="refunds">
+            <div class="card-icon">↩️</div>
+            <div class="card-title">Refunds & Returns</div>
+            <div class="card-description">Learn about our return policy and how to request a refund.</div>
+        </div>
+
+        <!-- Card 3: Privacy Policy -->
+        <div class="policy-card" data-policy="privacy">
+            <div class="card-icon">🔒</div>
+            <div class="card-title">Privacy Policy</div>
+            <div class="card-description">Find out how we collect, use, and protect your information.</div>
+        </div>
+
+        <!-- Card 4: Shipping & Delivery -->
+        <div class="policy-card" data-policy="shipping">
+            <div class="card-icon">🚚</div>
+            <div class="card-title">Shipping & Delivery</div>
+            <div class="card-description">Details on shipping options, costs, and delivery times.</div>
+        </div>
+
+        <!-- Card 5: Payment Terms -->
+        <div class="policy-card" data-policy="payment">
+            <div class="card-icon">💳</div>
+            <div class="card-title">Payment Terms</div>
+            <div class="card-description">Information on accepted payment methods and security.</div>
+        </div>
+
+        <!-- Card 6: Prohibited Items -->
+        <div class="policy-card" data-policy="prohibited">
+            <div class="card-icon">🚫</div>
+            <div class="card-title">Prohibited Items</div>
+            <div class="card-description">A list of items that are not allowed on our platform.</div>
+        </div>
+    </div>
+</main>
+
+<!-- Policy Modal -->
+<div id="policyModal" class="policy-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle">Policy Title</h2>
+            <span class="close">&times;</span>
+        </div>
+        <div class="modal-body" id="modalBody">
+            <!-- Content will be dynamically inserted here -->
+        </div>
+    </div>
+</div>
+
+<footer>
+  <div class="footer-section">
+      <h3>Customer Service</h3>
+      <ul>
+          <li>Help Center</li>
+          <li>How to Buy</li>
+          <li>Payment Methods</li>
+          <li>Shipping & Delivery</li>
+          <li>Returns & Refunds</li>
+      </ul>
+  </div>
+  <div class="footer-section">
+      <h3>About Sustainify</h3>
+      <ul>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li style="font-weight: bold;"><a href="policies.html">Policies</a></li>
+          <li>Flash Deals</li>
+          <li><a href="contactus.html">Contact Us</a></li>
+      </ul>
+  </div>
+  <div>
+      <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PAYMENT</strong>
+      <div class="payment-logos" aria-label="Payment methods">
+        <a href="#" aria-label="GCash"><img src="logo2.webp" alt="GCash" style="width: 200px; height: 100px;"/></a>
+      </div>
+    </div>
+  <div class="footer-section follow-us">
+      <h3>Follow Us</h3>
+      <ul>
+          <li>Facebook</li>
+          <li>Instagram</li>
+      </ul>
+  </div>
+  <div class="footer-separator"></div>
+  <p class="copyright">© 2025 Sustainify. All Rights Reserved</p>
+</footer>
+
+<script>
+    // Policy content data
+    const policyContent = {
+        terms: {
+            title: "Sustainify Terms of Service",
+            content: `
+                <h3>1. Account Registration</h3>
+                <p>Welcome to Sustainify. These Terms of Service ("Terms") govern your use of our website and services. By creating an account, you agree to comply with these Terms.</p>
+                <ul>
+                    <li>You must be at least 12 years of age to create an account.</li>
+                    <li>Your account is for personal use only and is non-transferable.</li>
+                    <li>You are responsible for maintaining confidentiality of your account credentials.</li>
+                </ul>
+
+                <h3>2. Prohibited Activities</h3>
+                <p>You agree not to engage in any of the following prohibited activities:</p>
+                <ul>
+                    <li>Spamming, harassing, or abusing other users.</li>
+                    <li>Posting false, misleading, or defamatory information.</li>
+                    <li>Attempting to gain unauthorized access to our systems or another user's account.</li>
+                    <li>Using platform for any illegal or unauthorized purpose.</li>
+                </ul>
+
+                <h3>3. Third-Party Transactions</h3>
+                <p>Sustainify is a platform that facilitates transactions between buyers and sellers. We are not responsible for the quality, safety, or legality of items listed, the truth or accuracy of users' content, or the ability of sellers to sell items.</p>
+            `
+        },
+        refunds: {
+            title: "Refunds & Return Policy",
+            content: `
+                <h3>1. Return Eligibility</h3>
+                <p>We want you to be completely satisfied with your purchase. If you are not, you may be eligible to return item(s) for a refund or exchange.</p>
+                <ul>
+                    <li>Items must be returned within 7 days of delivery.</li>
+                    <li>Items must be unused, unwashed, and in the same condition you received them.</li>
+                    <li>All original tags and packaging must be intact.</li>
+                </ul>
+
+                <h3>2. Non-Returnable Items</h3>
+                <p>For hygiene and safety reasons, the following items cannot be returned:</p>
+                <ul>
+                    <li>Intimate apparel or swimwear.</li>
+                    <li>Perishable goods.</li>
+                    <li>Customized or personalized items.</li>
+                </ul>
+                
+                <h3>3. Refund Process</h3>
+                <p>Once we receive your returned item, we will inspect it and notify you of the approval or rejection of your refund. If approved, your refund will be processed, and a credit will be applied to your original method of payment within 5-7 business days.</p>
+            `
+        },
+        privacy: {
+            title: "Privacy Policy",
+            content: `
+                <h3>1. Information We Collect</h3>
+                <p>We collect information to provide better services to all our users. The types of information we collect include:</p>
+                <ul>
+                    <li><strong>Personal Information:</strong> Name, email address, phone number, shipping address.</li>
+                    <li><strong>Account Information:</strong> Username, password, purchase history.</li>
+                    <li><strong>Technical Information:</strong> IP address, browser type, device information.</li>
+                </ul>
+
+                <h3>2. How We Use Your Information</h3>
+                <p>We use the information we collect to:</p>
+                <ul>
+                    <li>Provide, operate, and maintain our services.</li>
+                    <li>Process transactions and manage your orders.</li>
+                    <li>Communicate with you about your account and transactions.</li>
+                    <li>Personalize your experience and improve our website.</li>
+                </ul>
+            `
+        },
+        shipping: {
+            title: "Shipping & Delivery Policy",
+            content: `
+                <h3>1. Processing Time</h3>
+                <p>Orders are typically processed within 1-2 business days. You will receive a confirmation email once your order has been shipped.</p>
+                
+                <h3>2. Delivery Time</h3>
+                <p>Standard delivery usually takes 3-5 business days, while express delivery takes 1-2 business days. Delivery times may vary depending on your location.</p>
+
+                <h3>3. Shipping Costs</h3>
+                <p>Shipping costs are calculated at checkout based on your location and the weight of your order. We may offer free shipping promotions from time to time.</p>
+            `
+        },
+        payment: {
+            title: "Payment Terms",
+            content: `
+                <h3>1. Accepted Payment Methods</h3>
+                <p>We accept a variety of payment methods to make your shopping experience convenient:</p>
+                <ul>
+                    <li>Credit/Debit Cards (Visa, MasterCard)</li>
+                    <li>GCash</li>
+                    <li>PayPal</li>
+                    <li>Bank Transfers</li>
+                </ul>
+                
+                <h3>2. Payment Security</h3>
+                <p>All payment transactions are secured with SSL encryption to protect your personal and financial information. We do not store your credit card details on our servers.</p>
+            `
+        },
+        prohibited: {
+            title: "Prohibited Items Policy",
+            content: `
+                <h3>1. List of Prohibited Items</h3>
+                <p>To ensure a safe and trustworthy marketplace, the following items are strictly prohibited from being sold on Sustainify:</p>
+                <ul>
+                    <li>Illegal goods or services.</li>
+                    <li>Weapons, firearms, and ammunition.</li>
+                    <li>Recalled products.</li>
+                    <li>Items that infringe on intellectual property rights.</li>
+                    <li>Animals and wildlife products.</li>
+                    <li>Hazardous materials.</li>
+                </ul>
+                
+                <h3>2. Consequences of Violation</h3>
+                <p>Any seller found listing prohibited items will have their listing removed and may face suspension or permanent termination of their account.</p>
+            `
+        }
+    };
+
+    // Get DOM elements
+    const modal = document.getElementById('policyModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeBtn = document.querySelector('.close');
+    const policyCards = document.querySelectorAll('.policy-card');
+
+    // Function to open modal
+    function openModal(policyKey) {
+        const policy = policyContent[policyKey];
+        if (policy) {
+            modalTitle.textContent = policy.title;
+            modalBody.innerHTML = policy.content;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Prevent scrolling of background content
+            
+            // Add animation to modal content
+            const modalContent = document.querySelector('.modal-content');
+            modalContent.style.animation = 'slideInUp 0.5s ease-out';
+        }
+    }
+
+    // Function to close modal
+    function closeModal() {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Restore scrolling
+    }
+
+    // Add click event to each card
+    policyCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const policyKey = this.getAttribute('data-policy');
+            openModal(policyKey);
+        });
+    });
+
+    // Close modal when clicking on 'x' button
+    closeBtn.addEventListener('click', closeModal);
+
+    // Close modal when clicking outside of modal content
+    window.addEventListener('click', function(event) {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+    
+    // Add keyboard support for closing modal
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && modal.style.display === 'block') {
+            closeModal();
+        }
+    });
+</script>
+
+</body>
+</html>

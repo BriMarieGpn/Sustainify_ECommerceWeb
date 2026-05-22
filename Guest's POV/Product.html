@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sustainify - Product Name</title>
+<style>
+    /* GLOBAL COLOR + FONT (UPDATED) */
+    * {
+        color: #2e3a2f !important;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #ffffff;
+    }
+
+    /* --- MODAL/BLUR STYLES (RETAINED) --- */
+
+    #page-content {
+        width: 100%; 
+        transition: filter 0.3s ease-out;
+    }
+
+    #page-content.blurred {
+        filter: blur(5px);
+        pointer-events: none;
+    }
+
+    #modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    #login-modal {
+        background-color: #f2f3e9;
+        padding: 30px 40px;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        max-width: 400px;
+        width: 90%;
+    }
+
+    #login-modal h3 {
+        margin-top: 0;
+        margin-bottom: 20px;
+        color: #2e3a2f !important;
+    }
+
+    #login-button, #cancel-button {
+        padding: 10px 20px;
+        margin: 5px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background-color 0.2s;
+    }
+
+    #login-button {
+        background-color: #84a633;
+        color: white !important;
+    }
+
+    #login-button:hover {
+        background-color: #5a7b40;
+    }
+
+    #cancel-button {
+        background-color: #c4e4aa;
+        color: #2e3a2f !important;
+    }
+
+    #cancel-button:hover {
+        background-color: #b0d88b;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+    /* --- END MODAL/BLUR STYLES --- */
+
+
+    /* --- HEADER STYLES (UPDATED) --- */
+    header {
+        background: #a5d6a7;
+        padding: 10px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        border-bottom: 1px solid #e6e7d4;
+    }
+
+    .header-row1 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header-row1 .start-follow {
+        font-size: 14px;
+    }
+
+    .header-row1 .username-dawg {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+    }
+
+    .header-row2 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .logo-box {
+        width: 40px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .logo-box img {
+        width: 150%;
+        height: 150%;
+        object-fit: contain;
+    }
+
+    .header-title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-left: 10px;
+    }
+
+    .searchbar {
+        flex: 1;
+        display: flex;
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    .searchbar input {
+        flex: 1;
+        padding: 8px;
+        border: 1px solid #5a7b40;
+    }
+
+    .searchbar button {
+        padding: 8px 15px;
+        border: 1px solid #84a633;
+        background: #4caf50;
+        cursor: pointer;
+        color: white;
+        font-weight: bold;
+    }
+
+    .cart-icon {
+        font-size: 24px;
+    }
+    /* --- END HEADER STYLES --- */
+
+
+    /* --- PRODUCT PAGE STYLES (UPDATED) --- */
+    main {
+        padding: 20px;
+    }
+
+    .product-top {
+        display: flex;
+        gap: 25px;
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 0;
+        margin-bottom: 25px;
+    }
+
+    .product-gallery {
+        flex: 1;
+        max-width: 550px;
+    }
+
+    .main-image {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        background: #b0d88b; 
+        margin-bottom: 10px;
+        border-radius: 0; 
+    }
+
+    .thumbnail-gallery {
+        display: flex;
+        gap: 5px;
+    }
+
+    .thumbnail-gallery > div {
+        width: 80px;
+        height: 80px;
+        background: #c4e4aa; 
+        border-radius: 0; 
+        cursor: pointer;
+        border: none;
+    }
+
+    .product-info {
+        flex: 1.2;
+        padding-top: 10px;
+    }
+
+    .product-name-title {
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .product-price {
+        font-size: 24px;
+        font-weight: bold;
+        color: #5a7b40 !important;
+        margin-bottom: 25px;
+    }
+
+    .selector-group {
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .selector-label {
+        width: 80px;
+        font-weight: 500;
+        font-size: 15px;
+        color: #333 !important;
+    }
+
+    .selection-box {
+        display: flex;
+        gap: 8px;
+    }
+
+    .selection-box > div {
+        padding: 8px 15px;
+        border: 1px solid #c4c4c4;
+        border-radius: 0;
+        cursor: pointer;
+        font-size: 14px;
+        background: white;
+        height: 35px; 
+        min-width: 80px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #333 !important;
+        font-weight: 500;
+    }
+    .selection-box > div.selected {
+        border-color: #84a633; 
+        font-weight: 600;
+    }
+    
+    .quantity-control {
+        display: flex;
+        align-items: center;
+        margin-bottom: 30px;
+        gap: 20px;
+    }
+
+    .qty-box {
+        display: flex;
+        border: 1px solid #c4c4c4;
+        border-radius: 0;
+    }
+    .qty-box button {
+        padding: 5px 12px;
+        border: none;
+        background: #f2f3e9;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 16px;
+        color: #333 !important;
+        height: 35px;
+        width: 40px;
+    }
+    .qty-box input {
+        width: 40px;
+        text-align: center;
+        border: none;
+        border-left: 1px solid #c4c4c4;
+        border-right: 1px solid #c4c4c4;
+        padding: 5px 0;
+        pointer-events: none;
+        color: #333 !important;
+        background: white;
+        height: 35px;
+        font-size: 14px;
+    }
+    
+    .action-buttons button {
+        padding: 12px 25px;
+        border: 1px solid #c4c4c4;
+        border-radius: 0;
+        font-weight: bold;
+        cursor: pointer;
+        min-width: 150px;
+        margin-right: 15px;
+        font-size: 16px;
+        color: #2e3a2f !important;
+    }
+    
+    .action-buttons #add-to-cart-btn {
+        background: #4caf50; 
+    }
+    .action-buttons #buy-now-btn {
+        background: #4caf50; 
+    }
+    
+
+    .product-details-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    .seller-specs {
+        background: #a5d6a7; 
+        padding: 20px;
+        border-radius: 0;
+    }
+    
+    .seller-details {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #c4e4aa;
+        margin-bottom: 15px;
+    }
+    
+    .seller-avatar {
+        width: 60px;
+        height: 60px;
+        background: #b0d88b;
+        border-radius: 50%;
+    }
+    
+    .seller-name {
+        font-weight: 500;
+        font-size: 18px;
+        flex-grow: 1;
+        color: #333 !important;
+    }
+    
+    .seller-actions button {
+        padding: 8px 15px;
+        border: 1px solid #84a633;
+        background: white;
+        border-radius: 0;
+        cursor: pointer;
+        font-size: 14px;
+    }
+    
+    .seller-actions .chat-btn {
+        background: #4caf50;
+        color: white !important;
+    }
+
+    .product-specification {
+        display: grid;
+        grid-template-columns: 100px 1fr 100px 1fr;
+        gap: 10px;
+        font-size: 14px;
+        color: #333 !important;
+    }
+
+    .spec-label {
+        font-weight: bold;
+        color: #333 !important;
+    }
+
+    .product-ratings {
+        background: #a5d6a7; 
+        padding: 20px;
+        border-radius: 0;
+    }
+
+    .ratings-header {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .rating-summary {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .overall-rating {
+        text-align: center;
+        color: #333 !important;
+    }
+
+    .overall-rating h2 {
+        font-size: 48px;
+        font-weight: 900;
+        margin-bottom: 5px;
+        color: #333 !important;
+    }
+
+    .stars {
+        color: orange !important;
+        font-size: 24px;
+        letter-spacing: 5px;
+    }
+    
+    .rating-breakdown {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    
+    .rating-breakdown button {
+        padding: 8px 15px;
+        border: 1px solid #c4c4c4; 
+        background: white;
+        border-radius: 0;
+        cursor: pointer;
+        font-size: 14px;
+        color: #333 !important;
+        font-weight: 500;
+    }
+
+
+    /* --- FOOTER STYLES (UPDATED) --- */
+    footer {
+        background: #a5d6a7;
+        padding: 40px 40px 20px 40px;
+        margin-top: 40px;
+        border-top: none;
+        color: #2e3a2f;
+        font-size: 14px;
+        font-weight: 400;
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 10px;
+        align-items: flex-start;
+    }
+
+    footer > div.footer-section {
+        width: 23%;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    footer > div.footer-section.follow-us {
+        margin-left: auto;
+    }
+
+    footer h3 {
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    footer ul {
+        list-style-type: none;
+        padding-left: 0;
+        margin: 0;
+    }
+
+    footer ul li {
+        margin: 5px 0;
+        font-weight: 400;
+        cursor: pointer;
+    }
+
+    .payment-logos {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        grid-template-rows: repeat(3, auto);
+        gap: 8px 40px;
+        justify-content: start;
+        align-items: center;
+    }
+
+    .payment-logos img {
+        height: 24px;
+        width: auto;
+        object-fit: contain;
+        cursor: pointer;
+        filter: none;
+    }
+
+    .footer-separator {
+        border-top: 1px solid #2e3a2f;
+        margin: 15px 0 10px 0;
+        width: 100%;
+        opacity: 0.6;
+    }
+
+    footer p.copyright {
+        text-align: left;
+        font-size: 13px;
+        margin: 0;
+        color: #2e3a2f;
+        opacity: 0.8;
+        font-weight: 400;
+        width: 100%;
+    }
+    /* --- END FOOTER STYLES --- */
+
+</style>
+</head>
+<body>
+
+<div id="page-content">
+
+    <header>
+        <div class="header-row1">
+            <div class="start-follow">Start Selling | Follow us on</div>
+            <div class="username-dawg restricted-action" aria-label="User profile">
+                <div role="img" aria-label="User icon">👤</div>
+                <p>Guest</p>
+            </div>
+        </div>
+
+        <div class="header-row2">
+            <div style="display:flex;align-items:center;">
+                <div class="logo-box" onclick="window.location.href='Homepage.html'">
+                    <img src="Logo.png" alt="Sustainify Logo">
+                </div>
+                <div class="header-title" onclick="window.location.href='Homepage.html'">Sustainify</div>
+            </div>
+            <div class="searchbar">
+                <input type="text" placeholder="Search...">
+                <button>Search</button>
+            </div>
+            <div class="cart-icon restricted-action" aria-label="Shopping cart">🛒</div>
+        </div>
+    </header>
+
+    <main>
+        <section class="product-top">
+            <div class="product-gallery">
+                <div class="main-image">
+                    
+                </div>
+                <div class="thumbnail-gallery">
+                    <div></div><div></div><div></div><div></div><div></div>
+                </div>
+            </div>
+
+            <div class="product-info">
+                <h1 class="product-name-title">Product Name</h1>
+                <p class="product-price">₱100 - ₱1,000</p>
+
+                <div class="selector-group">
+                    <span class="selector-label">Color:</span>
+                    <div class="selection-box">
+                        <div class="restricted-action-selector">Black</div>
+                        <div class="restricted-action-selector">Green</div>
+                        <div class="restricted-action-selector">Beige</div>
+                    </div>
+                </div>
+                <div class="selector-group">
+                    <span class="selector-label">Variation:</span>
+                    <div class="selection-box">
+                        <div class="restricted-action-selector">Small</div>
+                        <div class="restricted-action-selector">Medium</div>
+                        <div class="restricted-action-selector">Large</div>
+                    </div>
+                </div>
+
+                <div class="quantity-control">
+                    <span class="selector-label">Quantity:</span>
+                    <div class="qty-box">
+                        <button id="qty-minus-btn" class="restricted-action">-</button>
+                        <input type="text" id="quantity" value="1" readonly>
+                        <button id="qty-plus-btn" class="restricted-action">+</button>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="add-to-cart-btn" class="restricted-action">Add to Cart</button>
+                    <button id="buy-now-btn" class="restricted-action">Buy Now</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="product-details-container">
+            <section class="seller-specs">
+                <div class="seller-details">
+                    <div class="seller-avatar"></div>
+                    <p class="seller-name">Product Name</p>
+                    <div class="seller-actions">
+                        <button class="chat-btn restricted-action">Chat Now</button>
+                        <button>View Shop</button>
+                    </div>
+                </div>
+                
+                <h3 style="margin-bottom: 10px; font-size: 16px;">Product Specification</h3>
+                <div class="product-specification">
+                    <span class="spec-label">Category:</span><span></span>
+                    <span class="spec-label">Ship From:</span><span></span>
+                    <span class="spec-label">Stock:</span><span></span>
+                    <span class="spec-label">Brand:</span><span></span>
+                    <span class="spec-label">Conditions:</span><span></span>
+                </div>
+            </section>
+
+            <section class="product-ratings">
+                <p class="ratings-header">Product Ratings</p>
+                <div class="rating-summary">
+                    <div class="overall-rating">
+                        <h2>4.9 <span style="font-size: 18px; font-weight: 500;">out of 5</span></h2>
+                        <span class="stars">★★★★★</span>
+                    </div>
+                    <div class="rating-breakdown">
+                        <button class="restricted-action">5 Stars</button>
+                        <button class="restricted-action">4 Stars</button>
+                        <button class="restricted-action">3 Stars</button>
+                        <button class="restricted-action">2 Stars</button>
+                        <button class="restricted-action">1 Stars</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-section">
+            <h3>Customer Service</h3>
+            <ul>
+                <li>Addresses</li>
+                <li>Payment Methods</li>
+                <li>Sustainify Coins</li>
+                <li>Return & Refund</li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>About Sustainify</h3>
+            <ul>
+                <li>About Us</li>
+                <li>Policies</li>
+                <li>Flash Deals</li>
+                <li>Contact Us</li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PAYMENT</strong>
+            <div class="payment-logos" aria-label="Payment methods">
+                <a href="#" aria-label="GCash"><img src="logo2.webp" alt="GCash" style="width: 200px; height: 24px;"/></a> 
+            </div>
+        </div>
+        <div class="footer-section follow-us">
+            <h3>Follow Us</h3>
+            <ul>
+                <li>Facebook</li>
+                <li>Instagram</li>
+            </ul>
+        </div>
+        <div class="footer-separator"></div>
+        <p class="copyright">© 2025 Sustainify. All Rights Reserved</p>
+    </footer>
+
+</div> <div id="modal-overlay" class="hidden">
+    <div id="login-modal">
+        <h3>You need to log in to do this action</h3>
+        <button id="login-button">Log In</button>
+        <button id="cancel-button">Cancel</button>
+    </div>
+</div>
+<script>
+// Quantity control logic (Remains functional for demonstration, but clicks are blocked by modal)
+function updateQuantity(delta) {
+    // This function definition is still needed, but the JS listeners below will intercept the click first
+    const qtyInput = document.getElementById('quantity');
+    let currentQty = parseInt(qtyInput.value) || 1;
+    let newQty = currentQty + delta;
+    
+    if (newQty < 1) newQty = 1; 
+    
+    qtyInput.value = newQty;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const pageContent = document.getElementById('page-content');
+    const modalOverlay = document.getElementById('modal-overlay');
+    const loginButton = document.getElementById('login-button');
+    const cancelButton = document.getElementById('cancel-button');
+    
+    // Elements to restrict:
+    const specificRestrictedActions = document.querySelectorAll(
+        '.username-dawg, .cart-icon, #add-to-cart-btn, #buy-now-btn, #qty-minus-btn, #qty-plus-btn, .chat-btn, .rating-breakdown button, .selection-box .restricted-action-selector'
+    );
+
+    // --- Modal Control Functions ---
+    function showLoginModal(event) {
+        // Prevent default actions (like button clicks, link navigations)
+        if (event && event.preventDefault) {
+            event.preventDefault();
+        }
+        modalOverlay.classList.remove('hidden');
+        pageContent.classList.add('blurred');
+    }
+
+    // --- Event Listeners ---
+
+    // 1. Add click listeners to all specific restricted elements
+    specificRestrictedActions.forEach(element => {
+        element.addEventListener('click', showLoginModal);
+        
+        // Special case: Remove any inline onclicks to ensure the modal takes priority
+        if (element.hasAttribute('onclick')) {
+            element.removeAttribute('onclick');
+        }
+    });
+
+    // 2. Login button redirects to login.html
+    loginButton.addEventListener('click', () => {
+        window.location.href = 'Log in.html';
+    });
+
+    // 3. Cancel button redirects to Homepage.html
+    cancelButton.addEventListener('click', () => {
+        window.location.href = 'Product.html';
+    });
+});
+</script>
+
+</body>
+</html>

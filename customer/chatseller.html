@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sustainify - Chat Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=stylesheet" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    /* GLOBAL COLOR + FONT */
+    * {
+        color: #2e3a2f !important;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Roboto', Arial, sans-serif;
+    }
+
+    body {
+        background: #f0faf0;
+        overflow-x: hidden;
+    }
+
+    /* Animation keyframes */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    @keyframes slideDown {
+        from { 
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes slideUp {
+        from { 
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes slideInLeft {
+        from { 
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes slideInRight {
+        from { 
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    
+    @keyframes messageSlideIn {
+        from { 
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes typing {
+        from { width: 0 }
+        to { width: 100% }
+    }
+
+    header {
+        background: #a5d6a7;
+        padding: 10px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        border-bottom: 1px solid #8bc34a;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        animation: slideDown 0.5s ease;
+    }
+
+    .header-row1 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header-row1 .start-follow {
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+    
+    .header-row1 .start-follow:hover {
+        color: #145214 !important;
+    }
+
+    .header-row1 .username-dawg {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        padding: 5px 10px;
+        border-radius: 20px;
+        transition: background-color 0.3s ease;
+    }
+    
+    .header-row1 .username-dawg:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .header-row2 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .logo-box {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #4caf50;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 4px 6px rgba(76, 175, 80, 0.4);
+    }
+    
+    .logo-box:hover {
+        transform: scale(1.1) rotate(10deg);
+        box-shadow: 0 6px 10px rgba(76, 175, 80, 0.7);
+    }
+
+    .logo-box img {
+        width: 80%;
+        height: 80%;
+        object-fit: contain;
+    }
+
+    .header-title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-left: 10px;
+        font-family: 'Montserrat', sans-serif;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+    
+    .header-title:hover {
+        color: #145214 !important;
+    }
+
+    .searchbar {
+        flex: 1;
+        display: flex;
+        margin-left: 20px;
+        margin-right: 20px;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+    }
+    
+    .searchbar:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .searchbar input {
+        flex: 1;
+        padding: 12px 15px;
+        border: none;
+        background: white;
+        font-size: 14px;
+        outline: none;
+    }
+
+    .searchbar button {
+        padding: 12px 20px;
+        border: none;
+        background: #4caf50;
+        cursor: pointer;
+        color: white;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+    
+    .searchbar button:hover {
+        background: #388e3c;
+    }
+
+    /* Cart icon styling */
+    .cart-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    .cart-container:hover {
+        transform: scale(1.1);
+    }
+    
+    .cart-icon {
+        font-size: 24px;
+        background: #4caf50;
+        color: white !important;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 6px rgba(76, 175, 80, 0.4);
+        transition: box-shadow 0.3s ease;
+    }
+    
+    .cart-container:hover .cart-icon {
+        box-shadow: 0 6px 10px rgba(76, 175, 80, 0.7);
+    }
+
+    /* ========== MAIN LAYOUT ========== */
+    .main-content {
+        display: flex;
+        height: calc(100vh - 120px);
+        animation: fadeIn 0.7s ease;
+    }
+
+    /* Chat List Styles */
+    .chat-list-container {
+        width: 30%;
+        background: white;
+        border-right: 1px solid #e6f2e6;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 5px 0 15px rgba(0, 0, 0, 0.05);
+        animation: slideInLeft 0.7s ease;
+    }
+
+    .chat-list-header {
+        padding: 20px;
+        background: #f1f8e9;
+        border-bottom: 1px solid #e6f2e6;
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .chat-list-header i {
+        color: #4caf50;
+    }
+
+    .chat-search {
+        padding: 15px;
+        border-bottom: 1px solid #e6f2e6;
+    }
+
+    .chat-search input {
+        width: 100%;
+        padding: 10px 15px;
+        border: 1px solid #e6f2e6;
+        border-radius: 20px;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+    
+    .chat-search input:focus {
+        border-color: #4caf50;
+        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+    }
+
+    .chat-list {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .chat-item {
+        padding: 15px;
+        border-bottom: 1px solid #e6f2e6;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    
+    .chat-item::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 3px;
+        background: #4caf50;
+        transform: scaleY(0);
+        transition: transform 0.3s ease;
+    }
+
+    .chat-item:hover {
+        background-color: #f1f8e9;
+        transform: translateX(5px);
+    }
+    
+    .chat-item:hover::before {
+        transform: scaleY(1);
+    }
+
+    .chat-item.active {
+        background-color: #e8f5e9;
+    }
+    
+    .chat-item.active::before {
+        transform: scaleY(1);
+    }
+
+    .chat-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: #e8f5e9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #4caf50;
+        font-weight: 600;
+        font-size: 20px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+    
+    .chat-item:hover .chat-avatar {
+        transform: scale(1.05);
+    }
+
+    .chat-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .chat-name {
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        margin-bottom: 5px;
+        font-size: 16px;
+    }
+
+    .chat-preview {
+        font-size: 14px;
+        color: #616161;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .chat-time {
+        font-size: 12px;
+        color: #616161;
+    }
+
+    .unread-badge {
+        background-color: #4caf50;
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+        box-shadow: 0 2px 5px rgba(76, 175, 80, 0.3);
+        animation: pulse 2s infinite;
+    }
+
+    /* Chat Interface Styles */
+    .chat-interface-container {
+        width: 70%;
+        display: flex;
+        flex-direction: column;
+        animation: slideInRight 0.7s ease;
+    }
+
+    .chat-header {
+        padding: 15px 20px;
+        background: #f1f8e9;
+        border-bottom: 1px solid #e6f2e6;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .chat-header-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .chat-header-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #e8f5e9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #4caf50;
+        font-weight: 600;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .chat-header-details {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .chat-header-name {
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 16px;
+    }
+
+    .chat-header-status {
+        font-size: 12px;
+        color: #616161;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .status-indicator {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #4caf50;
+        animation: pulse 2s infinite;
+    }
+    
+    .status-indicator.offline {
+        background-color: #9e9e9e;
+        animation: none;
+    }
+
+    .chat-header-actions {
+        display: flex;
+        gap: 15px;
+    }
+
+    .chat-header-action {
+        cursor: pointer;
+        font-size: 18px;
+        color: #4caf50;
+        transition: all 0.3s ease;
+    }
+    
+    .chat-header-action:hover {
+        transform: scale(1.1);
+        color: #388e3c;
+    }
+
+    .chat-messages {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+        background-color: #f9f9f9;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .message {
+        max-width: 70%;
+        padding: 12px 18px;
+        border-radius: 18px;
+        position: relative;
+        animation: messageSlideIn 0.3s ease;
+    }
+
+    .message-sent {
+        align-self: flex-end;
+        background-color: #4caf50;
+        color: white !important;
+        border-bottom-right-radius: 5px;
+    }
+
+    .message-received {
+        align-self: flex-start;
+        background-color: white;
+        border: 1px solid #e6f2e6;
+        border-bottom-left-radius: 5px;
+    }
+
+    .message-time {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.7) !important;
+        margin-top: 5px;
+        text-align: right;
+    }
+    
+    .message-received .message-time {
+        color: #9e9e9e !important;
+    }
+
+    .message-status {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.7) !important;
+        margin-top: 5px;
+        text-align: right;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 3px;
+    }
+
+    .typing-indicator {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 5px;
+    }
+    
+    .typing-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.7);
+        animation: typing 1.4s infinite ease-in-out;
+    }
+    
+    .typing-dot:nth-child(1) {
+        animation-delay: 0s;
+    }
+    
+    .typing-dot:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+    
+    .typing-dot:nth-child(3) {
+        animation-delay: 0.4s;
+    }
+
+    .chat-input-container {
+        padding: 15px 20px;
+        background-color: white;
+        border-top: 1px solid #e6f2e6;
+        display: flex;
+        gap: 15px;
+        align-items: flex-end;
+    }
+
+    .chat-input {
+        flex: 1;
+        padding: 12px 15px;
+        border: 1px solid #e6f2e6;
+        border-radius: 20px;
+        outline: none;
+        resize: none;
+        max-height: 100px;
+        font-family: 'Roboto', Arial, sans-serif;
+        transition: all 0.3s ease;
+    }
+    
+    .chat-input:focus {
+        border-color: #4caf50;
+        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+    }
+
+    .chat-action-buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    .chat-action-button {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #f1f8e9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border: none;
+        font-size: 18px;
+        color: #4caf50;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .chat-action-button:hover {
+        transform: scale(1.1);
+        background-color: #e8f5e9;
+    }
+
+    .chat-send-button {
+        background-color: #4caf50;
+        color: white !important;
+    }
+    
+    .chat-send-button:hover {
+        background-color: #388e3c;
+    }
+
+    /* Order Customization Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+        animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content {
+        background-color: white;
+        width: 80%;
+        max-width: 500px;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        animation: slideUp 0.3s ease;
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e6f2e6;
+    }
+
+    .modal-title {
+        font-size: 18px;
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        color: #2e3a2f;
+    }
+
+    .modal-close {
+        font-size: 24px;
+        cursor: pointer;
+        color: #616161;
+        transition: all 0.3s ease;
+    }
+    
+    .modal-close:hover {
+        color: #4caf50;
+        transform: rotate(90deg);
+    }
+
+    .product-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+        border: 1px solid #e6f2e6;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        background-color: #f9f9f9;
+        transition: all 0.3s ease;
+    }
+    
+    .product-item:hover {
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transform: translateY(-3px);
+    }
+
+    .product-image {
+        width: 60px;
+        height: 60px;
+        background-color: #e8f5e9;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: #4caf50;
+    }
+
+    .product-details {
+        flex: 1;
+    }
+
+    .product-name {
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        margin-bottom: 5px;
+        color: #2e3a2f;
+    }
+
+    .product-price {
+        color: #4caf50;
+        font-weight: 600;
+        font-size: 16px;
+    }
+
+    .customization-options {
+        margin-bottom: 15px;
+    }
+
+    .customization-label {
+        font-weight: 500;
+        margin-bottom: 8px;
+        display: block;
+        color: #2e3a2f;
+    }
+
+    .customization-input {
+        width: 100%;
+        padding: 10px 15px;
+        border: 1px solid #e6f2e6;
+        border-radius: 8px;
+        outline: none;
+        transition: all 0.3s ease;
+        font-family: 'Roboto', Arial, sans-serif;
+    }
+    
+    .customization-input:focus {
+        border-color: #4caf50;
+        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+    }
+
+    .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 500;
+        font-family: 'Montserrat', sans-serif;
+        transition: all 0.3s ease;
+        border: none;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+    
+    .btn:active {
+        transform: translateY(1px);
+    }
+    
+    .btn-cancel {
+        background-color: #e0e0e0;
+        color: #333 !important;
+    }
+    
+    .btn-cancel:hover {
+        background-color: #bdbdbd;
+    }
+    
+    .btn-submit {
+        background-color: #4caf50;
+        color: white !important;
+    }
+    
+    .btn-submit:hover {
+        background-color: #388e3c;
+    }
+
+    /* Notification Toast */
+    .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: #4caf50;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        display: none;
+        z-index: 1001;
+        font-weight: 500;
+        animation: slideUp 0.3s ease;
+        max-width: 300px;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .main-content {
+            flex-direction: column;
+            height: auto;
+        }
+        
+        .chat-list-container {
+            width: 100%;
+            height: 200px;
+        }
+        
+        .chat-interface-container {
+            width: 100%;
+            height: calc(100vh - 320px);
+        }
+        
+        .modal-content {
+            width: 95%;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-row1">
+        <div class="start-follow">Start Selling | Follow us on</div>
+        <div class="username-dawg">
+            <div role="img" onclick="window.location.href='profile.html?tab=Profile'">👤</div>
+            <p id="headerUsername">Buyer</p>
+        </div>
+    </div>
+
+    <div class="header-row2">
+        <div style="display:flex;align-items:center;">
+            <div class="logo-box" onclick="window.location.href='customer/Homepage.html'">
+                <img src="logoW.png" alt="Sustainify Logo">
+            </div>
+            <div class="header-title" onclick="window.location.href='customer/Homepage.html'">Sustainify</div>
+        </div>
+        <div class="searchbar">
+            <input type="text" placeholder="Search...">
+            <button onclick="search()">Search</button>
+        </div>
+
+        <div class="cart-container" onclick="window.location.href='cart.html'">
+            <div class="cart-icon">🛒</div>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+    <!-- Chat List -->
+    <div class="chat-list-container">
+        <div class="chat-list-header">
+            <i class="fas fa-comments"></i>
+            Messages
+        </div>
+        <div class="chat-search">
+            <input type="text" id="chatSearch" placeholder="Search conversations...">
+        </div>
+        <div class="chat-list" id="chatList">
+            <!-- Chat items will be dynamically added here -->
+        </div>
+    </div>
+
+    <!-- Chat Interface -->
+    <div class="chat-interface-container">
+        <div class="chat-header">
+            <div class="chat-header-info">
+                <div class="chat-header-avatar" id="chatAvatar">S</div>
+                <div class="chat-header-details">
+                    <div class="chat-header-name" id="chatName">Shop Name</div>
+                    <div class="chat-header-status" id="chatStatus">
+                        <div class="status-indicator" id="statusIndicator"></div>
+                        <span id="statusText">Active Now</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-header-actions">
+                <div class="chat-header-action" onclick="makeCall()" title="Voice Call">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <div class="chat-header-action" onclick="makeVideoCall()" title="Video Call">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div class="chat-header-action" onclick="showOrderCustomization()" title="Order Details">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+            </div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <!-- Messages will be dynamically added here -->
+        </div>
+        <div class="chat-input-container">
+            <textarea class="chat-input" id="messageInput" placeholder="Type a message..." rows="1"></textarea>
+            <div class="chat-action-buttons">
+                <button class="chat-action-button" title="Attach File">
+                    <i class="fas fa-paperclip"></i>
+                </button>
+                <button class="chat-action-button" title="Emoji">
+                    <i class="fas fa-smile"></i>
+                </button>
+                <button class="chat-action-button chat-send-button" onclick="sendMessage()" title="Send Message">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Order Customization Modal -->
+<div class="modal" id="orderCustomizationModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="modal-title">Order Details</div>
+            <div class="modal-close" onclick="closeOrderCustomization()">&times;</div>
+        </div>
+        <div class="modal-body">
+            <div class="product-item">
+                <div class="product-image">
+                    <i class="fas fa-wine-bottle"></i>
+                </div>
+                <div class="product-details">
+                    <div class="product-name">Eco Bottle</div>
+                    <div class="product-price">₱499</div>
+                </div>
+            </div>
+            <div class="customization-options">
+                <label class="customization-label">Color</label>
+                <select class="customization-input">
+                    <option>Blue</option>
+                    <option>Green</option>
+                    <option>Black</option>
+                    <option>White</option>
+                </select>
+            </div>
+            <div class="customization-options">
+                <label class="customization-label">Size</label>
+                <select class="customization-input">
+                    <option>Small (500ml)</option>
+                    <option>Medium (750ml)</option>
+                    <option>Large (1000ml)</option>
+                </select>
+            </div>
+            <div class="customization-options">
+                <label class="customization-label">Quantity</label>
+                <input type="number" class="customization-input" value="2" min="1">
+            </div>
+            <div class="customization-options">
+                <label class="customization-label">Special Instructions</label>
+                <textarea class="customization-input" rows="3" placeholder="Enter any special instructions..."></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-cancel" onclick="closeOrderCustomization()">Cancel</button>
+            <button class="btn btn-submit" onclick="submitCustomization()">Send to Seller</button>
+        </div>
+    </div>
+</div>
+
+<!-- Notification Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+    // Sample chat data from buyer's perspective
+    const chatData = [
+        {
+            id: 1,
+            name: "ShopSellerName",
+            avatar: "S",
+            lastMessage: "Thank you for your order! We'll ship it tomorrow.",
+            time: "2:30 PM",
+            unread: 2,
+            status: "online",
+            messages: [
+                { id: 1, text: "Hello! I'm interested in your eco-friendly bottles.", sent: true, time: "1:15 PM", status: "read" },
+                { id: 2, text: "Hi! Thank you for reaching out. We have a variety of eco-friendly bottles available. Which one are you interested in?", sent: false, time: "1:20 PM" },
+                { id: 3, text: "I'm looking at the blue reusable bottle. Is it available in different sizes?", sent: true, time: "1:25 PM", status: "read" },
+                { id: 4, text: "Yes, it's available in small (500ml), medium (750ml), and large (1000ml). Would you like to see pictures of all options?", sent: false, time: "1:30 PM" },
+                { id: 5, text: "That would be great! Also, can I customize the size?", sent: true, time: "1:35 PM", status: "read" },
+                { id: 6, text: "Absolutely! We can customize the size for you. Please use the order details option in our chat to specify your requirements.", sent: false, time: "1:40 PM" },
+                { id: 7, text: "Thank you for your order! We'll ship it tomorrow.", sent: false, time: "2:30 PM" }
+            ]
+        },
+        {
+            id: 2,
+            name: "Eco Goods",
+            avatar: "E",
+            lastMessage: "The product will be delivered within 3-5 business days.",
+            time: "Yesterday",
+            unread: 0,
+            status: "offline",
+            messages: [
+                { id: 1, text: "Hi, I'm interested in your reusable water bottles.", sent: true, time: "Yesterday 3:15 PM", status: "read" },
+                { id: 2, text: "Hello! Our reusable water bottles are made from stainless steel and are BPA-free. Would you like more details?", sent: false, time: "Yesterday 3:20 PM" },
+                { id: 3, text: "Yes, please. Also, do you offer bulk discounts?", sent: true, time: "Yesterday 3:25 PM", status: "read" },
+                { id: 4, text: "For orders of 10 or more, we offer a 15% discount. The product will be delivered within 3-5 business days.", sent: false, time: "Yesterday 3:30 PM" }
+            ]
+        },
+        {
+            id: 3,
+            name: "Green Living",
+            avatar: "G",
+            lastMessage: "Thank you for your feedback!",
+            time: "2 days ago",
+            unread: 0,
+            status: "offline",
+            messages: [
+                { id: 1, text: "I received my order today. The bamboo cutlery set is amazing!", sent: true, time: "2 days ago 5:15 PM", status: "read" },
+                { id: 2, text: "We're glad you're happy with your purchase! Thank you for choosing sustainable products.", sent: false, time: "2 days ago 5:20 PM" },
+                { id: 3, text: "Thank you for your feedback!", sent: false, time: "2 days ago 5:25 PM" }
+            ]
+        }
+    ];
+
+    let currentChatId = 1;
+    let currentChat = chatData.find(chat => chat.id === currentChatId);
+    let isTyping = false;
+    let typingTimeout;
+
+    // Get seller name from URL if provided
+    window.onload = function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const sellerName = urlParams.get('seller');
+        
+        if (sellerName) {
+            // Find the chat with this seller
+            const sellerChat = chatData.find(chat => chat.name === sellerName);
+            if (sellerChat) {
+                currentChatId = sellerChat.id;
+                currentChat = sellerChat;
+            }
+        }
+        
+        // Initialize the chat
+        initializeChatList();
+        selectChat(currentChatId);
+        
+        // Load user profile
+        loadUserProfile();
+    };
+
+    function loadUserProfile() {
+        // In a real application, you would fetch user profile from server
+        const headerUsername = document.getElementById('headerUsername');
+        headerUsername.textContent = 'Buyer'; // Default username
+    }
+
+    // Initialize chat list
+    function initializeChatList() {
+        const chatList = document.getElementById('chatList');
+        chatList.innerHTML = '';
+        
+        chatData.forEach(chat => {
+            const chatItem = document.createElement('div');
+            chatItem.className = `chat-item ${chat.id === currentChatId ? 'active' : ''}`;
+            chatItem.onclick = () => selectChat(chat.id);
+            
+            chatItem.innerHTML = `
+                <div class="chat-avatar">${chat.avatar}</div>
+                <div class="chat-info">
+                    <div class="chat-name">${chat.name}</div>
+                    <div class="chat-preview">${chat.lastMessage}</div>
+                </div>
+                <div>
+                    <div class="chat-time">${chat.time}</div>
+                    ${chat.unread > 0 ? `<div class="unread-badge">${chat.unread}</div>` : ''}
+                </div>
+            `;
+            
+            chatList.appendChild(chatItem);
+        });
+    }
+
+    // Select a chat
+    function selectChat(chatId) {
+        currentChatId = chatId;
+        currentChat = chatData.find(chat => chat.id === chatId);
+        
+        // Update chat list
+        initializeChatList();
+        
+        // Update chat header
+        document.getElementById('chatAvatar').textContent = currentChat.avatar;
+        document.getElementById('chatName').textContent = currentChat.name;
+        
+        // Update status
+        updateChatStatus(currentChat.status);
+        
+        // Load messages
+        loadMessages();
+        
+        // Clear unread count
+        const chatIndex = chatData.findIndex(chat => chat.id === chatId);
+        if (chatIndex !== -1) {
+            chatData[chatIndex].unread = 0;
+        }
+    }
+
+    // Update chat status
+    function updateChatStatus(status) {
+        const statusIndicator = document.getElementById('statusIndicator');
+        const statusText = document.getElementById('statusText');
+        
+        if (status === 'online') {
+            statusIndicator.classList.remove('offline');
+            statusText.textContent = 'Active Now';
+        } else {
+            statusIndicator.classList.add('offline');
+            statusText.textContent = 'Last seen recently';
+        }
+    }
+
+    // Load messages for current chat
+    function loadMessages() {
+        const messagesContainer = document.getElementById('chatMessages');
+        messagesContainer.innerHTML = '';
+        
+        currentChat.messages.forEach((message, index) => {
+            setTimeout(() => {
+                const messageElement = document.createElement('div');
+                messageElement.className = `message ${message.sent ? 'message-sent' : 'message-received'}`;
+                
+                messageElement.innerHTML = `
+                    ${message.text}
+                    <div class="${message.sent ? 'message-status' : 'message-time'}">
+                        ${message.sent ? 
+                            (message.status === 'read' ? '<i class="fas fa-check-double"></i> Read' : '<i class="fas fa-check"></i> Sent') : 
+                            message.time
+                        }
+                    </div>
+                `;
+                
+                messagesContainer.appendChild(messageElement);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, index * 100); // Stagger message animations
+        });
+    }
+
+    // Send a message (from buyer to seller)
+    function sendMessage() {
+        const input = document.getElementById('messageInput');
+        const text = input.value.trim();
+        
+        if (text) {
+            // Add message to current chat
+            const newMessage = {
+                id: currentChat.messages.length + 1,
+                text: text,
+                sent: true, // This message is sent by buyer
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                status: 'sent'
+            };
+            
+            currentChat.messages.push(newMessage);
+            
+            // Update chat data
+            const chatIndex = chatData.findIndex(chat => chat.id === currentChatId);
+            chatData[chatIndex] = currentChat;
+            chatData[chatIndex].lastMessage = text;
+            chatData[chatIndex].time = "Just now";
+            
+            // Reload messages and chat list
+            loadMessages();
+            initializeChatList();
+            
+            // Clear input
+            input.value = '';
+            input.style.height = 'auto'; // Reset textarea height
+            
+            // Simulate a response from seller after 1 second
+            simulateSellerResponse();
+        }
+    }
+
+    // Simulate a response from seller
+    function simulateSellerResponse() {
+        // Show typing indicator
+        showTypingIndicator();
+        
+        setTimeout(() => {
+            // Remove typing indicator
+            removeTypingIndicator();
+            
+            const responses = [
+                "Thank you for your message. I'll get back to you soon.",
+                "I appreciate your interest in our products. How can I help you today?",
+                "That's a great question! Let me check for you.",
+                "We have that item in stock. Would you like to place an order?",
+                "Thank you for your order! We'll process it as soon as possible."
+            ];
+            
+            const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+            
+            const newMessage = {
+                id: currentChat.messages.length + 1,
+                text: randomResponse,
+                sent: false, // This message is received from seller
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+            
+            currentChat.messages.push(newMessage);
+            
+            // Update chat data
+            const chatIndex = chatData.findIndex(chat => chat.id === currentChatId);
+            chatData[chatIndex] = currentChat;
+            chatData[chatIndex].lastMessage = randomResponse;
+            chatData[chatIndex].time = "Just now";
+            
+            // Reload messages and chat list
+            loadMessages();
+            initializeChatList();
+            
+            // Show notification
+            showToast(`${currentChat.name}: ${randomResponse}`);
+        }, 2000);
+    }
+    
+    // Show typing indicator
+    function showTypingIndicator() {
+        const messagesContainer = document.getElementById('chatMessages');
+        const typingElement = document.createElement('div');
+        typingElement.className = 'message message-received';
+        typingElement.id = 'typingIndicator';
+        typingElement.innerHTML = `
+            <div class="typing-indicator">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+        `;
+        
+        messagesContainer.appendChild(typingElement);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+    
+    // Remove typing indicator
+    function removeTypingIndicator() {
+        const typingIndicator = document.getElementById('typingIndicator');
+        if (typingIndicator) {
+            typingIndicator.remove();
+        }
+    }
+
+    // Show order customization modal
+    function showOrderCustomization() {
+        document.getElementById('orderCustomizationModal').style.display = 'flex';
+    }
+
+    // Close order customization modal
+    function closeOrderCustomization() {
+        document.getElementById('orderCustomizationModal').style.display = 'none';
+    }
+
+    // Submit customization (from buyer to seller)
+    function submitCustomization() {
+        // Get customization details
+        const color = document.querySelector('.customization-options select:nth-child(2)').value;
+        const size = document.querySelector('.customization-options select:nth-child(4)').value;
+        const quantity = document.querySelector('.customization-options input[type="number"]').value;
+        const instructions = document.querySelector('.customization-options textarea').value;
+        
+        // Create customization message from buyer
+        const customizationText = `I'd like to customize my order:\nColor: ${color}\nSize: ${size}\nQuantity: ${quantity}\nSpecial Instructions: ${instructions}`;
+        
+        // Add message to current chat
+        const newMessage = {
+            id: currentChat.messages.length + 1,
+            text: customizationText,
+            sent: true, // This message is sent by buyer
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            status: 'sent'
+        };
+        
+        currentChat.messages.push(newMessage);
+        
+        // Update chat data
+        const chatIndex = chatData.findIndex(chat => chat.id === currentChatId);
+        chatData[chatIndex] = currentChat;
+        chatData[chatIndex].lastMessage = "Order customization request sent";
+        chatData[chatIndex].time = "Just now";
+        
+        // Reload messages and chat list
+        loadMessages();
+        initializeChatList();
+        
+        // Close modal
+        closeOrderCustomization();
+        
+        // Show notification
+        showToast("Your customization request has been sent to the seller.");
+        
+        // Simulate a response from seller after 1 second
+        setTimeout(() => {
+            const responseText = "Thank you for your customization request. We'll review it and get back to you within 24 hours.";
+                
+            const responseMessage = {
+                id: currentChat.messages.length + 1,
+                text: responseText,
+                sent: false, // This message is received from seller
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+            
+            currentChat.messages.push(responseMessage);
+            
+            // Update chat data
+            const chatIndex = chatData.findIndex(chat => chat.id === currentChatId);
+            chatData[chatIndex] = currentChat;
+            chatData[chatIndex].lastMessage = responseText;
+            chatData[chatIndex].time = "Just now";
+            
+            // Reload messages and chat list
+            loadMessages();
+            initializeChatList();
+            
+            // Show notification
+            showToast(`${currentChat.name}: ${responseText}`);
+        }, 1000);
+    }
+
+    // Make a call
+    function makeCall() {
+        showToast(`Calling ${currentChat.name}...`);
+    }
+
+    // Make a video call
+    function makeVideoCall() {
+        showToast(`Starting video call with ${currentChat.name}...`);
+    }
+
+    // Show notification toast
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.style.display = 'block';
+        
+        setTimeout(() => {
+            toast.style.display = 'none';
+        }, 3000);
+    }
+
+    // Search chats
+    document.getElementById('chatSearch').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        
+        if (searchTerm) {
+            const filteredChats = chatData.filter(chat => 
+                chat.name.toLowerCase().includes(searchTerm) || 
+                chat.lastMessage.toLowerCase().includes(searchTerm)
+            );
+            
+            const chatList = document.getElementById('chatList');
+            chatList.innerHTML = '';
+            
+            filteredChats.forEach(chat => {
+                const chatItem = document.createElement('div');
+                chatItem.className = `chat-item ${chat.id === currentChatId ? 'active' : ''}`;
+                chatItem.onclick = () => selectChat(chat.id);
+                
+                chatItem.innerHTML = `
+                    <div class="chat-avatar">${chat.avatar}</div>
+                    <div class="chat-info">
+                        <div class="chat-name">${chat.name}</div>
+                        <div class="chat-preview">${chat.lastMessage}</div>
+                    </div>
+                    <div>
+                        <div class="chat-time">${chat.time}</div>
+                        ${chat.unread > 0 ? `<div class="unread-badge">${chat.unread}</div>` : ''}
+                    </div>
+                `;
+                
+                chatList.appendChild(chatItem);
+            });
+        } else {
+            initializeChatList();
+        }
+    });
+
+    // Auto-resize textarea
+    document.getElementById('messageInput').addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+        
+        // Simulate typing indicator for seller
+        if (!isTyping) {
+            isTyping = true;
+            clearTimeout(typingTimeout);
+            
+            // In a real app, you would send a typing indicator to the server
+            typingTimeout = setTimeout(() => {
+                isTyping = false;
+            }, 1000);
+        }
+    });
+
+    // Send message on Enter key (but allow new lines with Shift+Enter)
+    document.getElementById('messageInput').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+        }
+    });
+</script>
+
+</body>
+</html>

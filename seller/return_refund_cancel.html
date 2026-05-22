@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sustainify - Return/Refund/Cancel</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background: #f0faf0;
+    color: #2e3a2f;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+.top-header {
+    height: 76px;
+    background: #e6e7d4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 100;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-box {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.logo-box:hover {
+    transform: rotate(10deg);
+}
+
+.logo-img {
+    width: 130%;
+    height: 130%;
+    object-fit: contain;
+    animation: leaf-sway 3s ease-in-out infinite;
+}
+
+@keyframes leaf-sway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(10deg); }
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 700;
+    color: #2e3a2f;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.header-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 22px;
+    font-weight: 700;
+    color: #2e3a2f;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.shop-name {
+    font-size: 16px;
+    color: #2e3a2f;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.shop-name:hover {
+    color: #145214;
+}
+
+.shop-dot {
+    width: 18px;
+    height: 18px;
+    background: #84A633;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+}
+
+/* ===== PAGE LAYOUT ===== */
+.page {
+    display: flex;
+    align-items: flex-start;
+    flex: 1;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 260px;
+    background: #f2f3e9;
+    padding: 28px 22px;
+    min-height: calc(100vh - 76px);
+    border-right: 1px solid #e4f1c6;
+    box-sizing: border-box;
+    box-shadow: 3px 0 6px rgba(0, 0, 0, 0.05);
+    overflow-y: auto;
+    animation: slideInLeft 0.5s ease;
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.sidebar h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+    color: #2e3a2f;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar h3 svg {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    fill: #4A6F12;
+}
+
+/* Updated CSS for sidebar links */
+.sidebar a {
+    display: block;
+    margin: 8px 0;
+    color: #2e3a2f;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.sidebar a:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: #4A6F12;
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: rgba(76, 175, 80, 0.1);
+    padding-left: 16px;
+}
+
+.sidebar a.active {
+    font-weight: 600;
+    color: #2e3a2f;
+    background: rgba(76, 175, 80, 0.15);
+}
+
+.sidebar a.active:before {
+    transform: scaleY(1);
+}
+
+.sidebar a.small {
+    font-size: 15px;
+    color: #2e3a2f;
+    margin-top: 4px;
+}
+
+/* ===== MAIN CENTER COLUMN ===== */
+.center-col {
+    flex: 1;
+    padding: 30px;
+    box-sizing: border-box;
+    animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.frame-wrapper {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.content-frame {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 880px;
+    box-sizing: border-box;
+}
+
+/* Section header label */
+.panel-label {
+    background: #e6e7d4;
+    padding: 16px 20px;
+    font-size: 20px;
+    font-weight: 700;
+    border: 1px solid #84A633;
+    border-bottom: none;
+    color: #123606;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+}
+
+.panel-label svg {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    fill: #84A633;
+}
+
+/* ===== CONTROLS ===== */
+.controls {
+    background: #e6f2e6;
+    padding: 15px 20px;
+    border: 1px solid #b5d8b5;
+    border-top: none;
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-box {
+    background: #f6fbf6;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 2px solid #9ccc65;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: inset 2px 2px 5px #d6efc7;
+}
+
+.search-box input {
+    border: none;
+    background: transparent;
+    outline: none;
+    flex: 1;
+    font-size: 15px;
+    color: #395d27;
+}
+
+.search-box:focus-within {
+    border-color: #4caf50;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.3);
+}
+
+.dropdown {
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 2px solid #9ccc65;
+    background: #f6fbf6;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: inset 2px 2px 5px #d6efc7;
+    min-width: 120px;
+    text-align: center;
+}
+
+.dropdown:hover {
+    background: #e2f0d9;
+    border-color: #5ea040;
+}
+
+/* ===== TABLE ===== */
+.table-container {
+    background: #e6f2e6;
+    border: 1px solid #b5d8b5;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+thead {
+    background: #4a6f12;
+    color: white;
+}
+
+th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 15px;
+    border-top: 1px solid #b5d8b5;
+    background: #f6fbf6;
+    transition: background 0.3s ease;
+}
+
+tr:hover td {
+    background: #e2f0d9;
+}
+
+.order-id {
+    font-weight: 600;
+    color: #2a4620;
+}
+
+.status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.status.pending {
+    background: rgba(255, 193, 7, 0.2);
+    color: #856404;
+}
+
+.status.approved {
+    background: rgba(76, 175, 80, 0.2);
+    color: #2e7d32;
+}
+
+.status.rejected {
+    background: rgba(244, 67, 54, 0.2);
+    color: #c62828;
+}
+
+.status.processed {
+    background: rgba(3, 169, 244, 0.2);
+    color: #0277bd;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.approve-btn {
+    background: #4caf50;
+    color: white;
+}
+
+.approve-btn:hover {
+    background: #388e3c;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+
+.reject-btn {
+    background: #f44336;
+    color: white;
+}
+
+.reject-btn:hover {
+    background: #d32f2f;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(244, 67, 54, 0.3);
+}
+
+.view-btn {
+    background: #9e9e9e;
+    color: white;
+}
+
+.view-btn:hover {
+    background: #757575;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(158, 158, 158, 0.3);
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+    background: #e6e7d4;
+    padding: 14px 80px;
+    font-size: 14px;
+    color: #243b02;
+    border-top: 0px solid #84A633;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.site-footer:hover {
+    background-color: #8bc34a;
+    color: #e8f5e9;
+}
+
+/* ===== MODAL ===== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #2a4620;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.modal-body {
+    margin-bottom: 20px;
+}
+
+.return-details {
+    margin-bottom: 15px;
+}
+
+.return-details p {
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+.return-details strong {
+    color: #2a4620;
+    margin-right: 10px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* ===== NOTIFICATION ===== */
+.notification {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transform: translateX(150%);
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.success {
+    background: #4caf50;
+    color: white;
+}
+
+.notification.error {
+    background: #f44336;
+    color: white;
+}
+
+.notification.info {
+    background: #2196f3;
+    color: white;
+}
+
+.notification svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+    
+    table {
+        font-size: 14px;
+    }
+    
+    th, td {
+        padding: 10px;
+    }
+    
+    .actions {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .site-footer {
+        padding: 14px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="top-header">
+    <div class="logo-area">
+        <div class="logo-box" aria-hidden="true">
+            <img src="Slogo-removebg-preview.png" alt="Sustainify Logo" class="logo-img">
+        </div>
+        <div class="brand">Sustainify</div>
+    </div>
+
+    <div class="header-title">Seller Center</div>
+
+    <div class="shop-name">
+        <div class="shop-dot"></div>
+        Shop Name
+    </div>
+</div>
+
+<div class="page">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" role="navigation" aria-label="Sidebar">
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+                <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+            </svg>
+            Shop
+        </h3>
+        <a href="basic-business.html">Shop Information</a>
+        <a href="security.html">Security</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+                <path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+            </svg>
+            Products
+        </h3>
+        <a href="my_inventory.html">My Inventory</a>
+        <a href="add_new_product.html">Add New Product</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+                <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+            </svg>
+            Orders
+        </h3>
+        <a href="my_order.html">My Orders</a>
+        <a href="fulfillment.html">Fulfillment</a>
+        <a href="return_refund_cancel.html" class="active">Return/Refund/Cancel</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+            </svg>
+            Marketing
+        </h3>
+        <a href="vouchers.html">Vouchers</a>
+        <a href="wallet.html">My Income</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+            Data
+        </h3>
+        <a href="eco_tracker.html">My EcoTracker</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+                <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+            </svg>
+            Customer Service
+        </h3>
+        <a href="review_management.html">Review Management</a>
+        <a href="chat_management.html">Chat Management</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="center-col">
+        <div class="frame-wrapper">
+            <div class="content-frame">
+                <div class="panel-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#84A633" width="24" height="24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    Return/Refund/Cancel
+                </div>
+
+                <div class="controls">
+                    <div class="search-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#4A6F12">
+                            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 0 0 9.5 3 6.5 6.5 0 0 0 3 9.5 6.5 6.5 0 0 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                        </svg>
+                        <input type="text" placeholder="Search orders...">
+                    </div>
+
+                    <div class="dropdown">Reason ▼</div>
+                    <div class="dropdown">Status ▼</div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer Name</th>
+                                <th>Items</th>
+                                <th>Refund Amount</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="table-body">
+                            <tr>
+                                <td class="order-id">#0000</td>
+                                <td>Juan Dela Cruz</td>
+                                <td>00</td>
+                                <td>₱ 000</td>
+                                <td>Damaged</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td class="actions">
+                                    <button class="action-btn approve-btn" onclick="approveReturn('#0000')">Approve</button>
+                                    <button class="action-btn reject-btn" onclick="rejectReturn('#0000')">Reject</button>
+                                    <button class="action-btn view-btn" onclick="viewReturn('#0000')">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="order-id">#0001</td>
+                                <td>Pedro Dela Cruz</td>
+                                <td>00</td>
+                                <td>₱ 000</td>
+                                <td>Wrong Item</td>
+                                <td><span class="status approved">Approved</span></td>
+                                <td class="actions">
+                                    <button class="action-btn view-btn" onclick="viewReturn('#0001')">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="order-id">#0002</td>
+                                <td>Maria Santos</td>
+                                <td>02</td>
+                                <td>₱ 500</td>
+                                <td>Not as Described</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td class="actions">
+                                    <button class="action-btn approve-btn" onclick="approveReturn('#0002')">Approve</button>
+                                    <button class="action-btn reject-btn" onclick="rejectReturn('#0002')">Reject</button>
+                                    <button class="action-btn view-btn" onclick="viewReturn('#0002')">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="order-id">#0003</td>
+                                <td>Jose Reyes</td>
+                                <td>01</td>
+                                <td>₱ 350</td>
+                                <td>Wrong Item</td>
+                                <td><span class="status rejected">Rejected</span></td>
+                                <td class="actions">
+                                    <button class="action-btn view-btn" onclick="viewReturn('#0003')">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="order-id">#0004</td>
+                                <td>Ana Garcia</td>
+                                <td>03</td>
+                                <td>₱ 750</td>
+                                <td>Defective</td>
+                                <td><span class="status processed">Processed</span></td>
+                                <td class="actions">
+                                    <button class="action-btn view-btn" onclick="viewReturn('#0004')">View</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">© 2025 Sustainify. All Rights Reserved</footer>
+
+<!-- Return Details Modal -->
+<div id="returnModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title">Return/Refund Details</h2>
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="return-details">
+                <p><strong>Order ID:</strong> <span id="modalOrderId"></span></p>
+                <p><strong>Customer Name:</strong> <span id="modalCustomerName"></span></p>
+                <p><strong>Items:</strong> <span id="modalItems"></span></p>
+                <p><strong>Refund Amount:</strong> <span id="modalRefundAmount"></span></p>
+                <p><strong>Reason:</strong> <span id="modalReason"></span></p>
+                <p><strong>Status:</strong> <span id="modalStatus"></span></p>
+                <p><strong>Date Requested:</strong> <span id="modalDateRequested"></span></p>
+                <p><strong>Customer Note:</strong> <span id="modalCustomerNote"></span></p>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="action-btn view-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div id="confirmModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title" id="confirmModalTitle">Confirm Action</h2>
+            <button class="close-btn" onclick="closeConfirmModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p id="confirmModalMessage">Are you sure you want to proceed with this action?</p>
+        </div>
+        <div class="modal-footer">
+            <button class="action-btn reject-btn" onclick="closeConfirmModal()">Cancel</button>
+            <button class="action-btn approve-btn" id="confirmModalButton">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<!-- Notification -->
+<div id="notification" class="notification">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+    </svg>
+    <span id="notificationText"></span>
+</div>
+
+<script>
+// Sample return data
+const returnData = {
+    '#0000': {
+        customerName: 'Juan Dela Cruz',
+        items: '00',
+        refundAmount: '₱ 000',
+        reason: 'Damaged',
+        status: 'Pending',
+        dateRequested: '01-15-2025',
+        customerNote: 'The product arrived damaged. The box was crushed and the item inside was broken.'
+    },
+    '#0001': {
+        customerName: 'Pedro Dela Cruz',
+        items: '00',
+        refundAmount: '₱ 000',
+        reason: 'Wrong Item',
+        status: 'Approved',
+        dateRequested: '01-14-2025',
+        customerNote: 'I received a different color than what I ordered.'
+    },
+    '#0002': {
+        customerName: 'Maria Santos',
+        items: '02',
+        refundAmount: '₱ 500',
+        reason: 'Not as Described',
+        status: 'Pending',
+        dateRequested: '01-14-2025',
+        customerNote: 'The product does not match the description on the website.'
+    },
+    '#0003': {
+        customerName: 'Jose Reyes',
+        items: '01',
+        refundAmount: '₱ 350',
+        reason: 'Wrong Item',
+        status: 'Rejected',
+        dateRequested: '01-13-2025',
+        customerNote: 'I ordered a different model.'
+    },
+    '#0004': {
+        customerName: 'Ana Garcia',
+        items: '03',
+        refundAmount: '₱ 750',
+        reason: 'Defective',
+        status: 'Processed',
+        dateRequested: '01-12-2025',
+        customerNote: 'The product stopped working after a few days of use.'
+    }
+};
+
+// Current action and order ID
+let currentAction = '';
+let currentOrderId = '';
+
+// Approve return function
+function approveReturn(orderId) {
+    currentAction = 'approve';
+    currentOrderId = orderId;
+    
+    // Show confirmation modal
+    document.getElementById('confirmModalTitle').textContent = 'Approve Return/Refund';
+    document.getElementById('confirmModalMessage').textContent = `Are you sure you want to approve the return/refund for order ${orderId}?`;
+    document.getElementById('confirmModalButton').textContent = 'Approve';
+    document.getElementById('confirmModal').style.display = 'flex';
+}
+
+// Reject return function
+function rejectReturn(orderId) {
+    currentAction = 'reject';
+    currentOrderId = orderId;
+    
+    // Show confirmation modal
+    document.getElementById('confirmModalTitle').textContent = 'Reject Return/Refund';
+    document.getElementById('confirmModalMessage').textContent = `Are you sure you want to reject the return/refund for order ${orderId}?`;
+    document.getElementById('confirmModalButton').textContent = 'Reject';
+    document.getElementById('confirmModal').style.display = 'flex';
+}
+
+// View return function
+function viewReturn(orderId) {
+    const returnItem = returnData[orderId];
+    if (returnItem) {
+        // Populate modal with return details
+        document.getElementById('modalOrderId').textContent = orderId;
+        document.getElementById('modalCustomerName').textContent = returnItem.customerName;
+        document.getElementById('modalItems').textContent = returnItem.items;
+        document.getElementById('modalRefundAmount').textContent = returnItem.refundAmount;
+        document.getElementById('modalReason').textContent = returnItem.reason;
+        document.getElementById('modalStatus').textContent = returnItem.status;
+        document.getElementById('modalDateRequested').textContent = returnItem.dateRequested;
+        document.getElementById('modalCustomerNote').textContent = returnItem.customerNote;
+        
+        // Show modal
+        document.getElementById('returnModal').style.display = 'flex';
+    }
+}
+
+// Close modal function
+function closeModal() {
+    document.getElementById('returnModal').style.display = 'none';
+}
+
+// Close confirmation modal function
+function closeConfirmModal() {
+    document.getElementById('confirmModal').style.display = 'none';
+}
+
+// Confirm action function
+function confirmAction() {
+    if (currentAction === 'approve') {
+        // Update status in the table
+        const rows = document.querySelectorAll('tbody tr');
+        rows.forEach(row => {
+            const orderIdCell = row.querySelector('.order-id');
+            if (orderIdCell && orderIdCell.textContent === currentOrderId) {
+                const statusCell = row.querySelector('.status');
+                statusCell.textContent = 'Approved';
+                statusCell.className = 'status approved';
+                
+                // Update actions
+                const actionsCell = row.querySelector('.actions');
+                actionsCell.innerHTML = '<button class="action-btn view-btn" onclick="viewReturn(\'' + currentOrderId + '\')">View</button>';
+                
+                // Update data object
+                returnData[currentOrderId].status = 'Approved';
+                
+                // Show notification
+                showNotification(`Return/Refund for order ${currentOrderId} has been approved.`, 'success');
+            }
+        });
+    } else if (currentAction === 'reject') {
+        // Update status in the table
+        const rows = document.querySelectorAll('tbody tr');
+        rows.forEach(row => {
+            const orderIdCell = row.querySelector('.order-id');
+            if (orderIdCell && orderIdCell.textContent === currentOrderId) {
+                const statusCell = row.querySelector('.status');
+                statusCell.textContent = 'Rejected';
+                statusCell.className = 'status rejected';
+                
+                // Update actions
+                const actionsCell = row.querySelector('.actions');
+                actionsCell.innerHTML = '<button class="action-btn view-btn" onclick="viewReturn(\'' + currentOrderId + '\')">View</button>';
+                
+                // Update data object
+                returnData[currentOrderId].status = 'Rejected';
+                
+                // Show notification
+                showNotification(`Return/Refund for order ${currentOrderId} has been rejected.`, 'error');
+            }
+        });
+    }
+    
+    // Close confirmation modal
+    closeConfirmModal();
+}
+
+// Show notification function
+function showNotification(message, type) {
+    const notification = document.getElementById('notification');
+    const notificationText = document.getElementById('notificationText');
+    
+    // Set notification text and type
+    notificationText.textContent = message;
+    notification.className = 'notification ' + type;
+    
+    // Show notification
+    notification.classList.add('show');
+    
+    // Hide notification after 3 seconds
+    setTimeout(() => {
+        notification.classList.remove('show');
+    }, 3000);
+}
+
+// Search functionality
+document.querySelector('.search-box input').addEventListener('input', function() {
+    const searchTerm = this.value.toLowerCase();
+    const rows = document.querySelectorAll('tbody tr');
+    
+    rows.forEach(row => {
+        const orderId = row.querySelector('.order-id').textContent.toLowerCase();
+        const customerName = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+        const reason = row.querySelector('td:nth-child(5)').textContent.toLowerCase();
+        
+        if (orderId.includes(searchTerm) || customerName.includes(searchTerm) || reason.includes(searchTerm)) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+});
+
+// Filter dropdown functionality
+document.querySelectorAll('.dropdown').forEach((dropdown, index) => {
+    dropdown.addEventListener('click', function() {
+        // Create a simple dropdown menu
+        const options = index === 0 ? 
+            ['All Reasons', 'Damaged', 'Wrong Item', 'Not as Described', 'Defective'] : 
+            ['All Statuses', 'Pending', 'Approved', 'Rejected', 'Processed'];
+            
+        // Simple implementation - in a real app, you'd create a proper dropdown
+        const selectedOption = prompt(`Select ${index === 0 ? 'Reason' : 'Status'}:\n${options.join('\n')}`);
+        
+        if (selectedOption && options.includes(selectedOption)) {
+            this.textContent = selectedOption + ' ▼';
+            
+            // Filter table based on selection
+            const filterType = index === 0 ? 'reason' : 'status';
+            const filterValue = selectedOption.replace('All ', '').toLowerCase();
+            
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                if (filterValue === '' || filterValue === 'statuses') {
+                    row.style.display = '';
+                } else {
+                    const cellValue = filterType === 'reason' ? 
+                        row.querySelector('td:nth-child(5)').textContent.toLowerCase() :
+                        row.querySelector('.status').textContent.toLowerCase();
+                    
+                    if (cellValue.includes(filterValue)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+            });
+        }
+    });
+});
+
+// Add hover effect to sidebar items
+document.querySelectorAll('.sidebar a').forEach(item => {
+    item.addEventListener('click', function() {
+        document.querySelectorAll('.sidebar a').forEach(li => li.classList.remove('active'));
+        this.classList.add('active');
+    });
+});
+
+// Add event listener to confirm button
+document.getElementById('confirmModalButton').addEventListener('click', confirmAction);
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    const returnModal = document.getElementById('returnModal');
+    const confirmModal = document.getElementById('confirmModal');
+    
+    if (event.target === returnModal) {
+        closeModal();
+    }
+    
+    if (event.target === confirmModal) {
+        closeConfirmModal();
+    }
+}
+</script>
+
+</body>
+</html>

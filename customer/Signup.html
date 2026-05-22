@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sustainify – Create Account</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=stylesheet" rel="stylesheet">
+<style>
+    /* VARIABLES - Matching Login Page */
+    :root {
+        --green: #4a6f12;
+        --light: #e8f3d9;
+        --gray: #d9d9d9; /* Default button/placeholder color */
+        --card-bg: #e6f2e6; 
+        --btn-color: #4caf50; /* Primary action button color */
+        --input-border: #9ccc65;
+        --footer-bg: #a5d6a7;
+        --text-dark: #2e3a2f;
+    }
+
+    /* BASE STYLES - Matching Login Page */
+    * {
+        color: var(--text-dark) !important; 
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Roboto', Arial, sans-serif;
+    }
+
+    body {
+        background: #f0faf0; /* Soft minty green background */
+        overflow-x: hidden;
+    }
+
+    /* --- HEADER STYLES - Matching Login Page --- */
+    header {
+        width: 100%;
+        padding: 15px 40px;
+        background: var(--footer-bg); 
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .left-head {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        font-weight: bold;
+        font-size: 30px;
+        font-family: 'Montserrat', sans-serif;
+        transition: transform 0.3s ease;
+    }
+
+    .left-head:hover {
+        transform: scale(1.05);
+    }
+
+    .left-head img {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+        transition: transform 0.3s ease;
+    }
+
+    .left-head:hover img {
+        transform: rotate(10deg);
+    }
+
+    .right-head {
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+    
+    .right-head span {
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+    
+    .right-head span:hover {
+        color: var(--green);
+    }
+    
+    /* --- PAGE LAYOUT (Main Content) - Matching Login Page --- */
+    .page-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 100px; 
+        padding: 50px 0;
+        animation: fadeIn 1s ease;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    .big-image-area {
+        width: 400px; 
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        animation: slideInLeft 1s ease;
+    }
+    
+    @keyframes slideInLeft {
+        from { 
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .big-image {
+        width: 400px;
+        height: 350px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .big-image img {
+        width: 85%;
+        height: 85%;
+        object-fit: contain;
+        opacity: 0.8;
+        transition: transform 0.3s ease;
+    }
+    
+    .big-image:hover img {
+        transform: scale(1.05);
+    }
+    
+    .tagline-area {
+        text-align: center;
+        width: 400px;
+        margin-top: 20px;
+        font-size: 18px;
+        line-height: 26px;
+        font-weight: 500;
+        color: var(--green);
+        animation: pulse 2s infinite alternate;
+    }
+    
+    @keyframes pulse {
+        from { opacity: 0.7; }
+        to { opacity: 1; }
+    }
+
+    /* SIGN UP FORM BOX (Main Registration Card) - Enhanced */
+    .signup-box {
+        width: 500px; 
+        background: var(--card-bg); 
+        padding: 40px 60px 50px; 
+        box-shadow: 0 8px 15px rgba(38, 166, 91, 0.2);
+        transition: box-shadow 0.4s ease, transform 0.4s ease;
+        animation: slideInRight 1s ease;
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInScale 0.7s ease forwards 0.5s;
+        border-radius: 10px;
+    }
+    
+    @keyframes slideInRight {
+        from { 
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes fadeInScale {
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+    
+    .signup-box:hover {
+        box-shadow: 0 12px 25px rgba(38, 166, 91, 0.4);
+        transform: translateY(-5px) scale(1.02);
+    }
+
+    .signup-box h2 {
+        text-align: center;
+        font-size: 26px; 
+        margin-bottom: 40px;
+        font-weight: 700;
+        color: var(--green);
+        font-family: 'Montserrat', sans-serif;
+    }
+    
+    /* PROGRESS STEPS - Enhanced */
+    .progress-bar {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        margin-bottom: 30px;
+        position: relative;
+    }
+
+    .step-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 13px;
+        width: 100px; 
+        text-align: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .step {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 2px solid var(--input-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        background: white;
+        font-size: 14px;
+        margin-bottom: 5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 2;
+    }
+
+    .step:hover {
+        transform: scale(1.1);
+        border-color: var(--btn-color);
+    }
+
+    .step.active {
+        background: var(--btn-color);
+        color: white !important;
+        border-color: var(--btn-color);
+        box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+        animation: pulse 1.5s infinite;
+    }
+
+    .step-line {
+        height: 2px;
+        background: var(--input-border);
+        width: 50px;
+        margin-top: 15px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .step-line.completed {
+        background: var(--btn-color);
+    }
+    
+    .section-label {
+        font-weight: bold;
+        font-size: 16px;
+        margin-bottom: 15px;
+        display: block;
+        color: var(--green);
+        font-family: 'Montserrat', sans-serif;
+    }
+    
+    /* --- STEP 3 SPECIFIC STYLES (Terms & Conditions) - Enhanced --- */
+    .terms-box {
+        height: 250px; /* Fixed height for scrollability */
+        overflow-y: scroll;
+        border: 2px solid var(--input-border);
+        padding: 15px;
+        background: #f6fbf6;
+        margin-bottom: 15px;
+        font-size: 13px;
+        line-height: 1.5;
+        opacity: 0.9;
+        border-radius: 8px;
+        box-shadow: inset 2px 2px 5px #d6efc7;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .terms-box:hover {
+        border-color: var(--btn-color);
+        box-shadow: inset 2px 2px 5px #d6efc7, 0 0 8px rgba(76, 175, 80, 0.3);
+    }
+    
+    .terms-box p, .terms-box li {
+        color: var(--text-dark) !important; /* Ensure readable text inside the box */
+        margin-bottom: 8px;
+    }
+    .terms-box h4 {
+        color: var(--green) !important;
+        margin-top: 10px;
+    }
+
+    .terms-checkbox {
+        display: flex;
+        align-items: center;
+        margin-top: 20px;
+        margin-bottom: 30px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    .terms-checkbox:hover {
+        transform: translateX(5px);
+    }
+    
+    .terms-checkbox input[type="checkbox"] {
+        margin-right: 8px;
+        transform: scale(1.2);
+        cursor: pointer;
+    }
+
+    /* --- FORM INPUT FIELD STYLING - Enhanced to Match Login --- */
+    
+    .name-photo-group {
+        display: flex;
+        align-items: flex-end; 
+        gap: 10px;
+    }
+    
+    .name-stack-wrapper {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column; 
+        gap: 25px; 
+        margin-bottom: 25px; 
+    }
+
+    .name-wrapper {
+        width: 100%;
+    }
+    
+    .photo-upload-area {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        width: 80px; 
+        text-align: center;
+        margin-bottom: 0px;
+        transition: transform 0.3s ease;
+    }
+    
+    .photo-upload-area:hover {
+        transform: scale(1.05);
+    }
+    
+    .photo-icon {
+        width: 50px;
+        height: 50px;
+        border: 2px solid var(--input-border);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        background: #f6fbf6; 
+        margin-bottom: 4px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .photo-upload-area:hover .photo-icon {
+        border-color: var(--btn-color);
+        box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+    }
+    
+    .photo-icon-text {
+        font-size: 12px;
+        font-weight: 500;
+        opacity: 0.8;
+    }
+
+    .form-field-wrapper {
+        margin-bottom: 25px;
+        position: relative;
+    }
+    
+    .address-box {
+        background: transparent; 
+        border: none;
+        padding: 0;
+        margin-bottom: 25px;
+    }
+    .address-box .form-field-wrapper {
+        margin-bottom: 25px; 
+    }
+    .address-box .form-field-wrapper:last-child {
+        margin-bottom: 0; 
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"],
+    input[type="tel"],
+    input[type="number"],
+    select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid var(--input-border);
+        background: #f6fbf6;
+        border-radius: 8px;
+        color: var(--text-dark) !important;
+        outline: none;
+        font-size: 16px;
+        font-weight: 500;
+        transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: inset 2px 2px 5px #d6efc7;
+    }
+    
+    input[type="text"]:hover,
+    input[type="email"]:hover,
+    input[type="password"]:hover,
+    input[type="date"]:hover,
+    input[type="tel"]:hover,
+    input[type="number"]:hover,
+    select:hover,
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    input[type="date"]:focus,
+    input[type="tel"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+        background: #e2f0d9;
+        border-color: var(--btn-color);
+        box-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+    }
+    
+    .field-label {
+        font-weight: bold;
+        display: block;
+        font-size: 14px;
+        margin-bottom: 5px; 
+        color: var(--text-dark);
+    }
+
+    /* BUTTON (Next/Register button) - Enhanced to Match Login */
+    .btn {
+        width: 100%;
+        margin-top: 5px;
+        padding: 12px;
+        background: var(--gray); 
+        color: var(--green) !important;
+        opacity: 0.8;
+        border: none;
+        border-radius: 8px; 
+        cursor: pointer;
+        font-size: 17px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    .btn.primary {
+        background: var(--btn-color); 
+        color: white !important; 
+        opacity: 1;
+        box-shadow: 0 6px 12px rgba(76, 175, 80, 0.6);
+    }
+    
+    .btn.primary:hover {
+        background-color: #388e3c;
+        box-shadow: 0 8px 16px rgba(56, 142, 60, 0.7);
+    }
+    
+    .btn.primary:active {
+        transform: scale(0.95);
+    }
+
+    /* LOGIN TEXT */
+    .login-text {
+        text-align: center;
+        margin-top: 35px;
+        font-size: 14px;
+    }
+
+    .login-text a {
+        font-weight: bold;
+        color: var(--btn-color) !important;
+        transition: color 0.3s ease;
+    }
+    
+    .login-text a:hover {
+        color: var(--green) !important;
+        text-decoration: underline;
+    }
+
+    /* --- FOOTER STYLES - Matching Login Page --- */
+    footer {
+        background: var(--footer-bg); 
+        padding: 40px 40px 20px 40px;
+        margin-top: 70px;
+        border-top: none;
+        color: var(--text-dark);
+        font-size: 14px;
+        font-weight: 400;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 10px;
+        align-items: flex-start;
+        transition: background-color 0.3s ease;
+    }
+    
+    footer:hover {
+        background-color: #8bc34a;
+    }
+
+    footer > div.footer-section {
+        width: 23%;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    footer > div.footer-section.follow-us {
+        margin-left: auto;
+    }
+
+    footer h3 {
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    footer ul {
+        list-style-type: none;
+        padding-left: 0;
+        margin: 0;
+    }
+
+    footer ul li {
+        margin: 5px 0;
+        font-weight: 400;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    footer ul li:hover {
+        transform: translateX(5px);
+        color: var(--green) !important;
+    }
+
+    .payment-logos {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        grid-template-rows: repeat(3, auto);
+        gap: 8px 40px;
+        justify-content: start;
+        align-items: center;
+    }
+
+    .payment-logos img {
+        height: 115px;
+        width: auto;
+        object-fit: contain;
+        cursor: pointer;
+        filter: none;
+        transition: transform 0.3s ease;
+    }
+    
+    .payment-logos img:hover {
+        transform: scale(1.1);
+    }
+
+    .footer-separator {
+        border-top: 1px solid var(--text-dark);
+        margin: 15px 0 10px 0;
+        width: 100%;
+        opacity: 0.6;
+    }
+
+    footer p.copyright {
+        text-align: left;
+        font-size: 13px;
+        margin: 0;
+        color: var(--text-dark);
+        opacity: 0.8;
+        font-weight: 400;
+        width: 100%;
+    }
+    
+    /* Error message styling - Enhanced */
+    .error-message {
+        color: #f44336 !important;
+        font-size: 13px;
+        margin-top: 5px;
+        display: none;
+        animation: shake 0.5s;
+    }
+    
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+    
+    /* Success message styling - Enhanced */
+    .success-message {
+        background-color: #e8f5e9;
+        color: #2e7d32 !important;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        display: none;
+        animation: slideDown 0.5s;
+    }
+    
+    @keyframes slideDown {
+        from { 
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="left-head">
+        <img src="logo.png" alt="Logo">
+        <span>Sustainify</span>
+    </div>
+
+    <div class="right-head">
+        <span>Start Selling&nbsp;&nbsp;|&nbsp;&nbsp;Follow Us On</span> 
+    </div>
+</header>
+
+<div class="page-container">
+
+    <div class="big-image-area">
+        <div class="big-image">
+            <img src="logo.png" alt="Placeholder Logo">
+        </div>
+        <p class="tagline-area">Shop smart, live green. Every cart<br>makes a difference.</p>
+    </div>
+
+    <div class="signup-box">
+        <h2>Sign Up</h2>
+        
+        <div class="progress-bar">
+            <div class="step-item">
+                <div class="step active" id="step_indicator_1" onclick="showStep(1)">1</div>
+                Basic Details
+            </div>
+            <div class="step-line" id="step_line_1"></div>
+            <div class="step-item">
+                <div class="step" id="step_indicator_2" onclick="showStep(2)">2</div>
+                Contact Details
+            </div>
+            <div class="step-line" id="step_line_2"></div>
+            <div class="step-item">
+                <div class="step" id="step_indicator_3" onclick="showStep(3)">3</div>
+                Confirmation
+            </div>
+        </div>
+
+        <!-- Updated form with proper attributes and field names -->
+        <form id="registrationForm" action="signup.php" method="post" enctype="multipart/form-data">
+            
+            <div id="step1">
+                <label class="section-label">Basic Details</label>
+                
+                <div class="name-photo-group">
+                    
+                    <div class="name-stack-wrapper">
+                        <div class="name-wrapper">
+                            <label class="field-label">First Name</label>
+                            <input type="text" id="firstName" name="firstname" required>
+                            <div class="error-message" id="firstNameError"></div>
+                        </div>
+
+                        <div class="name-wrapper">
+                            <label class="field-label">Last Name</label>
+                            <input type="text" id="lastName" name="lastname" required>
+                            <div class="error-message" id="lastNameError"></div>
+                        </div>
+                    </div>
+
+                    <div class="photo-upload-area" onclick="document.getElementById('profilePhoto').click()">
+                        <div class="photo-icon" role="img" aria-label="Add Profile Photo">📸</div>
+                        <span class="photo-icon-text">Add Photo</span>
+                        <input type="file" id="profilePhoto" name="profile_pic" style="display:none;" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="form-field-wrapper">
+                    <label class="field-label">Gender</label>
+                    <select name="gender" required>
+                        <option value="" disabled selected>Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <div class="error-message" id="genderError"></div>
+                </div>
+
+                <div class="form-field-wrapper">
+                    <label class="field-label">Birthday</label>
+                    <input type="date" name="birthdate" required>
+                    <div class="error-message" id="birthdateError"></div>
+                </div>
+
+                <div class="form-field-wrapper">
+                    <label class="field-label">Username</label>
+                    <input type="text" name="username" required>
+                    <div class="error-message" id="usernameError"></div>
+                </div>
+
+                <div class="form-field-wrapper">
+                    <label class="field-label">Email</label>
+                    <input type="email" name="email" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+
+                <div class="form-field-wrapper">
+                    <label class="field-label">Password</label>
+                    <input type="password" name="password" id="password" required>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+
+                <div class="form-field-wrapper">
+                    <label class="field-label">Confirm Password</label>
+                    <input type="password" name="confirm_password" id="confirmPassword" required>
+                    <div class="error-message" id="confirmPasswordError"></div>
+                </div>
+
+                <button type="button" class="btn primary" onclick="validateStep1()">Next</button>
+            </div>
+
+
+            <div id="step2" style="display:none;">
+                <label class="section-label">Contact Details</label>
+                
+                <div class="form-field-wrapper">
+                    <label class="field-label">Cellphone Number</label>
+                    <input type="tel" name="cellphone" required>
+                    <div class="error-message" id="cellphoneError"></div>
+                </div>
+
+                <label class="section-label" style="margin-top: 5px; margin-bottom: 5px;">Address</label>
+                <div class="address-box">
+                    
+                    <div class="form-field-wrapper">
+                        <label class="field-label">Unit/House Number</label>
+                        <input type="text" name="address" required>
+                        <div class="error-message" id="addressError"></div>
+                    </div>
+
+                    <div class="form-field-wrapper">
+                        <label class="field-label">Street</label>
+                        <input type="text" name="street" required>
+                        <div class="error-message" id="streetError"></div>
+                    </div>
+
+                    <div class="form-field-wrapper">
+                        <label class="field-label">Barangay</label>
+                        <input type="text" name="barangay" required>
+                        <div class="error-message" id="barangayError"></div>
+                    </div>
+
+                    <div class="form-field-wrapper">
+                        <label class="field-label">Municipality/City</label>
+                        <input type="text" name="city" required>
+                        <div class="error-message" id="cityError"></div>
+                    </div>
+
+                    <div class="form-field-wrapper">
+                        <label class="field-label">Zip Code</label>
+                        <input type="number" name="zipcode" required>
+                        <div class="error-message" id="zipcodeError"></div>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn primary" onclick="validateStep2()">Next</button>
+            </div>
+            
+            <div id="step3" style="display:none;">
+                <label class="section-label">Terms and Conditions</label>
+                
+                <div class="terms-box">
+                    <h4>Terms and Conditions</h4>
+                    <p>Last Updated: [Insert Date]</p>
+
+                    <p>These Terms and Conditions (&ldquo;Terms&rdquo;) govern your access to and use of Sustainify (&ldquo;Platform&rdquo;). By creating an account, accessing the Platform, or making any transaction, you agree to be bound by these Terms. If you do not agree, do not use the Platform.</p>
+                    
+                    <h4>1. Account Registration</h4>
+                    <ul>
+                        <li>1.1 You must create an account to access certain features, including purchasing products and tracking orders.</li>
+                        <li>1.2 You agree to provide accurate, complete, and current information.</li>
+                        <li>1.3 You are responsible for maintaining the confidentiality of your login credentials and for all activities under your account.</li>
+                        <li>1.4 We reserve the right to suspend or terminate accounts for suspicious activity, fraud, or violation of these Terms.</li>
+                    </ul>
+                    
+                    <h4>2. Use of the Platform</h4>
+                    <ul>
+                        <li>2.1 You may use the Platform only for lawful purposes and in accordance with these Terms.</li>
+                        <li>2.2 You agree not to misuse the Platform, including by engaging in fraudulent transactions, unauthorized access, data scraping, interference with operations, or illegal activities.</li>
+                        <li>2.3 We may modify, suspend, or discontinue any service at any time without notice.</li>
+                    </ul>
+
+                    <h4>3. Product Listings and Descriptions</h4>
+                    <ul>
+                        <li>3.1 Product information, availability, images, and specifications provided on the Platform are for general reference.</li>
+                        <li>3.2 While we aim for accuracy, we do not warrant that product descriptions or other content are free from errors.</li>
+                        <li>3.3 In case of inaccuracies, you may request cancellation, return, or refund subject to our Return and Refund Policy.</li>
+                    </ul>
+
+                    <h4>4. Pricing and Payments</h4>
+                    <ul>
+                        <li>4.1 Prices displayed on the Platform may change at any time without prior notice.</li>
+                        <li>4.2 Final pricing will be shown at checkout and may include shipping fees, taxes, and discounts.</li>
+                        <li>4.3 We accept the payment methods displayed at checkout.</li>
+                        <li>4.4 Payments must be authorized and successfully processed before orders are confirmed.</li>
+                    </ul>
+                    
+                    <h4>5. Order Acceptance and Cancellation</h4>
+                    <ul>
+                        <li>5.1 Order placement does not constitute acceptance. We may accept or reject orders for reasons including but not limited to stock unavailability, pricing errors, or suspected fraud.</li>
+                        <li>5.2 If an order is canceled after payment, you will receive a refund based on our Refund Policy.</li>
+                        <li>5.3 You may request cancellation before the order is shipped, subject to approval.</li>
+                    </ul>
+
+                    <h4>6. Shipping and Delivery</h4>
+                    <ul>
+                        <li>6.1 Shipping timelines are estimates and may vary due to logistics, courier delays, or external factors.</li>
+                        <li>6.2 Title and risk of loss pass to you upon delivery by the courier.</li>
+                        <li>6.3 You are responsible for providing accurate delivery information.</li>
+                    </ul>
+
+                    <h4>7. Returns, Refunds, and Replacements</h4>
+                    <ul>
+                        <li>7.1 Returns and refunds are governed by our Return and Refund Policy, which forms part of these Terms.</li>
+                        <li>7.2 Items eligible for return must meet the stated conditions (e.g., unused, complete packaging, within the return window).</li>
+                        <li>7.3 Refunds may be issued as store credits, payment reversals, or other methods as specified.</li>
+                    </ul>
+
+                    <h4>8. Seller and Marketplace Terms (If Applicable)</h4>
+                    <ul>
+                        <li>8.1 The Platform may host third-party sellers. Each seller is responsible for their products, descriptions, pricing, and customer service.</li>
+                        <li>8.2 We act as a marketplace provider and are not the seller of record unless explicitly stated.</li>
+                        <li>8.3 Any disputes with sellers should be handled through our dispute-resolution channels.</li>
+                    </ul>
+
+                    <h4>9. Intellectual Property</h4>
+                    <ul>
+                        <li>9.1 All Platform content&mdash;including software, graphics, logos, product images, layouts, and text&mdash;is owned by or licensed to Sustainify.</li>
+                        <li>9.2 You may not copy, reproduce, modify, or distribute any content without prior written permission.</li>
+                    </ul>
+
+                    <h4>10. User Content and Reviews</h4>
+                    <ul>
+                        <li>10.1 You may submit reviews, comments, or other content.</li>
+                        <li>10.2 You grant us a non-exclusive, royalty-free, worldwide license to use, reproduce, and display such content.</li>
+                        <li>10.3 Content must not be illegal, defamatory, misleading, or infringing on others&rsquo; rights.</li>
+                    </ul>
+
+                    <h4>11. Promotions, Discounts, and Vouchers</h4>
+                    <ul>
+                        <li>11.1 Promotional offers are subject to specific terms.</li>
+                        <li>11.2 We may cancel fraudulent, expired, or misused vouchers without notice.</li>
+                        <li>11.3 Discounts cannot be exchanged for cash unless required by law.</li>
+                    </ul>
+
+                    <h4>12. Limitation of Liability</h4>
+                    <ul>
+                        <li>12.1 The Platform is provided &ldquo;as is&rdquo; and &ldquo;as available.&rdquo;</li>
+                        <li>12.2 We are not liable for:
+                            <ul>
+                                <li>interruptions, delays, or platform errors;</li>
+                                <li>loss resulting from unauthorized account access;</li>
+                                <li>damages arising from product misuse or third-party actions.</li>
+                            </ul>
+                        </li>
+                        <li>12.3 To the fullest extent permitted by law, our total liability is limited to the amount you paid for the relevant product or service.</li>
+                    </ul>
+
+                    <h4>13. Privacy and Data Protection</h4>
+                    <ul>
+                        <li>13.1 Your use of the Platform is governed by our Privacy Policy.</li>
+                        <li>13.2 We collect, store, and process personal data as required to operate and improve our services.</li>
+                    </ul>
+
+                    <h4>14. Prohibited Activities</h4>
+                    <p>You agree not to engage in:</p>
+                    <ul>
+                        <li>fraudulent transactions;</li>
+                        <li>unauthorized data mining or scraping;</li>
+                        <li>uploading viruses or harmful code;</li>
+                        <li>impersonating individuals or entities;</li>
+                        <li>interfering with system integrity or security.</li>
+                    </ul>
+
+                    <h4>15. Termination</h4>
+                    <ul>
+                        <li>15.1 We may suspend or terminate your access for violating these Terms or engaging in harmful conduct.</li>
+                        <li>15.2 Upon termination, all outstanding obligations remain enforceable;</li>
+                    </ul>
+
+                    <h4>16. Changes to the Terms</h4>
+                    <ul>
+                        <li>16.1 We may update these Terms at any time.</li>
+                        <li>16.2 Continued use of the Platform after changes are posted constitutes acceptance of the revised Terms.</li>
+                    </ul>
+
+                    <h4>17. Governing Law</h4>
+                    <p>These Terms are governed by the laws of the Philippines. Any disputes shall be resolved through the designated courts or arbitration bodies in that jurisdiction.</p>
+                </div>
+
+                <div class="success-message" id="successMessage">
+                    Registration successful! Redirecting to login page...
+                </div>
+
+                <label class="terms-checkbox">
+                    <input type="checkbox" id="termsAccepted" required>
+                    I have read and agree to the Terms and Condition of Use.
+                </label>
+                <div class="error-message" id="termsError">You must accept the terms and conditions to register.</div>
+
+                <button type="submit" class="btn primary" id="registerButton">Register</button>
+            </div>
+
+            <p class="login-text">Already have an account? <a href="Login.html">Log In</a></p>
+        </form>
+    </div>
+
+</div>
+
+<footer>
+    <div class="footer-section">
+        <h3>Customer Service</h3>
+        <ul>
+            <li>Addresses</li>
+            <li>Payment Methods</li>
+            <li>Sustainify Coins</li>
+            <li>Return & Refund</li>
+        </ul>
+    </div>
+    <div class="footer-section">
+        <h3>About Sustainify</h3>
+        <ul>
+            <li>About Us</li>
+            <li>Policies</li>
+            <li>Flash Deals</li>
+            <li>Contact Us</li>
+        </ul>
+    </div>
+    <div class="footer-section">
+        <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PAYMENT</strong>
+        <div class="payment-logos" aria-label="Payment methods">
+            <a href="#" aria-label="GCash"><img src="logo2.webp" alt="GCash" style="width: 200px; height: 100px;"/></a>
+        </div>
+    </div>
+    <div class="footer-section follow-us">
+        <h3>Follow Us</h3>
+        <ul>
+            <li>Facebook</li>
+            <li>Instagram</li>
+        </ul>
+    </div>
+    <div class="footer-separator"></div>
+    <p class="copyright">© 2025 Sustainify. All Rights Reserved</p>
+</footer>
+
+<script>
+    // Simple JS function to handle step navigation and update the active class
+    let currentStep = 1;
+
+    function showStep(stepNumber) {
+        const totalSteps = 3;
+        
+        // Only allow navigation to completed steps or the next step
+        if (stepNumber > currentStep + 1) {
+            return;
+        }
+        
+        currentStep = stepNumber;
+
+        // Hide all steps
+        for (let i = 1; i <= totalSteps; i++) {
+            const stepElement = document.getElementById(`step${i}`);
+            const indicatorElement = document.getElementById(`step_indicator_${i}`);
+            const lineElement = document.getElementById(`step_line_${i}`);
+            
+            if (stepElement) stepElement.style.display = 'none';
+            if (indicatorElement) indicatorElement.classList.remove('active');
+            if (lineElement) lineElement.classList.remove('completed');
+        }
+
+        // Show the requested step and activate its indicator
+        const currentStepElement = document.getElementById(`step${stepNumber}`);
+        const currentIndicatorElement = document.getElementById(`step_indicator_${stepNumber}`);
+
+        if (currentStepElement && currentIndicatorElement) {
+            currentStepElement.style.display = 'block';
+            currentIndicatorElement.classList.add('active');
+            
+            // Mark previous steps as completed
+            for (let i = 1; i < stepNumber; i++) {
+                const prevIndicator = document.getElementById(`step_indicator_${i}`);
+                const prevLine = document.getElementById(`step_line_${i}`);
+                
+                if (prevIndicator) {
+                    prevIndicator.classList.add('active');
+                    prevIndicator.style.background = 'var(--btn-color)';
+                    prevIndicator.style.color = 'white';
+                }
+                
+                if (prevLine) {
+                    prevLine.classList.add('completed');
+                }
+            }
+        }
+    }
+
+    // Initialize to Step 1 on load (although HTML defaults to this)
+    window.onload = function() {
+        // Check URL for step parameter (optional, but robust)
+        const params = new URLSearchParams(window.location.search);
+        const initialStep = parseInt(params.get('step')) || 1;
+        showStep(initialStep);
+    };
+    
+    // Validation functions
+    function validateStep1() {
+        let isValid = true;
+        
+        // Validate First Name
+        const firstName = document.getElementById('firstName').value.trim();
+        if (firstName === '') {
+            document.getElementById('firstNameError').textContent = 'First name is required';
+            document.getElementById('firstNameError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('firstNameError').style.display = 'none';
+        }
+        
+        // Validate Last Name
+        const lastName = document.getElementById('lastName').value.trim();
+        if (lastName === '') {
+            document.getElementById('lastNameError').textContent = 'Last name is required';
+            document.getElementById('lastNameError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('lastNameError').style.display = 'none';
+        }
+        
+        // Validate Gender
+        const gender = document.querySelector('select[name="gender"]').value;
+        if (gender === '') {
+            document.getElementById('genderError').textContent = 'Please select a gender';
+            document.getElementById('genderError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('genderError').style.display = 'none';
+        }
+        
+        // Validate Birthdate
+        const birthdate = document.querySelector('input[name="birthdate"]').value;
+        if (birthdate === '') {
+            document.getElementById('birthdateError').textContent = 'Birthdate is required';
+            document.getElementById('birthdateError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('birthdateError').style.display = 'none';
+        }
+        
+        // Validate Username
+        const username = document.querySelector('input[name="username"]').value.trim();
+        if (username === '') {
+            document.getElementById('usernameError').textContent = 'Username is required';
+            document.getElementById('usernameError').style.display = 'block';
+            isValid = false;
+        } else if (username.length < 3) {
+            document.getElementById('usernameError').textContent = 'Username must be at least 3 characters';
+            document.getElementById('usernameError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('usernameError').style.display = 'none';
+        }
+        
+        // Validate Email
+        const email = document.querySelector('input[name="email"]').value.trim();
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (email === '') {
+            document.getElementById('emailError').textContent = 'Email is required';
+            document.getElementById('emailError').style.display = 'block';
+            isValid = false;
+        } else if (!emailPattern.test(email)) {
+            document.getElementById('emailError').textContent = 'Please enter a valid email address';
+            document.getElementById('emailError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('emailError').style.display = 'none';
+        }
+        
+        // Validate Password
+        const password = document.getElementById('password').value;
+        if (password === '') {
+            document.getElementById('passwordError').textContent = 'Password is required';
+            document.getElementById('passwordError').style.display = 'block';
+            isValid = false;
+        } else if (password.length < 8) {
+            document.getElementById('passwordError').textContent = 'Password must be at least 8 characters';
+            document.getElementById('passwordError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('passwordError').style.display = 'none';
+        }
+        
+        // Validate Confirm Password
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        if (confirmPassword === '') {
+            document.getElementById('confirmPasswordError').textContent = 'Please confirm your password';
+            document.getElementById('confirmPasswordError').style.display = 'block';
+            isValid = false;
+        } else if (password !== confirmPassword) {
+            document.getElementById('confirmPasswordError').textContent = 'Passwords do not match';
+            document.getElementById('confirmPasswordError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('confirmPasswordError').style.display = 'none';
+        }
+        
+        if (isValid) {
+            showStep(2);
+        }
+    }
+    
+    function validateStep2() {
+        let isValid = true;
+        
+        // Validate Cellphone
+        const cellphone = document.querySelector('input[name="cellphone"]').value.trim();
+        const phonePattern = /^[0-9]{11}$/;
+        if (cellphone === '') {
+            document.getElementById('cellphoneError').textContent = 'Cellphone number is required';
+            document.getElementById('cellphoneError').style.display = 'block';
+            isValid = false;
+        } else if (!phonePattern.test(cellphone)) {
+            document.getElementById('cellphoneError').textContent = 'Please enter a valid 11-digit cellphone number';
+            document.getElementById('cellphoneError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('cellphoneError').style.display = 'none';
+        }
+        
+        // Validate Address
+        const address = document.querySelector('input[name="address"]').value.trim();
+        if (address === '') {
+            document.getElementById('addressError').textContent = 'Address is required';
+            document.getElementById('addressError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('addressError').style.display = 'none';
+        }
+        
+        // Validate Street
+        const street = document.querySelector('input[name="street"]').value.trim();
+        if (street === '') {
+            document.getElementById('streetError').textContent = 'Street is required';
+            document.getElementById('streetError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('streetError').style.display = 'none';
+        }
+        
+        // Validate Barangay
+        const barangay = document.querySelector('input[name="barangay"]').value.trim();
+        if (barangay === '') {
+            document.getElementById('barangayError').textContent = 'Barangay is required';
+            document.getElementById('barangayError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('barangayError').style.display = 'none';
+        }
+        
+        // Validate City
+        const city = document.querySelector('input[name="city"]').value.trim();
+        if (city === '') {
+            document.getElementById('cityError').textContent = 'City is required';
+            document.getElementById('cityError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('cityError').style.display = 'none';
+        }
+        
+        // Validate Zipcode
+        const zipcode = document.querySelector('input[name="zipcode"]').value.trim();
+        if (zipcode === '') {
+            document.getElementById('zipcodeError').textContent = 'Zip code is required';
+            document.getElementById('zipcodeError').style.display = 'block';
+            isValid = false;
+        } else if (zipcode.length < 4) {
+            document.getElementById('zipcodeError').textContent = 'Please enter a valid zip code';
+            document.getElementById('zipcodeError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('zipcodeError').style.display = 'none';
+        }
+        
+        if (isValid) {
+            showStep(3);
+        }
+    }
+    
+    // Handle form submission
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+        const termsAccepted = document.getElementById('termsAccepted').checked;
+        
+        if (!termsAccepted) {
+            e.preventDefault();
+            document.getElementById('termsError').style.display = 'block';
+            return false;
+        }
+        
+        // Disable the submit button to prevent multiple submissions
+        document.getElementById('registerButton').disabled = true;
+        document.getElementById('registerButton').textContent = 'Processing...';
+        
+        // Show success message
+        document.getElementById('successMessage').style.display = 'block';
+        
+        // Form will submit to register.php
+        return true;
+    });
+    
+    // Add smooth scroll animation to terms box
+    document.querySelector('.terms-box').addEventListener('wheel', function(e) {
+        e.preventDefault();
+        this.scrollTop += e.deltaY * 0.5;
+    });
+</script>
+
+</body>
+</html>

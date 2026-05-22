@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sustainify Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f0faf0;
+            color: #2e3a2f;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: #e6e7d4;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-box {
+            width: 45px; 
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo-img {
+            width: 130%;
+            height: 100%;
+            object-fit: contain;
+            animation: leaf-sway 3s ease-in-out infinite;
+        }
+        
+        @keyframes leaf-sway {
+            0%, 100% { transform: rotate(0deg);}
+            50% { transform: rotate(10deg);}
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #4a6f12;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+        }
+        
+        .header-right {
+            color: #1b5e20;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .header-right:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .main-content {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .progress-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .step {
+            padding: 0.6rem 1.2rem;
+            background-color: #e0e0e0;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            min-width: 140px;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            cursor: pointer;
+            z-index: 2;
+        }
+        
+        .step:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .step.active {
+            background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        
+        .step.completed {
+            background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 187, 106, 0.4);
+        }
+        
+        .divider {
+            height: 3px;
+            width: 50px;
+            background: linear-gradient(90deg, #e0e0e0 0%, #bdbdbd 100%);
+            transition: all 0.4s ease;
+        }
+        
+        .step.active ~ .divider,
+        .step.completed ~ .divider {
+            background: linear-gradient(90deg, #4caf50 0%, #66bb6a 100%);
+        }
+        
+        .form-step {
+            display: none;
+            background: #dadccd;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+        
+        .form-step.active {
+            display: block;
+            transform: translateY(0);
+            opacity: 1;
+            animation: formAppear 0.6s ease forwards;
+        }
+        
+        @keyframes formAppear {
+            0% {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        label {
+            display: block;
+            margin-top: 1.2rem;
+            font-weight: 500;
+            color: #2e3a2f;
+            transition: all 0.3s ease;
+        }
+        
+        label:hover {
+            color: #4caf50;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="file"] {
+            width: 100%;
+            padding: 1rem;
+            margin-top: 0.5rem;
+            border: 2px solid #c8e6c9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f9fdf9;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        input:hover {
+            border-color: #81c784;
+            background: #f1f8e9;
+        }
+        
+        fieldset {
+            border: 2px solid #c8e6c9;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            background: #f9fdf9;
+            transition: all 0.3s ease;
+        }
+        
+        fieldset:hover {
+            border-color: #81c784;
+            box-shadow: 0 5px 15px rgba(129, 199, 132, 0.1);
+        }
+        
+        legend {
+            font-weight: 600;
+            padding: 0 1rem;
+            color: #2e7d32;
+        }
+        
+        .radio-group, .checkbox-group {
+            margin: 1.2rem 0;
+        }
+        
+        .radio-group label, .checkbox-group label {
+            display: flex;
+            align-items: center;
+            margin-top: 0.8rem;
+            font-weight: normal;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .radio-group label:hover, .checkbox-group label:hover {
+            background: #e8f5e9;
+            transform: translateX(5px);
+        }
+        
+        .radio-group input, .checkbox-group input {
+            margin-right: 0.8rem;
+            transform: scale(1.2);
+            transition: all 0.3s ease;
+        }
+        
+        .radio-group input:hover, .checkbox-group input:hover {
+            transform: scale(1.4);
+        }
+        
+        .name-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+        
+        .form-btn-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2.5rem;
+        }
+        
+        .primary-btn, .secondary-btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none; /* Added for link styling */
+            display: inline-block; /* Added for link styling */
+            text-align: center; /* Added for link styling */
+        }
+        
+        .primary-btn {
+            background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.6);
+        }
+        
+        .primary-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .secondary-btn {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            color: #333;
+            border: 1px solid #ddd;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .secondary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            color: #2e7d32;
+        }
+        
+        .center-content {
+            text-align: center;
+        }
+        
+        .submit-success-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border: 2px solid #a5d6a7;
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 1.5rem;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        
+        .submit-success-box.show {
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        .checkmark-circle {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 8px 20px rgba(76, 175, 80, 0.6);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+            }
+        }
+        
+        .submit-success-box h2 {
+            font-weight: 700;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            color: #2e7d32;
+        }
+        
+        .success-btn-row {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        
+        .success-btn-row button, .success-btn-row a {
+            min-width: 200px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .error {
+            color: #f44336;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            font-weight: 500;
+            animation: shake 0.4s ease;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        @media (max-width: 768px) {
+            .name-fields {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-bar {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            
+            .divider {
+                display: none;
+            }
+            
+            .form-btn-row, .success-btn-row {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .step {
+                min-width: 120px;
+                font-size: 0.8rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header-bar">
+        <div class="header-left">
+            <div class="logo-box" aria-label="Sustainify logo" role="img">
+                <img src="logo.png" alt="Sustainify Logo" class="logo-img">
+            </div>
+            <div class="header-title"><strong>Sustainify</strong> Register</div>
+        </div>
+        
+    </header>
+
+    <main class="main-content">
+        <nav class="progress-bar" aria-label="Registration progress">
+            <div class="step active" data-step="1">Shop Information</div>
+            <div class="divider"></div>
+            <div class="step" data-step="2">Business Information</div>
+            <div class="divider"></div>
+            <div class="step" data-step="3">Submit</div>
+        </nav>
+
+        <form id="registrationForm" action="register.php" method="post" novalidate enctype="multipart/form-data">
+            <!-- Step 1 -->
+            <section class="form-step active" data-step="1">
+                <label for="shopName">Shop Name</label>
+                <input type="text" id="shopName" name="shopName" required />
+                <div class="error" id="shopNameError"></div>
+
+                <label for="pickupAddress">Pick up address</label>
+                <input type="text" id="pickupAddress" name="pickupAddress" required />
+                <div class="error" id="pickupAddressError"></div>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required />
+                <div class="error" id="emailError"></div>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required minlength="6" />
+                <div class="error" id="passwordError"></div>
+
+                <label for="phoneNumber">Phone Number</label>
+                <input type="tel" id="phoneNumber" name="phoneNumber" required />
+                <div class="error" id="phoneNumberError"></div>
+
+                <!-- Added Profile Picture Field -->
+                <label for="profilePictureUpload">Shop Profile Picture (Optional)</label>
+                <input type="file" id="profilePictureUpload" name="profilePictureUpload" accept="image/*" />
+                <div class="error" id="profilePictureUploadError"></div>
+
+                <div class="form-btn-row">
+                    <button type="button" id="nextBtn1" class="primary-btn">Next</button>
+                </div>
+            </section>
+
+            <!-- Step 2 -->
+            <section class="form-step" data-step="2">
+                <fieldset>
+                    <legend>Entity Information</legend>
+
+                    <div class="radio-group">
+                        <label><input type="radio" name="sellerType" value="sole" required /> Sole Proprietorship</label>
+                        <label><input type="radio" name="sellerType" value="corp" /> Corporation / Partnership / Cooperative</label>
+                        <label><input type="radio" name="sellerType" value="onePerson" /> One Person Corporation</label>
+                    </div>
+                    <div class="error" id="sellerTypeError"></div>
+
+                    <fieldset class="name-fields">
+                        <legend>Individual Registered Name</legend>
+                        <label>Last Name<input type="text" name="lastName" required /></label>
+                        <label>First Name<input type="text" name="firstName" required /></label>
+                        <label>Suffix<input type="text" name="suffix" /></label>
+                        <label>Middle Name<input type="text" name="middleName" /></label>
+                    </fieldset>
+
+                    <label for="businessName">Business Name</label>
+                    <input type="text" id="businessName" name="businessName" required />
+                    <div class="error" id="businessNameError"></div>
+
+                    <label for="generalLocation">General Location</label>
+                    <input type="text" id="generalLocation" name="generalLocation" required />
+                    <div class="error" id="generalLocationError"></div>
+
+                    <label for="registeredAddress">Registered Address</label>
+                    <input type="text" id="registeredAddress" name="registeredAddress" required />
+                    <div class="error" id="registeredAddressError"></div>
+
+                    <label for="zipCode">ZIP Code</label>
+                    <input type="text" id="zipCode" name="zipCode" required maxlength="10" />
+                    <div class="error" id="zipCodeError"></div>
+
+                    <label for="governmentId">Government ID</label>
+                    <input type="text" id="governmentId" name="governmentId" required />
+                    <div class="error" id="governmentIdError"></div>
+
+                    <label for="govtFrontUpload">Government ID [Front]</label>
+                    <input type="file" id="govtFrontUpload" name="govtFrontUpload" accept="image/*,.pdf" required />
+                    <div class="error" id="govtFrontUploadError"></div>
+
+                    <label for="businessEmail">Business Email</label>
+                    <input type="email" id="businessEmail" name="businessEmail" required />
+                    <div class="error" id="businessEmailError"></div>
+
+                    <label for="businessPhone">Business Phone Number</label>
+                    <input type="tel" id="businessPhone" name="businessPhone" required />
+                    <div class="error" id="businessPhoneError"></div>
+
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" name="agreement" required />
+                            I agree to the Terms and Conditions.
+                        </label>
+                    </div>
+                    <div class="error" id="agreementError"></div>
+                </fieldset>
+
+                <div class="form-btn-row">
+                    <button type="button" id="prevBtn2" class="secondary-btn">Back</button>
+                    <button type="button" id="nextBtn2" class="primary-btn">Next</button>
+                </div>
+            </section>
+
+            <!-- Step 3 (Submit) -->
+            <section class="form-step center-content" data-step="3">
+                <!-- SUCCESS BOX — Hidden until submit -->
+                <div class="submit-success-box hidden" id="successBox">
+                    <div class="checkmark-circle">&#10003;</div>
+                    <h2>Submitted Successfully</h2>
+                    
+                    <div class="success-btn-row">
+                        <a href="login.html" class="secondary-btn">Go to Login</a>
+                    </div>
+                </div>
+
+                <div class="form-btn-row" id="submitButtonRow">
+                    <button type="button" id="prevBtn3" class="secondary-btn">Back</button>
+                    <button type="submit" id="submitBtn" class="primary-btn">Submit Registration</button>
+                </div>
+            </section>
+        </form>
+    </main>
+
+    <script>
+        (function(){
+            const form = document.getElementById('registrationForm');
+            const steps = Array.from(form.querySelectorAll('.form-step'));
+            const progressSteps = Array.from(document.querySelectorAll('.progress-bar .step'));
+            let currentStep = 0;
+
+            const successBox = document.getElementById('successBox');
+            const submitButtonRow = document.getElementById('submitButtonRow');
+
+            function showStep(index) {
+                steps.forEach((step, i) => {
+                    step.classList.toggle('active', i === index);
+                });
+                
+                progressSteps.forEach((step, i) => {
+                    step.classList.toggle('active', i === index);
+                    step.classList.toggle('completed', i < index);
+                });
+                
+                currentStep = index;
+            }
+
+            function validateStep() {
+                const inputs = steps[currentStep].querySelectorAll('input,select,textarea');
+                let isValid = true;
+                
+                // Clear previous errors
+                document.querySelectorAll('.error').forEach(el => el.textContent = '');
+                
+                for (let input of inputs) {
+                    if (!input.checkValidity()) {
+                        // Show error message
+                        const errorEl = document.getElementById(`${input.name || input.id}Error`) || 
+                                        document.getElementById(`${input.id}Error`);
+                        if (errorEl) {
+                            if (input.validity.valueMissing) {
+                                errorEl.textContent = 'This field is required';
+                            } else if (input.validity.typeMismatch) {
+                                errorEl.textContent = 'Please enter a valid format';
+                            } else if (input.validity.tooShort) {
+                                errorEl.textContent = `Minimum length is ${input.minLength} characters`;
+                            }
+                        }
+                        input.reportValidity();
+                        isValid = false;
+                    }
+                }
+                
+                // Special validation for radio buttons
+                if (currentStep === 1) {
+                    const radioButtons = document.querySelectorAll('input[name="sellerType"]');
+                    const isRadioSelected = Array.from(radioButtons).some(radio => radio.checked);
+                    if (!isRadioSelected) {
+                        document.getElementById('sellerTypeError').textContent = 'Please select an entity type';
+                        isValid = false;
+                    }
+                }
+                
+                return isValid;
+            }
+
+            // Next button for step 1
+            document.getElementById('nextBtn1').addEventListener('click', () => {
+                if (validateStep()) showStep(1);
+            });
+
+            // Next button for step 2
+            document.getElementById('nextBtn2').addEventListener('click', () => {
+                if (validateStep()) showStep(2);
+            });
+
+            // Back button for step 2
+            document.getElementById('prevBtn2').addEventListener('click', () => {
+                showStep(0);
+            });
+
+            // Back button for step 3
+            document.getElementById('prevBtn3').addEventListener('click', () => {
+                showStep(1);
+            });
+
+            // Form submission
+            // Form submission
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Disable submit button to prevent multiple submissions
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+
+    // The FormData object handles all form fields, including the file upload
+    const formData = new FormData(form);
+
+    fetch('register.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => {
+        // Check if the response is actually JSON
+        const contentType = response.headers.get('content-type');
+        if (!contentType || !contentType.includes('application/json')) {
+            // If not JSON, get the response as text to see what it is
+            return response.text().then(text => {
+                console.error('Non-JSON response:', text);
+                throw new Error('Server returned non-JSON response. Check console for details.');
+            });
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (data.success) {
+            // Show the success box
+            successBox.classList.remove('hidden');
+            setTimeout(() => {
+                successBox.classList.add('show');
+            }, 10);
+            
+            // Hide the submit button after successful submission
+            submitButtonRow.classList.add('hidden');
+        } else {
+            // Show an error message from the JSON response
+            alert('Registration Failed: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Fetch Error:', error);
+        
+        // Try to get more details about the error
+        fetch('register.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.text())
+        .then(text => {
+            console.error('Full server response:', text);
+            alert('An unexpected error occurred. Check console for details.');
+        })
+        .catch(err => {
+            console.error('Second fetch failed:', err);
+            alert('An unexpected error occurred. Please try again.');
+        });
+    })
+    .finally(() => {
+        // Re-enable the button and reset its text
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Registration';
+    });
+});
+
+            // Initialize the form
+            showStep(0);
+        })();
+    </script>
+</body>
+</html>

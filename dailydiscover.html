@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="dailydiscover.css">
+    <title>Daily Discover</title>
+</head>
+<body>
+
+<header class="top-header">
+    <div class="header-top-links">
+        <a href="#">Start Selling</a> |
+        <a href="#">Follow us on</a>
+    </div>
+
+    <div class="header-main">
+        <div class="logo-area">
+            <div class="logo-box"></div>
+            <span class="logo-text"><b>Sustainify</b></span>
+        </div>
+
+        <div class="search-area">
+            <input type="text" class="search-bar" placeholder="Search">
+            <button class="search-btn">🔍</button>
+        </div>
+
+        <div class="right-icons">
+            <span class="user-dot"></span>
+            <a href="profile.html" class="user-link">Username_Dawg</a>
+            <span class="cart">🛒</span>
+        </div>
+    </div>
+</header>
+
+<div class="wrapper">
+
+    <div class="banner">
+        <div class="banner-img"></div>
+        <div class="indicator-row">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+
+    <div class="icon-menu">
+        <div class="icon-item">
+            <div class="icon-box"></div>
+            <p>My Account</p>
+        </div>
+
+        <div class="icon-item">
+            <div class="icon-box"></div>
+            <p>My Purchase</p>
+        </div>
+
+        <div class="icon-item">
+            <div class="icon-box"></div>
+            <p>Notification</p>
+        </div>
+
+        <div class="icon-item">
+            <div class="icon-box"></div>
+            <p>My Eco-Voucher</p>
+        </div>
+
+        <div class="icon-item">
+            <div class="icon-box"></div>
+            <p>My Sustainify Coins</p>
+        </div>
+
+        <div class="icon-item">
+            <div class="icon-box"></div>
+            <p>Dashboard</p>
+        </div>
+    </div>
+
+    <h2 class="section-title">DAILY DISCOVER</h2>
+
+    <div class="product-grid" id="productGrid">
+
+        <div class="product-card">
+            <div class="prod-img"></div>
+            <p class="prod-name">Product Name</p>
+            <p class="prod-price">₱99</p>
+        </div>
+
+        <div class="product-card">
+            <div class="prod-img"></div>
+            <p class="prod-name">Product Name</p>
+            <p class="prod-price">₱99</p>
+        </div>
+
+        <div class="product-card">
+            <div class="prod-img"></div>
+            <p class="prod-name">Product Name</p>
+            <p class="prod-price">₱99</p>
+        </div>
+
+        <div class="product-card">
+            <div class="prod-img"></div>
+            <p class="prod-name">Product Name</p>
+            <p class="prod-price">₱99</p>
+        </div>
+
+        <div class="product-card">
+            <div class="prod-img"></div>
+            <p class="prod-name">Product Name</p>
+            <p class="prod-price">₱99</p>
+        </div>
+
+        <div class="product-card">
+            <div class="prod-img"></div>
+            <p class="prod-name">Product Name</p>
+            <p class="prod-price">₱99</p>
+        </div>
+
+        <div class="product-card">
+            <div class="prod-img"></div>
+            <p class="prod-name">Product Name</p>
+            <p class="prod-price">₱99</p>
+        </div>
+
+        <div class="product-card">
+            <div class="prod-img"></div>
+            <p class="prod-name">Product Name</p>
+            <p class="prod-price">₱99</p>
+        </div>
+
+        <div class="product-card">
+            <div class="prod-img"></div>
+            <p class="prod-name">Product Name</p>
+            <p class="prod-price">₱99</p>
+        </div>
+
+        <div class="product-card">
+            <div class="prod-img"></div>
+            <p class="prod-name">Product Name</p>
+            <p class="prod-price">₱99</p>
+        </div>
+
+    </div>
+
+    <button class="see-more" id="seeMoreBtn">See More</button>
+
+</div>
+
+<footer>
+    <div>
+        <h4>CUSTOMER SERVICE</h4>
+        <p>Addresses<br>Payment Methods<br>Sustainify Coins<br>Return & Refund</p>
+    </div>
+
+    <div>
+        <h4>ABOUT SUSTAINIFY</h4>
+        <p>About Us<br>Policies<br>Flash Deals<br>Contact Us</p>
+    </div>
+
+    <div>
+        <h4>PAYMENT</h4>
+        <div class="payment-grid">
+            <div class="pay-box"></div>
+            <div class="pay-box"></div>
+            <div class="pay-box"></div>
+            <div class="pay-box"></div>
+            <div class="pay-box"></div>
+            <div class="pay-box"></div>
+            <div class="pay-box"></div>
+            <div class="pay-box"></div>
+            <div class="pay-box"></div>
+        </div>
+    </div>
+
+    <div>
+        <h4>FOLLOW US</h4>
+        <p>Facebook<br>Instagram</p>
+    </div>
+</footer>
+
+<script>
+    const productGrid = document.getElementById("productGrid");
+    const btn = document.getElementById("seeMoreBtn");
+
+    btn.addEventListener("click", function () {
+        for (let i = 0; i < 10; i++) {
+            const card = document.createElement("div");
+            card.className = "product-card";
+            card.innerHTML = `
+                <div class="prod-img"></div>
+                <p class="prod-name">Product Name</p>
+                <p class="prod-price">₱99</p>
+            `;
+            productGrid.appendChild(card);
+        }
+    });
+</script>
+
+</body>
+</html>

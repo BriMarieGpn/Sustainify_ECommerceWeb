@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sustainify – Log In</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=stylesheet" rel="stylesheet">
+<style>
+    /* VARIABLES */
+    :root {
+        --green: #4a6f12;
+        --light: #e8f3d9;
+        --gray: #d9d9d9; /* Default button/placeholder color */
+        --card-bg: #e6f2e6; 
+        --btn-color: #4caf50; /* Primary action button color */
+        --input-border: #9ccc65;
+        --footer-bg: #a5d6a7;
+        --text-dark: #2e3a2f;
+    }
+
+    /* BASE STYLES */
+    * {
+        color: var(--text-dark) !important; 
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Roboto', Arial, sans-serif;
+    }
+
+    body {
+        background: #f0faf0; /* Soft minty green background */
+        overflow-x: hidden;
+    }
+
+    /* --- HEADER STYLES --- */
+    header {
+        width: 100%;
+        padding: 15px 40px;
+        background: var(--footer-bg); 
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .left-head {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        font-weight: bold;
+        font-size: 30px;
+        font-family: 'Montserrat', sans-serif;
+        transition: transform 0.3s ease;
+    }
+
+    .left-head:hover {
+        transform: scale(1.05);
+    }
+
+    .left-head img {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+        transition: transform 0.3s ease;
+    }
+
+    .left-head:hover img {
+        transform: rotate(10deg);
+    }
+
+    .right-head {
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+    
+    .right-head span {
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+    
+    .right-head span:hover {
+        color: var(--green);
+    }
+    
+    /* --- PAGE LAYOUT (Main Content) --- */
+    .page-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 100px; 
+        padding: 50px 0;
+        animation: fadeIn 1s ease;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    .big-image-area {
+        width: 400px; 
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        animation: slideInLeft 1s ease;
+    }
+    
+    @keyframes slideInLeft {
+        from { 
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .big-image {
+        width: 400px;
+        height: 350px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .big-image img {
+        width: 85%;
+        height: 85%;
+        object-fit: contain;
+        opacity: 0.8;
+        transition: transform 0.3s ease;
+    }
+    
+    .tagline-area {
+        text-align: center;
+        width: 400px;
+        margin-top: 20px;
+        font-size: 18px;
+        line-height: 26px;
+        font-weight: 500;
+        color: var(--green);
+        animation: pulse 2s infinite alternate;
+    }
+    
+    @keyframes pulse {
+        from { opacity: 0.7; }
+        to { opacity: 1; }
+    }
+
+    /* LOGIN CARD */
+    .login-box {
+        width: 500px; 
+        background: var(--card-bg); 
+        padding: 40px 60px 50px; 
+        box-shadow: 0 8px 15px rgba(38, 166, 91, 0.2);
+        transition: box-shadow 0.4s ease, transform 0.4s ease;
+        animation: slideInRight 1s ease;
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInScale 0.7s ease forwards 0.5s;
+    }
+    
+    @keyframes slideInRight {
+        from { 
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes fadeInScale {
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+    
+    .login-box:hover {
+        box-shadow: 0 12px 25px rgba(38, 166, 91, 0.4);
+        transform: translateY(-5px) scale(1.02);
+    }
+
+    .login-box h2 {
+        text-align: center;
+        font-size: 26px; 
+        margin-bottom: 40px;
+        font-weight: 700;
+        color: var(--green);
+        font-family: 'Montserrat', sans-serif;
+    }
+    
+    /* --- FORM INPUT FIELD STYLING --- */
+    .form-field-wrapper {
+        margin-bottom: 25px;
+        position: relative;
+    }
+    
+    /* Input Style: Rectangular Box */
+    input[type="text"],
+    input[type="password"] {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid var(--input-border);
+        background: #f6fbf6;
+        border-radius: 8px;
+        color: var(--text-dark) !important;
+        outline: none;
+        font-size: 16px;
+        font-weight: 500;
+        transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: inset 2px 2px 5px #d6efc7;
+    }
+    
+    input[type="text"]:hover,
+    input[type="password"]:hover,
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+        background: #e2f0d9;
+        border-color: var(--btn-color);
+        box-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+    }
+    
+    /* LOGIN BUTTON */
+    .btn {
+        width: 100%;
+        margin-top: 5px;
+        padding: 12px;
+        background: var(--gray); 
+        color: var(--green) !important;
+        opacity: 0.8;
+        border: none;
+        border-radius: 8px; 
+        cursor: pointer;
+        font-size: 17px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    .btn.primary {
+        /* Primary color for the main Log In button */
+        background: var(--btn-color); 
+        color: white !important; 
+        opacity: 1;
+        box-shadow: 0 6px 12px rgba(76, 175, 80, 0.6);
+    }
+    
+    .btn.primary:hover {
+        background-color: #388e3c;
+        box-shadow: 0 8px 16px rgba(56, 142, 60, 0.7);
+    }
+    
+    .btn.primary:active {
+        transform: scale(0.95);
+    }
+    
+    /* FORGOT PASSWORD LINK */
+    .forgot-password {
+        text-align: right;
+        margin-top: 10px;
+        font-size: 14px;
+    }
+    
+    .forgot-password a {
+        color: var(--btn-color) !important;
+        transition: color 0.3s ease;
+    }
+    
+    .forgot-password a:hover {
+        color: var(--green) !important;
+        text-decoration: underline;
+    }
+    
+    /* SIGN UP / SECONDARY BUTTONS GROUP */
+    .secondary-actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        margin-top: 35px; /* Space above secondary buttons */
+    }
+
+    .secondary-actions .btn {
+        width: 50%; /* Divide space evenly */
+        margin-top: 0;
+        padding: 12px;
+    }
+
+    .sign-up-link {
+        text-align: center;
+        margin-top: 35px; /* Space below buttons */
+        font-size: 14px;
+    }
+    
+    .sign-up-link a {
+        font-weight: bold;
+        color: var(--btn-color) !important;
+        transition: color 0.3s ease;
+    }
+    
+    .sign-up-link a:hover {
+        color: var(--green) !important;
+        text-decoration: underline;
+    }
+
+    /* Error message styling */
+    .error-message {
+        color: #f44336 !important;
+        font-size: 13px;
+        margin-top: 5px;
+        display: none;
+        animation: shake 0.5s;
+    }
+    
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+    
+    /* Success message styling */
+    .success-message {
+        background-color: #e8f5e9;
+        color: #2e7d32 !important;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        display: none;
+        animation: slideDown 0.5s;
+    }
+    
+    @keyframes slideDown {
+        from { 
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* --- FOOTER STYLES --- */
+    footer {
+        background: var(--footer-bg); 
+        padding: 40px 40px 20px 40px;
+        margin-top: 70px;
+        border-top: none;
+        color: var(--text-dark);
+        font-size: 14px;
+        font-weight: 400;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 10px;
+        align-items: flex-start;
+        transition: background-color 0.3s ease;
+    }
+    
+    footer:hover {
+        background-color: #8bc34a;
+    }
+
+    footer > div.footer-section {
+        width: 23%;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    footer > div.footer-section.follow-us {
+        margin-left: auto;
+    }
+
+    footer h3 {
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    footer ul {
+        list-style-type: none;
+        padding-left: 0;
+        margin: 0;
+    }
+
+    footer ul li {
+        margin: 5px 0;
+        font-weight: 400;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    footer ul li:hover {
+        transform: translateX(5px);
+        color: var(--green) !important;
+    }
+
+    .payment-logos {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        grid-template-rows: repeat(3, auto);
+        gap: 8px 40px;
+        justify-content: start;
+        align-items: center;
+    }
+
+    .payment-logos img {
+        height: 115px;
+        width: auto;
+        object-fit: contain;
+        cursor: pointer;
+        filter: none;
+        transition: transform 0.3s ease;
+    }
+    
+    .payment-logos img:hover {
+        transform: scale(1.1);
+    }
+
+    .footer-separator {
+        border-top: 1px solid var(--text-dark);
+        margin: 15px 0 10px 0;
+        width: 100%;
+        opacity: 0.6;
+    }
+
+    footer p.copyright {
+        text-align: left;
+        font-size: 13px;
+        margin: 0;
+        color: var(--text-dark);
+        opacity: 0.8;
+        font-weight: 400;
+        width: 100%;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="left-head">
+        <img src="logo.png" alt="Logo">
+        <span>Sustainify</span>
+    </div>
+</header>
+
+<div class="page-container">
+
+    <div class="big-image-area">
+        <div class="big-image">
+            <img src="logo.png" alt="Placeholder Logo">
+        </div>
+        <p class="tagline-area">Shop smart, live green. Every cart<br>makes a difference.</p>
+    </div>
+
+    <div class="login-box">
+        <h2>Log In</h2>
+        
+        <!-- Added form tag with proper attributes -->
+        <form id="loginForm" action="login.php" method="post">
+            <div class="success-message" id="successMessage">
+                Login successful! Redirecting to homepage...
+            </div>
+            
+            <div class="form-field-wrapper">
+                <input type="text" name="login_input" id="loginInput" placeholder="Email / Username" required>
+                <div class="error-message" id="loginInputError"></div>
+            </div>
+
+            <div class="form-field-wrapper">
+                <input type="password" name="password" id="password" placeholder="Password" required>
+                <div class="error-message" id="passwordError"></div>
+            </div>
+
+            <button type="submit" class="btn primary" id="loginButton">Log In</button>
+            
+            <p class="forgot-password">
+                <a href="forgotpass.html">Forgot Password</a>
+            </p>
+
+            <p class="sign-up-link">
+                New to Sustainify? <a href="SignUp.html">Sign Up</a>
+            </p>
+        </form>
+    </div>
+
+</div>
+
+<footer>
+    <div class="footer-section">
+        <h3>Customer Service</h3>
+        <ul>
+            <li>Addresses</li>
+            <li>Payment Methods</li>
+            <li>Sustainify Coins</li>
+            <li>Return & Refund</li>
+        </ul>
+    </div>
+    <div class="footer-section">
+        <h3>About Sustainify</h3>
+        <ul>
+            <li>About Us</li>
+            <li>Policies</li>
+            <li>Flash Deals</li>
+            <li>Contact Us</li>
+        </ul>
+    </div>
+    <div class="footer-section">
+        <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PAYMENT</strong>
+        <div class="payment-logos" aria-label="Payment methods">
+            <a href="#" aria-label="GCash"><img src="logo2.webp" alt="GCash" style="width: 200px; height: 100px;"/></a>
+        </div>
+    </div>
+    <div class="footer-section follow-us">
+        <h3>Follow Us</h3>
+        <ul>
+            <li>Facebook</li>
+            <li>Instagram</li>
+        </ul>
+    </div>
+    <div class="footer-separator"></div>
+    <p class="copyright">© 2025 Sustainify. All Rights Reserved</p>
+</footer>
+
+<script>
+    // Handle form submission
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        // Validate form before submission
+        let isValid = true;
+        
+        // Validate login input
+        const loginInput = document.getElementById('loginInput').value.trim();
+        if (loginInput === '') {
+            document.getElementById('loginInputError').textContent = 'Please enter your email or username';
+            document.getElementById('loginInputError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('loginInputError').style.display = 'none';
+        }
+        
+        // Validate password
+        const password = document.getElementById('password').value;
+        if (password === '') {
+            document.getElementById('passwordError').textContent = 'Please enter your password';
+            document.getElementById('passwordError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('passwordError').style.display = 'none';
+        }
+        
+        if (!isValid) {
+            e.preventDefault();
+            return false;
+        }
+        
+        // Disable the submit button to prevent multiple submissions
+        document.getElementById('loginButton').disabled = true;
+        document.getElementById('loginButton').textContent = 'Logging in...';
+        
+        // Form will submit to login.php
+        return true;
+    });
+</script>
+
+</body>
+</html>

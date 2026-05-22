@@ -1,0 +1,105 @@
+[2025-12-08 09:37:51] REQUEST RECEIVED
+METHOD: GET
+GET data: {"action":"getCounts"}
+POST data: []
+RAW INPUT: 
+----------------------------------------
+[2025-12-08 09:37:51] REQUEST RECEIVED
+METHOD: GET
+GET data: {"action":"getAll","sort":"name","order":"ASC"}
+POST data: []
+RAW INPUT: 
+----------------------------------------
+DETERMINED ACTION: getCounts
+DETERMINED ACTION: getAll
+[2025-12-08 09:37:54] REQUEST RECEIVED
+METHOD: GET
+GET data: {"action":"getLowStock","sort":"name","order":"ASC"}
+POST data: []
+RAW INPUT: 
+----------------------------------------
+DETERMINED ACTION: getLowStock
+[2025-12-08 09:37:56] REQUEST RECEIVED
+METHOD: GET
+GET data: {"action":"getOnDemand","sort":"name","order":"ASC"}
+POST data: []
+RAW INPUT: 
+----------------------------------------
+DETERMINED ACTION: getOnDemand
+[2025-12-08 09:37:59] REQUEST RECEIVED
+METHOD: GET
+GET data: {"action":"getAll","sort":"name","order":"ASC"}
+POST data: []
+RAW INPUT: 
+----------------------------------------
+DETERMINED ACTION: getAll
+[2025-12-08 09:37:59] REQUEST RECEIVED
+METHOD: GET
+GET data: {"action":"getLowStock","sort":"name","order":"ASC"}
+POST data: []
+RAW INPUT: 
+----------------------------------------
+DETERMINED ACTION: getLowStock
+[2025-12-08 09:38:01] REQUEST RECEIVED
+METHOD: GET
+GET data: {"action":"getLowStock","sort":"name","order":"ASC"}
+POST data: []
+RAW INPUT: 
+----------------------------------------
+DETERMINED ACTION: getLowStock
+[2025-12-08 09:38:01] REQUEST RECEIVED
+METHOD: GET
+GET data: {"action":"getOutOfStock","sort":"name","order":"ASC"}
+POST data: []
+RAW INPUT: 
+----------------------------------------
+DETERMINED ACTION: getOutOfStock
+[2025-12-08 09:38:01] REQUEST RECEIVED
+METHOD: GET
+GET data: {"action":"getOnDemand","sort":"name","order":"ASC"}
+POST data: []
+RAW INPUT: 
+----------------------------------------
+DETERMINED ACTION: getOnDemand
+[2025-12-08 09:38:02] REQUEST RECEIVED
+METHOD: GET
+GET data: {"action":"getAll","sort":"name","order":"ASC"}
+POST data: []
+RAW INPUT: 
+----------------------------------------
+DETERMINED ACTION: getAll
+[2025-12-08 09:38:02] REQUEST RECEIVED
+METHOD: GET
+GET data: {"action":"getOutOfStock","sort":"name","order":"ASC"}
+POST data: []
+RAW INPUT: 
+----------------------------------------
+DETERMINED ACTION: getOutOfStock
+[2025-12-08 09:38:03] REQUEST RECEIVED
+METHOD: GET
+GET data: {"action":"getLowStock","sort":"name","order":"ASC"}
+POST data: []
+RAW INPUT: 
+----------------------------------------
+DETERMINED ACTION: getLowStock
+[2025-12-08 09:38:03] REQUEST RECEIVED
+METHOD: GET
+GET data: {"action":"getOnDemand","sort":"name","order":"ASC"}
+POST data: []
+RAW INPUT: 
+----------------------------------------
+DETERMINED ACTION: getOnDemand
+[2025-12-08 09:42:59] REQUEST RECEIVED
+METHOD: GET
+GET data: {"action":"getCounts"}
+POST data: []
+RAW INPUT: 
+----------------------------------------
+DETERMINED ACTION: getCounts
+[2025-12-08 09:42:59] REQUEST RECEIVED
+METHOD: GET
+GET data: {"action":"getAll","sort":"name","order":"ASC"}
+POST data: []
+RAW INPUT: 
+----------------------------------------
+DETERMINED ACTION: getAll

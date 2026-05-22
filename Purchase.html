@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainify - My Purchases</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="links-left">
+            <a href="#">Start Selling</a>
+            <a href="#">Follow us on</a>
+        </div>
+
+
+        <div class="logo">Sustainify</div>
+
+
+        <div class="searchbar">
+            <input id="searchInput" type="text" placeholder="Search...">
+            <button id="searchBtn">🔍</button>
+        </div>
+
+
+        <div class="links-right">
+            <span>Username_Dawg</span>
+            <span class="cart">🛒</span>
+        </div>
+    </header>
+
+    <div class="wrapper">
+
+        <aside class="sidebar">
+            <div class="profile">
+                <div class="avatar"></div>
+                <p class="username">Username_Dawg</p>
+                <a class="edit" href="#">✎ Edit Profile</a>
+            </div>
+
+
+            <ul class="side-menu">
+                <li class="title">My Account</li>
+                <li class="side-btn" data-page="page12">My Purchases</li>
+                <li class="side-btn" data-page="page12">To Pay</li>
+                <li class="side-btn" data-page="page13">To Ship</li>
+                <li class="side-btn">To Receive</li>
+                <li class="side-btn">Completed</li>
+                <li class="side-btn">Cancelled</li>
+                <li class="side-btn">Return / Refund</li>
+
+
+                <li class="title">Notifications</li>
+
+
+                <li class="title">My Eco Vouchers</li>
+                <li class="side-btn">My Eco Purchases</li>
+            </ul>
+        </aside>
+        <main class="content">
+            <div class="tabs">
+                <button class="tab-btn active" data-page="page12">To Pay</button>
+                <button class="tab-btn" data-page="page13">To Ship</button>
+                <button class="tab-btn">To Receive</button>
+                <button class="tab-btn">Completed</button>
+                <button class="tab-btn">Cancelled</button>
+                <button class="tab-btn">Return / Refund</button>
+            </div>
+            <div id="page11" class="page" style="display:none;">
+                <div class="empty-box">
+                    <div class="icon">📋</div>
+                    <p>No orders yet</p>
+                </div>
+            </div>
+
+
+            <div id="page12" class="page">
+                <div class="order-card">
+                    <div class="order-header">
+                        <span>ShopeeSellerName</spam>
+                       <span class="status">TO PAY</span>
+                    </div>
+
+
+                    <div class="order-body">
+                        <div class="prod-img"></div>
+                        <div class="prod-info">
+                            <p class="prod-name">Product Name</p>
+                            <p class="prod-var">Product Variation</p>
+                            <p class="prod-qty">x1</p>
+                        </div>
+                        <div class="prod-price">₱100</div>
+                    </div>
+
+
+                    <div class="order-footer">
+                        <span>Order Total: <strong>₱100</strong></span>
+                        <button class="pending">Pending</button>
+                    </div>
+
+
+                </div>
+            </div>
+
+
+
+             <div id="page13" class="page" style="display:none;">
+                <div class="empty-box">
+                    <div class="icon">📋</div>
+                    <p>No orders yet</p>
+                </div>
+            </div>
+
+
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div>
+            <h4>Customer Service</h4>
+            <p>Addresses</p>
+            <p>Payment Methods</p>
+            <p>Sustainify Coins</p>
+            <p>Return & Refund</p>
+        </div>
+
+
+        <div>
+            <h4>About Sustainify</h4>
+            <p>About Us</p>
+            <p>Policies</p>
+            <p>Flash Deals</p>
+            <p>Contact Us</p>
+        </div>
+
+
+        <div>
+            <h4>Payment</h4>
+            <div class="payment-box"></div>
+        </div>
+        <div>
+            <h4>Follow Us</h4>
+            <p>Facebook</p>
+            <p>Instagram</p>
+        </div>
+    </footer>
+
+
+    <div class="copyright">
+        © 2025 Sustainify. All Rights Reserved
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

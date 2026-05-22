@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainify Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* (Your existing CSS is unchanged, omitted for brevity) */
+        /* Base Styles */
+body {
+    margin: 0;
+    font-family: 'Roboto', Arial, sans-serif;
+    background: #f0faf0; /* Soft minty green background */
+    color: #2e3a2f; /* Darker greenish text */
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    height: 65px;
+    background: #a5d6a7; /* Light leafy green */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    box-sizing: border-box;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2e3a2f;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.Sustainify-logo {
+    height: 60px;
+    width: auto;
+    margin-right: 10px;
+}
+
+.logo-box {
+    width: 50px;
+    height: 50px;
+    background: #4caf50; /* Deep green background */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 6px rgba(76, 175, 80, 0.4);
+}
+
+.logo-box:hover {
+    transform: scale(1.15) rotate(10deg);
+    box-shadow: 0 6px 10px rgba(76, 175, 80, 0.7);
+}
+
+.leaf-icon {
+    width: 28px;
+    height: 28px;
+    animation: leaf-sway 3s ease-in-out infinite;
+}
+
+@keyframes leaf-sway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(10deg); }
+}
+
+.nav-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2e3a2f;
+    font-family: 'Montserrat', sans-serif;
+    user-select: none;
+}
+
+.nav-login,
+.start-selling {
+    font-size: 16px;
+    transition: color 0.3s ease;
+    cursor: pointer;
+    user-select: none;
+    color: #2e3a2f;
+    font-weight: 600;
+}
+
+.nav-login:hover,
+.start-selling:hover {
+    color: #145214; /* Dark deeper green */
+    text-decoration: underline;
+}
+
+/* MAIN */
+.main-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 80px 60px;
+    box-sizing: border-box;
+    gap: 40px;
+}
+
+/* Left text with fade in and subtle pulsate */
+.left-text {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.5;
+    color: #395d27;
+    animation: text-fadeIn 2s ease forwards;
+    opacity: 0;
+}
+
+/* Fade-in animation for text */
+@keyframes text-fadeIn {
+    to { opacity: 1; }
+}
+
+.login-box {
+    width: 420px;
+    padding: 40px 50px;
+    background: #e6f2e6; /* Very light green */
+    border-radius: 10px;
+    box-shadow: 0 8px 15px rgba(38, 166, 91, 0.2);
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInScale 0.7s ease forwards 0.5s;
+}
+
+/* Animates the login-box on page load */
+@keyframes fadeInScale {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.login-box:hover {
+    box-shadow: 0 12px 25px rgba(38, 166, 91, 0.4);
+    transform: translateY(-5px) scale(1.02);
+}
+
+/* HEADERS */
+.login-box h2 {
+    margin-top: 0;
+    font-size: 26px;
+    margin-bottom: 30px;
+    font-weight: 700;
+    color: #2a4620;
+}
+
+/* INPUTS */
+input {
+    width: 100%;
+    height: 44px;
+    border: 2px solid #9ccc65;
+    background: #f6fbf6;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    padding-left: 15px;
+    font-size: 16px;
+    color: #395d27;
+    font-weight: 500;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+    box-shadow: inset 2px 2px 5px #d6efc7;
+}
+
+input::placeholder {
+    color: #a0c080;
+}
+
+input:hover,
+input:focus {
+    background: #e2f0d9;
+    border-color: #5ea040;
+    outline: none;
+    box-shadow: 0 0 8px #7bc15c;
+}
+
+/* BUTTONS */
+.login-btn {
+    width: 100%;
+    height: 48px;
+    border: none;
+    background: #4caf50;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    border-radius: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 6px 12px rgba(76, 175, 80, 0.6);
+}
+
+.login-btn:hover {
+    background-color: #388e3c;
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(56, 142, 60, 0.7);
+}
+
+.login-btn:active {
+    transform: scale(0.95);
+}
+
+/* "Forgot Password" */
+.forgot {
+    margin-top: 14px;
+    font-size: 15px;
+    color: #567d34;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    text-align: right;
+    user-select: none;
+}
+
+.forgot:hover {
+    color: #3a5d15;
+    text-decoration: underline;
+}
+
+/* Small buttons for alternative login */
+.btn-row {
+    display: flex;
+    gap: 20px;
+    margin-top: 24px;
+}
+
+/* Social small buttons */
+.small-btn {
+    width: 50%;
+    height: 45px;
+    border: none;
+    background: #81c784;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.4s ease;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 10px rgba(129, 199, 132, 0.6);
+    position: relative;
+    overflow: hidden;
+}
+
+.small-btn svg {
+    fill: white;
+    transition: transform 0.4s ease;
+}
+
+.small-btn:hover {
+    background-color: #4caf50;
+    box-shadow: 0 8px 16px rgba(76, 175, 80, 0.8);
+    transform: translateY(-4px);
+}
+
+.small-btn:hover svg {
+    transform: scale(1.2);
+}
+
+/* REGISTER TEXT */
+.register-text {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 16px;
+    color: #3e622f;
+    font-weight: 500;
+}
+
+.register-text a {
+    color: #4caf50;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.register-text a:hover {
+    text-decoration: underline;
+    color: #2e7d32;
+}
+
+/* FOOTER */
+.footer {
+    width: 100%;
+    height: 50px;
+    background: #a5d6a7;
+    color: #2e3a2f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px;
+    font-size: 14px;
+    box-sizing: border-box;
+    box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.3);
+    transition: background-color 0.3s ease;
+}
+
+.footer:hover {
+    background-color: #8bc34a;
+    color: #e8f5e9;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+    .main-wrapper {
+        flex-direction: column;
+        padding: 40px 30px;
+    }
+
+    .left-text,
+    .login-box {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto 40px auto;
+    }
+
+    .btn-row {
+        flex-direction: column;
+    }
+
+    .small-btn {
+        width: 100%;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-left">
+           <div class="logo">
+                <img src="logo.png" class="Sustainify-logo">
+                Sustainify
+            </div>
+            <div class="nav-login">LOGIN</div>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="left-text">
+            <div class="fade-in-text">
+                Your products make a difference.<br />
+                Build a greener marketplace with us.
+            </div>
+        </div>
+
+        <!-- MODIFIED: Added form tag and error div -->
+        <form id="loginForm" class="login-box fade-in-scale">
+            <h2>Log In</h2>
+
+            <!-- MODIFIED: Added name attribute -->
+            <input type="text" name="username" placeholder="Username or Email" required />
+            <input type="password" name="password" placeholder="Password" required />
+
+            <!-- ADDED: Error message display -->
+            <div id="login-error" class="error-message" style="color: #f44336; text-align: center; margin-bottom: 15px; display: none;"></div>
+
+            <button type="submit" class="login-btn">Log In</button>
+
+            <div class="forgot">
+                <a href="forgotpass1.html">Forgot Password?</a>
+            </div>
+
+            <div class="btn-row">
+                <button class="small-btn" aria-label="Log in with Facebook">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#fff" width="20px" height="20px">
+                        <path d="M22 12a10 10 0 1 0-11 9.87v-6.95h-3v-2.92h3V9.5a4 4 0 0 1 4-4h3v3h-3a1 1 0 0 0-1 1v1.63h4l-.64 2.92h-3.36v6.95A10 10 0 0 0 22 12Z" />
+                    </svg>
+                </button>
+                <button class="small-btn" aria-label="Log in with Google">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#fff" width="20px" height="20px">
+                        <path d="M21.35 11.1h-9.4v2.85h5.3a4.53 4.53 0 0 1-4.5 3.2 5 5 0 1 1 0-10 4.7 4.7 0 0 1 3.35 1.4l2.3-2.24a7.44 7.44 0 0 0-5.65-2.55 7.75 7.75 0 1 0 5.6 13.36Z" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="register-text">
+                No seller account? <a href="signup1.html">Register</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="footer">
+        © 2025 Sustainify. All Rights Reserved
+    </div>
+
+        <!-- ADDED: JavaScript to handle form submission -->
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const loginBtn = document.querySelector('.login-btn');
+            const errorDiv = document.getElementById('login-error'); // Correct ID
+            
+            // Reset previous error state
+            errorDiv.style.display = 'none';
+            errorDiv.textContent = ''; // Clear previous error text
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Logging in...';
+
+            // Create FormData object to send form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+
+            // Send the data to the PHP script
+            fetch('login.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                // FIX 1: Use the 'data' object created from FormData
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    // Redirect to the page specified by the server
+                    window.location.href = result.redirect;
+                } else {
+                    // FIX 2: Use the correct errorDiv element
+                    errorDiv.textContent = result.message;
+                    errorDiv.style.display = 'block';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                errorDiv.textContent = 'An unexpected error occurred. Please try again.';
+                errorDiv.style.display = 'block';
+            })
+            .finally(() => {
+                // Re-enable the button and reset its text
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Log In';
+            });
+        });
+    </script>
+</body>
+</html>

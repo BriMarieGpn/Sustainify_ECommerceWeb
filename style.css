@@ -1,0 +1,88 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+}
+header {
+    background: #ddd;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.title b {
+    font-weight: bold;
+}
+.container {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+.left {
+    text-align: center;
+    margin-right: 40px;
+}
+.img-box {
+    width: 280px;
+    height: 280px;
+    background: #cfcfcf;
+    border: 1px solid #aaa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.right {
+    width: 320px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 0 6px rgba(0,0,0,0.1);
+}
+.steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.steps div {
+    width: 32%;
+    background: #e6e6e6;
+    padding: 6px;
+    text-align: center;
+    border-radius: 5px;
+}
+.active {
+    background: #bdbdbd;
+    font-weight: bold;
+}
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    background: #bcbcbc;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover {
+    background: black;
+    color: white;
+}
+footer {
+    background: #ddd;
+    padding: 20px;
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    font-size: 14px;
+}
+a {
+    color: black;
+}

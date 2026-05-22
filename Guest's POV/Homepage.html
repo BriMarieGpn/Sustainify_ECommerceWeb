@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Sustainify - Home</title>
+
+<style>
+    /* Reset and base styles */
+    * {
+        color: #2e3a2f !important; /* Dark green */
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #ffffff;
+    }
+
+    /* --- NEW MODAL/BLUR STYLES (Added for conditional prompt) --- */
+
+    /* 1. Styling for the page content that will be blurred */
+    #page-content {
+        width: 100%; 
+        transition: filter 0.3s ease-out; /* Smooth transition for the blur */
+    }
+
+    #page-content.blurred {
+        filter: blur(5px); /* The blurring effect */
+        pointer-events: none; /* Prevents interaction with blurred content */
+    }
+
+    /* 2. Styling for the full-screen overlay */
+    #modal-overlay {
+        position: fixed; /* Stays in place when scrolling */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent black background */
+        display: flex; /* Used to center the modal */
+        justify-content: center;
+        align-items: center;
+        z-index: 9999; /* Ensure it is on top of everything */
+    }
+
+    /* 3. Styling for the actual login box */
+    #login-modal {
+        background-color: #f2f3e9; /* Light background to match theme */
+        padding: 30px 40px;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        max-width: 400px;
+        width: 90%;
+    }
+
+    #login-modal h3 {
+        margin-top: 0;
+        margin-bottom: 20px;
+        color: #2e3a2f !important; /* Dark green */
+    }
+
+    #login-button, #cancel-button {
+        padding: 10px 20px;
+        margin: 5px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background-color 0.2s;
+    }
+
+    /* Updated login button color to match theme */
+    #login-button {
+        background-color: #84a633; /* Primary green button */
+        color: white !important;
+    }
+
+    #login-button:hover {
+        background-color: #5a7b40;
+    }
+
+    /* Updated cancel button color to match theme */
+    #cancel-button {
+        background-color: #c4e4aa;
+        color: #2e3a2f !important; /* Dark green text */
+    }
+
+    #cancel-button:hover {
+        background-color: #b0d88b;
+    }
+
+    /* Class to hide the modal initially */
+    .hidden {
+        display: none !important;
+    }
+    /* --- END MODAL/BLUR STYLES --- */
+    
+    
+    header {
+        background: #a5d6a7;
+        padding: 10px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        border-bottom: 1px solid #e6e7d4;
+    }
+
+    .header-row1 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header-row1 .start-follow {
+        font-size: 14px;
+    }
+
+    .header-row1 .username-dawg {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+    }
+
+    .header-row2 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .logo-box {
+        width: 40px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .logo-box img {
+        width: 150%;
+        height: 150%;
+        object-fit: contain;
+    }
+
+    .header-title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-left: 10px;
+    }
+
+    .searchbar {
+        flex: 1;
+        display: flex;
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    .searchbar input {
+        flex: 1;
+        padding: 8px;
+        border: 1px solid #5a7b40;
+    }
+
+    .searchbar button {
+        padding: 8px 15px;
+        border: 1px solid #84a633;
+        background: #4caf50;
+        cursor: pointer;
+        color: white;
+        font-weight: bold;
+    }
+
+    .cart-icon {
+        font-size: 24px;
+    }
+
+    /* Banner */
+    .banner {
+        display: flex;
+        gap: 10px;
+        margin: 20px 0;
+    }
+    .banner-main,
+    .banner-side > div {
+        border-radius: 6px;
+        position: relative;
+    }
+    .banner-main {
+        flex: 3;
+        height: 180px;
+        background-color: #a5d6a7; /* Updated placeholder color */
+        color: white;
+        font-size: 28px;
+        font-weight: bold;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .banner-main::after {
+        content: "Shop smart, live green.";
+        position: absolute;
+        color: rgb(210, 223, 214);
+        font-size: 80px;
+        font-weight: 600;
+    }
+    .banner-side {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .banner-side > div {
+        height: 85px;
+        background-color: #a5d6a7; /* Updated placeholder color */
+        border-radius: 6px;
+        position: relative;
+    }
+
+    /* Feature navigation */
+    .feature-nav {
+        display: flex;
+        justify-content: space-around;
+        background: #a5d6a7; /* Updated feature tab color */
+        padding: 12px 0;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        color: #2e3a2f;
+    }
+    .feature-nav div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 14px;
+        cursor: pointer;
+    }
+    .feature-nav div img {
+        width: 28px;
+        height: 28px;
+        margin-bottom: 6px;
+    }
+    .feature-nav div span {
+        font-size: 13px;
+    }
+
+    /* Daily Discover grid */
+    .daily-discover-title {
+        font-weight: bold;
+        background: #a5d6a7; /* Updated daily discover tab color */
+        padding: 8px 0;
+        text-align: center;
+        margin-bottom: 12px;
+        border-radius: 6px;
+        font-size: 16px;
+    }
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+    }
+    .product-item {
+        background: #e9f7c2;
+        border-radius: 4px;
+        padding: 10px 6px 4px;
+        font-size: 12px;
+        text-align: center;
+        user-select: none;
+        cursor: pointer;
+    }
+    .product-item img {
+        background: #a5d6a7; /* Updated product placeholder color */
+        aspect-ratio: 1 / 1;
+        width: 100%;
+        border-radius: 4px;
+        margin-bottom: 4px;
+    }
+    .product-name {
+        font-weight: 600;
+        margin-bottom: 2px;
+    }
+    .product-price {
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    /* See More button */
+    .see-more-btn {
+        display: block;
+        margin: 20px auto 40px;
+        padding: 8px 18px;
+        background: #f2f3e9;
+        border: 1px solid #c4e4aa;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 700;
+        width: 120px;
+        color: #2e3a2f;
+    }
+
+    /* Footer */
+    footer {
+        background: #a5d6a7; /* Updated footer color */
+        padding: 40px 40px 20px 40px;
+        margin-top: 40px;
+        border-top: none;
+        color: #2e3a2f;
+        font-size: 14px;
+        font-weight: 400;
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 10px;
+        align-items: flex-start;
+    }
+
+    footer > div.footer-section {
+        width: 23%;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    footer > div.footer-section.follow-us {
+        margin-left: auto;
+    }
+
+    footer h3 {
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    footer ul {
+        list-style-type: none;
+        padding-left: 0;
+        margin: 0;
+    }
+
+    footer ul li {
+        margin: 5px 0;
+        font-weight: 400;
+        cursor: pointer;
+    }
+
+    .payment-logos {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        grid-template-rows: repeat(3, auto);
+        gap: 8px 40px;
+        justify-content: start;
+        align-items: center;
+    }
+
+    .payment-logos img {
+        height: 115px;
+        width: auto;
+        object-fit: contain;
+        cursor: pointer;
+        filter: none;
+    }
+
+    .footer-separator {
+        border-top: 1px solid #2e3a2f;
+        margin: 15px 0 10px 0;
+        width: 100%;
+        opacity: 0.6;
+    }
+
+    footer p.copyright {
+        text-align: left;
+        font-size: 13px;
+        margin: 0;
+        color: #2e3a2f;
+        opacity: 0.8;
+        font-weight: 400;
+        width: 100%;
+    }
+</style>
+</head>
+<body>
+
+<div id="page-content">
+
+    <header>
+        <div class="header-row1">
+            <div class="start-follow">Start Selling | Follow us on</div>
+            <div class="username-dawg" aria-label="User profile"> 
+                <div role="img" aria-label="User icon" ></div>
+                <p onclick="window.location.href='Log In.html'">Log in / Sign up</p> 
+            </div>
+        </div>
+        <div class="header-row2">
+            <div style="display:flex;align-items:center;">
+                <div class="logo-box" onclick="window.location.href='Homepage.html'">
+                    <img src="Logo.png" alt="Sustainify Logo">
+                </div>
+                <div class="header-title" onclick="window.location.href='Homepage.html'">Sustainify</div>
+            </div>
+            <div class="searchbar">
+                <input type="text" id="searchBox" placeholder="Search...">
+                <button onclick="search()">Search</button>
+            </div>
+            <div class="cart-icon restricted-action" aria-label="Shopping cart">🛒</div> 
+        </div>
+    </header>
+
+    <main>
+        <div class="banner" role="region" aria-label="Promotional banner">
+            <div class="banner-main" tabindex="0" aria-label="Shop smart, live green main banner">
+                <img src="Grass.jpg" alt="Shop smart, live green" style="width:100%; height:100%; object-fit: fill; border-radius: 6px;"/>
+            </div>
+            <div class="banner-side">
+                <div style="background-color:#a7b26e; border-radius:6px; height:85px; position: relative;">
+                    <img src="Matcha.jpg" alt="Shop smart, live green" style="width:100%; height:100%; object-fit: none; border-radius: 6px;"/>
+                </div>
+                <div style="background-color:#a7b26e; border-radius:6px; height:85px; position: relative;">
+                <img src="Matcha.jpg" alt="Shop smart, live green" style="width:100%; height:100%; object-fit: cover; border-radius: 6px;"/>
+                </div>
+            </div>
+        </div>
+
+        <nav class="feature-nav" aria-label="Quick access navigation">
+            <div role="link" tabindex="0" aria-label="My Account" class="restricted-action"> 
+                <img src="Profile.png"/>
+                <p>My Account</p>
+            </div>
+            <div role="link" tabindex="0" aria-label="My Purchases" class="restricted-action"> 
+                <img src="Checklist.png">
+                <span>My Purchases</span>
+            </div>
+            <div role="link" tabindex="0" aria-label="Notifications" class="restricted-action"> 
+                <img src="Notif.png" alt=""/>
+                <p>Sustainify Updates</p>
+            </div>
+            <div role="link" tabindex="0" aria-label="My Eco Voucher" class="restricted-action"> 
+                <img src="Voucher.png" alt="" style="cursor:pointer;" />
+                <span style="cursor:pointer;">My Eco Voucher</span>
+            </div>
+            <div role="link" tabindex="0" aria-label="Eco Purchases" class="restricted-action"> 
+                <img src="Purchase.png" alt=""/>
+                <span> My Eco Purchases</span>
+            </div>
+        </nav>
+
+        <section aria-label="Daily Discover products" tabindex="0">
+            <div class="daily-discover-title">DAILY DISCOVER</div>
+            <div class="product-grid" role="list" aria-label="Product list">
+                <div class="product-item" role="listitem" tabindex="0" onclick="window.location.href='Product.html'">
+                    <img alt="Product placeholder" src="Logo.png" />
+                    <div class="product-name">Product Name</div>
+                    <div class="product-price">₱99</div>
+                </div>
+                <div class="product-item" role="listitem" tabindex="0" onclick="window.location.href='Product.html'">
+                    <img alt="Product placeholder" src="Logo.png" />
+                    <div class="product-name">Product Name</div>
+                    <div class="product-price">₱99</div>
+                </div>
+                <div class="product-item" role="listitem" tabindex="0" onclick="window.location.href='Product.html'">
+                    <img alt="Product placeholder" src="Logo.png" />
+                    <div class="product-name">Product Name</div>
+                    <div class="product-price">₱99</div>
+                </div>
+                <div class="product-item" role="listitem" tabindex="0" onclick="window.location.href='Product.html'">
+                    <img alt="Product placeholder" src="Logo.png" />
+                    <div class="product-name">Product Name</div>
+                    <div class="product-price">₱99</div>
+                </div>
+                <div class="product-item" role="listitem" tabindex="0" onclick="window.location.href='Product.html'">
+                    <img alt="Product placeholder" src="Logo.png" />
+                    <div class="product-name">Product Name</div>
+                    <div class="product-price">₱99</div>
+                </div>
+                <div class="product-item" role="listitem" tabindex="0" onclick="window.location.href='Product.html'">
+                    <img alt="Product placeholder" src="Logo.png" />
+                    <div class="product-name">Product Name</div>
+                    <div class="product-price">₱99</div>
+                </div>
+                <div class="product-item" role="listitem" tabindex="0" onclick="window.location.href='Product.html'">
+                    <img alt="Product placeholder" src="Logo.png" />
+                    <div class="product-name">Product Name</div>
+                    <div class="product-price">₱99</div>
+                </div>
+                <div class="product-item" role="listitem" tabindex="0" onclick="window.location.href='Product.html'">
+                    <img alt="Product placeholder" src="Logo.png" />
+                    <div class="product-name">Product Name</div>
+                    <div class="product-price">₱99</div>
+                </div>
+                <div class="product-item" role="listitem" tabindex="0" onclick="window.location.href='Product.html'">
+                    <img alt="Product placeholder" src="Logo.png" />
+                    <div class="product-name">Product Name</div>
+                    <div class="product-price">₱99</div>
+                </div>
+                <div class="product-item" role="listitem" tabindex="0" onclick="window.location.href='Product.html'">
+                    <img alt="Product placeholder" src="Logo.png" />
+                    <div class="product-name">Product Name</div>
+                    <div class="product-price">₱99</div>
+                </div>
+                <div class="product-item" role="listitem" tabindex="0" onclick="window.location.href='Product.html'">
+                    <img alt="Product placeholder" src="Logo.png" />
+                    <div class="product-name">Product Name</div>
+                    <div class="product-price">₱99</div>
+                </div>
+                <div class="product-item" role="listitem" tabindex="0" onclick="window.location.href='Product.html'">
+                    <img alt="Product placeholder" src="Logo.png" />
+                    <div class="product-name">Product Name</div>
+                    <div class="product-price">₱99</div>
+                </div>
+                <div class="product-item" role="listitem" tabindex="0" onclick="window.location.href='Product.html'">
+                    <img alt="Product placeholder" src="Logo.png" />
+                    <div class="product-name">Product Name</div>
+                    <div class="product-price">₱99</div>
+                </div>
+            </div>
+            <button class="see-more-btn" aria-label="See more products">See More</button>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-section">
+            <h3>Customer Service</h3>
+            <ul>
+                <li>Addresses</li>
+                <li>Payment Methods</li>
+                <li>Sustainify Coins</li>
+                <li>Return & Refund</li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>About Sustainify</h3>
+            <ul>
+                <li>About Us</li>
+                <li>Policies</li>
+                <li>Flash Deals</li>
+                <li>Contact Us</li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PAYMENT</strong>
+            <div class="payment-logos" aria-label="Payment methods">
+                <a href="#" aria-label="GCash"><img src="logo2.webp" alt="GCash" style="width: 200px; height: 100px;"/></a>
+            </div>
+        </div>
+        <div class="footer-section follow-us">
+            <h3>Follow Us</h3>
+            <ul>
+                <li>Facebook</li>
+                <li>Instagram</li>
+            </ul>
+        </div>
+        <div class="footer-separator"></div>
+        <p class="copyright">© 2025 Sustainify. All Rights Reserved</p>
+    </footer>
+
+</div> 
+
+<div id="modal-overlay" class="hidden">
+    <div id="login-modal">
+        <h3>You need to log in to view this page</h3>
+        <button id="login-button">Log In</button>
+        <button id="cancel-button">Cancel</button>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const pageContent = document.getElementById('page-content');
+    const modalOverlay = document.getElementById('modal-overlay');
+    const loginButton = document.getElementById('login-button');
+    const cancelButton = document.getElementById('cancel-button');
+    
+    // Select all elements that should trigger the login modal
+    const restrictedElements = document.querySelectorAll('.restricted-action');
+
+    // --- Modal Control Functions ---
+    function showLoginModal(event) {
+        // Prevent the default action (like following a link)
+        if (event && event.preventDefault) {
+            event.preventDefault();
+        }
+        modalOverlay.classList.remove('hidden');
+        pageContent.classList.add('blurred');
+    }
+
+    // --- Event Listeners ---
+
+    // 1. Add click listeners to all restricted elements
+    restrictedElements.forEach(element => {
+        element.addEventListener('click', showLoginModal);
+        
+        // This handles cases where child elements might have their own inline onclicks/links,
+        // ensuring the modal is shown instead of the restricted action.
+        element.querySelectorAll('[onclick]').forEach(child => {
+            child.onclick = null; 
+            child.addEventListener('click', showLoginModal);
+        });
+    });
+
+    // 2. Login button redirects to Log In.html
+    loginButton.addEventListener('click', () => {
+        window.location.href = 'Log In.html';
+    });
+
+    // 3. Cancel button redirects to Homepage.html
+    cancelButton.addEventListener('click', () => {
+        window.location.href = 'Homepage.html';
+    });
+    
+    // Original search function
+    function search() {
+        // No alert required, as per previous request
+    }
+    window.search = search; // Ensure the HTML button can still call this
+});
+</script>
+
+</body>
+</html>

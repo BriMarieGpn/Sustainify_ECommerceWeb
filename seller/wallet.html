@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sustainify - My Income</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background: #f0faf0;
+    color: #2e3a2f;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+.top-header {
+    height: 76px;
+    background: #e6e7d4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 100;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-box {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.logo-box:hover {
+    transform: rotate(10deg);
+}
+
+.logo-img {
+    width: 130%;
+    height: 130%;
+    object-fit: contain;
+    animation: leaf-sway 3s ease-in-out infinite;
+}
+
+@keyframes leaf-sway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(10deg); }
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 700;
+    color: #2e3a2f;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.header-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 22px;
+    font-weight: 700;
+    color: #2e3a2f;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.shop-name {
+    font-size: 16px;
+    color: #2e3a2f;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.shop-name:hover {
+    color: #145214;
+}
+
+.shop-dot {
+    width: 18px;
+    height: 18px;
+    background: #84A633;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+}
+
+/* ===== PAGE LAYOUT ===== */
+.page {
+    display: flex;
+    align-items: stretch;
+    min-height: calc(100vh - 70px - 50px); 
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 260px;
+    background: #f2f3e9;
+    padding: 28px 22px;
+    min-height: calc(100vh - 76px);
+    border-right: 1px solid #e4f1c6;
+    box-sizing: border-box;
+    box-shadow: 3px 0 6px rgba(0, 0, 0, 0.05);
+    overflow-y: auto;
+    animation: slideInLeft 0.5s ease;
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.sidebar h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+    color: #2e3a2f;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar h3 svg {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    fill: #4A6F12;
+}
+
+/* Updated CSS for sidebar links */
+.sidebar a {
+    display: block;
+    margin: 8px 0;
+    color: #2e3a2f;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.sidebar a:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: #4A6F12;
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: rgba(76, 175, 80, 0.1);
+    padding-left: 16px;
+}
+
+.sidebar a.active {
+    font-weight: 600;
+    color: #2e3a2f;
+    background: rgba(76, 175, 80, 0.15);
+}
+
+.sidebar a.active:before {
+    transform: scaleY(1);
+}
+
+.sidebar a.small {
+    font-size: 15px;
+    color: #2e3a2f;
+    margin-top: 4px;
+}
+
+/* ===== MAIN CENTER COLUMN ===== */
+.center-col {
+    flex: 1;
+    padding: 30px;
+    box-sizing: border-box;
+    animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.frame-wrapper {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.content-frame {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 880px;
+    box-sizing: border-box;
+}
+
+/* Section header label */
+.panel-label {
+    background: #e6e7d4;
+    padding: 16px 20px;
+    font-size: 20px;
+    font-weight: 700;
+    border: 1px solid #84A633;
+    border-bottom: none;
+    color: #123606;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+}
+
+.panel-label svg {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    fill: #84A633;
+}
+
+/* ===== WALLET TOP ===== */
+.wallet-top {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+    border: 1px solid #84A633;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    background: #e6e7d4;
+}
+
+.wallet-left, .wallet-right {
+    padding: 24px;
+}
+
+.wallet-left {
+    flex: 1;
+    border-right: 1px solid #84A633;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+}
+
+.wallet-right {
+    width: 360px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.wallet-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #123606;
+    border-bottom: 1px solid #84A633;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+}
+
+.balance-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.balance-label {
+    font-size: 16px;
+    color: #555;
+}
+
+.balance-amount {
+    font-size: 36px;
+    font-weight: 800;
+    color: #4A6F12;
+}
+
+.withdraw-btn {
+    background: #70a61f;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 20px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(76, 175, 80, 0.3);
+}
+
+.withdraw-btn:hover {
+    background: #5a8a1a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+
+/* ===== BANK CARD ===== */
+.bank-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    background: white;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.bank-icon {
+    width: 48px;
+    height: 36px;
+    background: #e6e7d4;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #4A6F12;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.bank-info {
+    flex: 1;
+}
+
+.bank-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #123606;
+    margin-bottom: 4px;
+}
+
+.bank-number {
+    font-size: 15px;
+    color: #555;
+    font-weight: 500;
+}
+
+/* ===== RECENT TRANSACTIONS ===== */
+.transactions {
+    margin-top: 24px;
+    background: #e6e7d4;
+    padding: 16px 20px;
+    border: 1px solid #84A633;
+    border-top: none;
+    border-radius: 8px;
+}
+
+.transactions .panel {
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+.tx-header {
+    background: white;
+    padding: 16px 20px;
+    border: 1px solid #84A633;
+    font-weight: 700;
+    font-size: 18px;
+    color: #123606;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.tx-header svg {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    fill: #4A6F12;
+}
+
+.table-container {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+table.tx-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table.tx-table th {
+    text-align: left;
+    padding: 14px;
+    background: #4A6F12;
+    color: white;
+    font-weight: 600;
+}
+
+table.tx-table td {
+    padding: 16px;
+    border-top: 1px solid #84A633;
+    background: white;
+    vertical-align: middle;
+}
+
+tr:hover td {
+    background: #f2f3e9;
+}
+
+td.amount {
+    font-weight: 700;
+    color: #123606;
+}
+
+td.status {
+    font-weight: 500;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-badge.completed {
+    background: rgba(76, 175, 80, 0.2);
+    color: #2e7d32;
+}
+
+.status-badge.pending {
+    background: rgba(255, 193, 7, 0.2);
+    color: #856404;
+}
+
+.status-badge.cancelled {
+    background: rgba(244, 67, 54, 0.2);
+    color: #c62828;
+}
+
+/* ===== WITHDRAW MODAL ===== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #123606;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.modal-body {
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #123606;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #9ccc65;
+    border-radius: 6px;
+    background: #f6fbf6;
+    font-size: 15px;
+    color: #395d27;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #4A6F12;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.3);
+    outline: none;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-cancel {
+    background: #e9ecef;
+    color: #495057;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cancel:hover {
+    background: #dae0e5;
+}
+
+.btn-submit {
+    background: #70a61f;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(76, 175, 80, 0.3);
+}
+
+.btn-submit:hover {
+    background: #5a8a1a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+
+/* ===== NOTIFICATION ===== */
+.notification {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transform: translateX(150%);
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.success {
+    background: #4caf50;
+    color: white;
+}
+
+.notification.error {
+    background: #f44336;
+    color: white;
+}
+
+.notification.info {
+    background: #2196f3;
+    color: white;
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+    background: #e6e7d4;
+    padding: 14px 80px;
+    font-size: 14px;
+    color: #243b02;
+    border-top: 0px solid #84A633;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.site-footer:hover {
+    background-color: #8bc34a;
+    color: #e8f5e9;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .wallet-right {
+        width: 260px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+    }
+    
+    .wallet-top {
+        flex-direction: column;
+    }
+    
+    .wallet-right {
+        width: 100%;
+        border-top: 1px solid #84A633;
+        padding-top: 16px;
+    }
+    
+    .site-footer {
+        padding: 14px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="top-header">
+    <div class="logo-area">
+        <div class="logo-box" aria-hidden="true">
+            <img src="Slogo-removebg-preview.png" alt="Sustainify Logo" class="logo-img">
+        </div>
+        <div class="brand">Sustainify</div>
+    </div>
+
+    <div class="header-title">Seller Center</div>
+
+    <div class="shop-name">
+        <div class="shop-dot"></div>
+        Shop Name
+    </div>
+</div>
+
+<div class="page">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" role="navigation" aria-label="Sidebar">
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+                <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+            </svg>
+            Shop
+        </h3>
+        <a href="basic-business.html">Shop Information</a>
+        <a href="security.html">Security</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+                <path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+            </svg>
+            Products
+        </h3>
+        <a href="my_inventory.html">My Inventory</a>
+        <a href="add_new_product.html">Add New Product</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+                <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+            </svg>
+            Orders
+        </h3>
+        <a href="my_order.html">My Orders</a>
+        <a href="fulfillment.html">Fulfillment</a>
+        <a href="return_refund_cancel.html">Return/Refund/Cancel</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+            </svg>
+            Marketing
+        </h3>
+        <a href="vouchers.html">Vouchers</a>
+        <a href="wallet.html" class="active">My Income</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+            Data
+        </h3>
+        <a href="eco_tracker.html">My EcoTracker</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+                <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/>
+            </svg>
+            Customer Service
+        </h3>
+        <a href="review_management.html">Review Management</a>
+        <a href="chat_management.html">Chat Management</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="center-col">
+        <div class="frame-wrapper">
+            <div class="content-frame">
+                <div class="panel-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#84A633" width="24" height="24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    My Income
+                </div>
+
+                <div class="wallet-top">
+                    <div class="wallet-left">
+                        <div class="wallet-title">Wallet</div>
+                        <div class="balance-row">
+                            <div class="balance-label">Current Balance</div>
+                            <div class="balance-amount">₱6,000</div>
+                        </div>
+                    </div>
+                    <div class="wallet-right">
+                        <button class="withdraw-btn" id="withdrawBtn">Withdraw</button>
+                        <div class="bank-card">
+                            <div class="bank-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#4A6F12">
+                                    <path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm-8-8.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5S10.5 11.33 10.5 10.5 11.17 9.5 12 9.5z"/>
+                                </svg>
+                            </div>
+                            <div class="bank-info">
+                                <div class="bank-name">My Bank Account</div>
+                                <div class="bank-number">****-****-****-1234</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="transactions">
+                    <div class="tx-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="24" height="24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        Recent Transaction
+                    </div>
+                    <div class="table-container">
+                        <table class="tx-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionTableBody">
+                                <!-- Table rows will be inserted here by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">© 2025 Sustainify. All Rights Reserved</footer>
+
+<!-- Withdraw Modal -->
+<div id="withdrawModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title">Withdraw Funds</h2>
+            <button class="close-btn" onclick="closeWithdrawModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="withdrawAmount">Amount</label>
+                <input type="text" id="withdrawAmount" placeholder="Enter amount to withdraw">
+            </div>
+            <div class="form-group">
+                <label for="withdrawMethod">Withdrawal Method</label>
+                <select id="withdrawMethod">
+                    <option value="bank">Bank Transfer</option>
+                    <option value="gcash">GCash</option>
+                    <option value="paypal">PayPal</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="accountNumber">Account Number</label>
+                <input type="text" id="accountNumber" placeholder="Enter account number">
+            </div>
+            <div class="form-group">
+                <label for="accountName">Account Name</label>
+                <input type="text" id="accountName" placeholder="Enter account name">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" onclick="closeWithdrawModal()">Cancel</button>
+            <button class="btn-submit" onclick="processWithdrawal()">Withdraw</button>
+        </div>
+    </div>
+</div>
+
+<!-- Notification -->
+<div id="notification" class="notification">
+    <span id="notificationText"></span>
+</div>
+
+<script>
+// Sample transaction data
+const transactionData = [
+    {
+        date: '2025-11-15',
+        description: 'Product Sale - Order #1001',
+        amount: '+₱1,250',
+        status: 'completed'
+    },
+    {
+        date: '2025-11-14',
+        description: 'Refund - Order #998',
+        amount: '-₱500',
+        status: 'completed'
+    },
+    {
+        date: '2025-11-12',
+        description: 'Product Sale - Order #995',
+        amount: '+₱750',
+        status: 'completed'
+    },
+    {
+        date: '2025-11-10',
+        description: 'Withdrawal',
+        amount: '-₱2,000',
+        status: 'completed'
+    },
+    {
+        date: '2025-11-08',
+        description: 'Product Sale - Order #990',
+        amount: '+₱1,500',
+        status: 'completed'
+    },
+    {
+        date: '2025-11-05',
+        description: 'Product Sale - Order #985',
+        amount: '+₱2,000',
+        status: 'pending'
+    }
+];
+
+// Current balance
+let currentBalance = 6000;
+
+// Function to render transaction table
+function renderTransactionTable() {
+    const tableBody = document.getElementById('transactionTableBody');
+    tableBody.innerHTML = '';
+    
+    transactionData.forEach(transaction => {
+        const row = document.createElement('tr');
+        
+        let statusClass = transaction.status;
+        let statusText = transaction.status.charAt(0).toUpperCase() + transaction.status.slice(1);
+        
+        row.innerHTML = `
+            <td>${transaction.date}</td>
+            <td>${transaction.description}</td>
+            <td class="amount">${transaction.amount}</td>
+            <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+        `;
+        
+        tableBody.appendChild(row);
+    });
+}
+
+// Initialize transaction table
+renderTransactionTable();
+
+// Withdraw modal
+const withdrawBtn = document.getElementById('withdrawBtn');
+const withdrawModal = document.getElementById('withdrawModal');
+
+withdrawBtn.addEventListener('click', () => {
+    withdrawModal.style.display = 'flex';
+});
+
+function closeWithdrawModal() {
+    withdrawModal.style.display = 'none';
+}
+
+// Process withdrawal function
+function processWithdrawal() {
+    const amount = document.getElementById('withdrawAmount').value;
+    const method = document.getElementById('withdrawMethod').value;
+    const accountNumber = document.getElementById('accountNumber').value;
+    const accountName = document.getElementById('accountName').value;
+    
+    // Validate form
+    if (!amount || !accountNumber || !accountName) {
+        showNotification('Please fill in all required fields', 'error');
+        return;
+    }
+    
+    // Convert amount to number
+    const withdrawAmount = parseFloat(amount.replace(/[^\d.-]/g, ''));
+    
+    // Check if amount is valid
+    if (isNaN(withdrawAmount) || withdrawAmount <= 0) {
+        showNotification('Please enter a valid amount', 'error');
+        return;
+    }
+    
+    // Check if sufficient balance
+    if (withdrawAmount > currentBalance) {
+        showNotification('Insufficient balance', 'error');
+        return;
+    }
+    
+    // Add new transaction
+    const today = new Date().toISOString().split('T')[0];
+    const newTransaction = {
+        date: today,
+        description: `Withdrawal - ${method}`,
+        amount: `-₱${withdrawAmount.toFixed(2)}`,
+        status: 'pending'
+    };
+    
+    transactionData.unshift(newTransaction);
+    
+    // Update balance
+    currentBalance -= withdrawAmount;
+    document.querySelector('.balance-amount').textContent = `₱${currentBalance.toLocaleString()}`;
+    
+    // Refresh table
+    renderTransactionTable();
+    
+    // Close modal and show notification
+    closeWithdrawModal();
+    showNotification(`Withdrawal of ₱${withdrawAmount.toFixed(2)} has been requested`, 'success');
+    
+    // Reset form
+    document.getElementById('withdrawAmount').value = '';
+    document.getElementById('accountNumber').value = '';
+    document.getElementById('accountName').value = '';
+}
+
+// Show notification function
+function showNotification(message, type) {
+    const notification = document.getElementById('notification');
+    const notificationText = document.getElementById('notificationText');
+    
+    // Set notification text and type
+    notificationText.textContent = message;
+    notification.className = 'notification ' + type;
+    
+    // Show notification
+    notification.classList.add('show');
+    
+    // Hide notification after 3 seconds
+    setTimeout(() => {
+        notification.classList.remove('show');
+    }, 3000);
+}
+
+// Add hover effect to sidebar items
+document.querySelectorAll('.sidebar a').forEach(item => {
+    item.addEventListener('click', function() {
+        document.querySelectorAll('.sidebar a').forEach(li => li.classList.remove('active'));
+        this.classList.add('active');
+    });
+});
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    if (event.target === withdrawModal) {
+        closeWithdrawModal();
+    }
+}
+</script>
+
+</body>
+</html>

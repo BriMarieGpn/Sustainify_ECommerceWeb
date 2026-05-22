@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sustainify - Vouchers</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background: #f0faf0;
+    color: #2e3a2f;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+.top-header {
+    height: 76px;
+    background: #e6e7d4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 100;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.main-logo {
+    height: 100px;  
+    width: auto;   
+}
+
+.header-title {
+    position: relative; 
+    font-size: 22px;
+    font-weight: 700;
+    color: #2e3a2f;
+    font-family: 'Montserrat', sans-serif;
+    margin: 0 auto; 
+}
+
+.shop-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@keyframes leaf-sway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(10deg); }
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 700;
+    color: #2e3a2f;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.header-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 22px;
+    font-weight: 700;
+    color: #2e3a2f;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.shop-name {
+    font-size: 16px;
+    color: #2e3a2f;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.shop-name:hover {
+    color: #145214;
+}
+
+.shop-dot {
+    width: 18px;
+    height: 18px;
+    background: #4caf50;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(76, 175, 80, 0.4);
+}
+
+/* ===== PAGE LAYOUT ===== */
+.page {
+    display: flex;
+    align-items: stretch;
+    min-height: calc(100vh - 70px - 50px); 
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 260px;
+    background: #f2f3e9;
+    padding: 20px;
+    box-shadow: 3px 0 6px rgba(0, 0, 0, 0.05);
+
+
+    height: auto;
+    min-height: 100%;
+}
+
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.sidebar h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+    color: #2a4620;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar h3 svg {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    fill: #4caf50;
+}
+
+.sidebar a {
+    display: block;
+    padding: 8px 12px;
+    margin: 6px 0;
+    font-size: 15px;
+    color: #2e3a2f;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.sidebar a:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: #4caf50;
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: rgba(76, 175, 80, 0.1);
+    padding-left: 16px;
+}
+
+.sidebar a.active {
+    font-weight: 600;
+    color: #2a4620;
+    background: rgba(76, 175, 80, 0.15);
+}
+
+.sidebar a.active:before {
+    transform: scaleY(1);
+}
+
+/* ===== MAIN CENTER COLUMN ===== */
+.center-col {
+    flex: 1;
+    padding: 30px;
+    box-sizing: border-box;
+    animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.frame-wrapper {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.content-frame {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 880px;
+    box-sizing: border-box;
+}
+
+/* Section header label */
+.panel-label {
+    background: #e6f2e6;
+    padding: 16px 20px;
+    font-size: 20px;
+    font-weight: 700;
+    border: 1px solid #b5d8b5;
+    border-bottom: none;
+    color: #2a4620;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+}
+
+.panel-label svg {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    fill: #4caf50;
+}
+
+/* ===== VOUCHER PERFORMANCE ===== */
+.performance-box {
+    margin-top: 16px;
+    background: #e6f2e6;
+    border: 1px solid #b5d8b5;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 20px;
+}
+
+.performance-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.perf-item {
+    flex: 1;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.perf-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.perf-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: #2a4620;
+    margin-bottom: 10px;
+}
+
+.perf-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #4caf50;
+    margin-bottom: 8px;
+}
+
+.perf-sub {
+    font-size: 14px;
+    color: #555;
+}
+
+.perf-trend {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-left: 5px;
+}
+
+.perf-trend.up {
+    background: rgba(76, 175, 80, 0.2);
+    color: #2e7d32;
+}
+
+.perf-trend.down {
+    background: rgba(244, 67, 54, 0.2);
+    color: #c62828;
+}
+
+/* ===== TABS ===== */
+.tabs {
+    display: flex;
+    margin: 20px 0;
+    border-bottom: 1px solid #b5d8b5;
+}
+
+.tab {
+    padding: 12px 20px;
+    cursor: pointer;
+    font-weight: 500;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.tab:hover {
+    color: #4caf50;
+}
+
+.tab.active {
+    color: #2a4620;
+    font-weight: 600;
+}
+
+.tab.active::after {
+    content: "";
+    position: absolute;
+    height: 3px;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    background: #4caf50;
+    border-radius: 3px 3px 0 0;
+}
+
+/* ===== CONTROLS ===== */
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 8px 0;
+}
+.controls .search-box {
+    flex-grow: 1; 
+}
+
+.controls .search-box input {
+    width: 100%;  
+}
+.search-box,
+.filter-btn,
+.create-btn {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    border-radius: 20px;
+    padding: 0 16px;
+    border: 2px solid #9ccc65;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* SEARCH BOX */
+.search-box {
+    width: 280px;
+    background: #f8fff4;
+    border-color: #a5d47b;
+    gap: 10px;
+}
+
+.search-box input {
+    background: transparent;
+    outline: none;
+    border: none;
+    width: 100%;
+    font-size: 14px;
+    color: #333;
+}
+
+/* FILTER BUTTONS */
+.filter-btn {
+    cursor: pointer;
+    font-weight: 500;
+    color: #3d602b;
+    transition: 0.2s ease;
+}
+
+.filter-btn:hover {
+    background: #f2ffe8;
+    border-color: #8fcf5a;
+}
+
+/* CREATE BUTTON */
+.create-btn {
+    background: #4caf50;
+    border-color: #4caf50;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0 22px;
+    transition: 0.2s;
+}
+.controls .create-btn {
+    margin-left: auto;
+}
+
+.create-btn:hover {
+    background: #43a047;
+}
+
+.search-box:focus-within {
+    border-color: #4caf50;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.3);
+}
+
+.dropdown {
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 2px solid #9ccc65;
+    background: #f6fbf6;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: inset 2px 2px 5px #d6efc7;
+    min-width: 120px;
+    text-align: center;
+}
+
+.dropdown:hover {
+    background: #e2f0d9;
+    border-color: #5ea040;
+}
+
+.btn-primary {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(76, 175, 80, 0.3);
+}
+
+.btn-primary:hover {
+    background: #388e3c;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+
+/* ===== TABLE ===== */
+.table-container {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #4a6f12;
+    color: white;
+}
+
+th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 15px;
+    border-top: 1px solid #b5d8b5;
+}
+
+.voucher-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.voucher-image {
+    width: 60px;
+    height: 60px;
+    background: #e6f2e6;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #4caf50;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.voucher-details {
+    flex: 1;
+}
+
+.voucher-name {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.voucher-code {
+    font-size: 14px;
+    color: #555;
+}
+
+.status-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+.status-tag.ongoing {
+    background: rgba(76, 175, 80, 0.2);
+    color: #2e7d32;
+}
+
+.status-tag.upcoming {
+    background: rgba(33, 150, 243, 0.2);
+    color: #0277bd;
+}
+
+.status-tag.expired {
+    background: rgba(244, 67, 54, 0.2);
+    color: #c62828;
+}
+
+/* ===== CREATE VOUCHER PAGE ===== */
+.voucher-types {
+    margin-top: 20px;
+}
+
+.type-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2a4620;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.type-title svg {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    fill: #4caf50;
+}
+
+.voucher-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.voucher-box {
+    flex: 1;
+    background: white;
+    border: 1px solid #b5d8b5;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.voucher-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.voucher-box h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2a4620;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.voucher-box p {
+    color: #555;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.voucher-box.wide {
+    max-width: 60%;
+}
+
+.create-btn {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(76, 175, 80, 0.3);
+}
+
+.create-btn:hover {
+    background: #388e3c;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+
+/* ===== MODAL ===== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #2a4620;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.modal-body {
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #2a4620;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #9ccc65;
+    border-radius: 6px;
+    background: #f6fbf6;
+    font-size: 15px;
+    color: #395d27;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #4caf50;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.3);
+    outline: none;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-cancel {
+    background: #e9ecef;
+    color: #495057;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cancel:hover {
+    background: #dae0e5;
+}
+
+.btn-submit {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(76, 175, 80, 0.3);
+}
+
+.btn-submit:hover {
+    background: #388e3c;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+
+/* ===== NOTIFICATION ===== */
+.notification {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transform: translateX(150%);
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.success {
+    background: #4caf50;
+    color: white;
+}
+
+.notification.error {
+    background: #f44336;
+    color: white;
+}
+
+.notification.info {
+    background: #2196f3;
+    color: white;
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+    background: #ebe8ca;
+    padding: 14px 80px;
+    font-size: 14px;
+    color: #2e3a2f;
+    border-top: 1px solid #b5d8b5;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.site-footer:hover {
+    background-color: #8bc34a;
+    color: #e8f5e9;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+    }
+    
+    .performance-grid {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+    
+    .voucher-row {
+        flex-direction: column;
+    }
+    
+    .voucher-box.wide {
+        max-width: 100%;
+    }
+    
+    .site-footer {
+        padding: 14px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-header">
+    <div class="logo-area">
+        <img src="Slogo-removebg-preview.png" class="main-logo">
+        <div class="brand">Sustainify</div>
+    </div>
+
+    <div class="header-title">Seller Center</div>
+
+    <div class="shop-name">
+        <div class="shop-dot"></div>
+        Shop Name
+    </div>
+</div>
+
+<div class="page">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4caf50" width="18" height="18">
+                <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+            </svg>
+            Shop
+        </h3>
+        <a href="basic-business.html">Shop Information</a>
+        <a href="security.html">Security</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4caf50" width="18" height="18">
+                <path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+            </svg>
+            Products
+        </h3>
+        <a href="my_inventory.html">My Inventory</a>
+        <a href="add_new_product.html">Add New Product</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4caf50" width="18" height="18">
+                <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+            </svg>
+            Orders
+        </h3>
+        <a href="my_order.html">My Orders</a>
+        <a href="fulfillment.html">Fulfillment</a>
+        <a href="return_refund_cancel.html">Return/Refund/Cancel</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4caf50" width="18" height="18">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+            Marketing
+        </h3>
+        <a href="vouchers.html" class="active">Vouchers</a>
+        <a href="wallet.html">My Income</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4caf50" width="18" height="18">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+            </svg>
+            Data
+        </h3>
+        <a href="eco_tracker.html">My EcoTracker</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4caf50" width="18" height="18">
+                <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/>
+            </svg>
+            Customer Service
+        </h3>
+        <a href="chat_management.html">Chat Management</a>
+        <a href="review_management.html">Review Management</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="center-col">
+        <div class="frame-wrapper">
+            <div class="content-frame">
+                <div class="panel-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4caf50" width="24" height="24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    Voucher Performance
+                </div>
+
+                <div class="performance-box">
+                    <div class="performance-grid">
+                        <div class="perf-item">
+                            <div class="perf-title">Sales</div>
+                            <div class="perf-value">$228.90</div>
+                            <div class="perf-sub">vs Previous 7 Days <span class="perf-trend up">↑ 12%</span></div>
+                        </div>
+
+                        <div class="perf-item">
+                            <div class="perf-title">Orders</div>
+                            <div class="perf-value">24</div>
+                            <div class="perf-sub">vs Previous 7 Days <span class="perf-trend up">↑ 8%</span></div>
+                        </div>
+
+                        <div class="perf-item">
+                            <div class="perf-title">Usage Rate</div>
+                            <div class="perf-value">32.66%</div>
+                            <div class="perf-sub">vs Previous 7 Days <span class="perf-trend down">↓ 3%</span></div>
+                        </div>
+
+                        <div class="perf-item">
+                            <div class="perf-title">Buyers</div>
+                            <div class="perf-value">24</div>
+                            <div class="perf-sub">vs Previous 7 Days <span class="perf-trend up">↑ 15%</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <div class="tab active" data-tab="all">All</div>
+                    <div class="tab" data-tab="ongoing">Ongoing</div>
+                    <div class="tab" data-tab="upcoming">Upcoming</div>
+                    <div class="tab" data-tab="expired">Expired</div>
+                </div>
+
+                <div class="panel-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4caf50" width="24" height="24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    Voucher List
+                </div>
+<div class="controls">
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search vouchers..." />
+    </div>
+
+    <div class="filter-btn">
+        Voucher Name ▼
+    </div>
+
+    <div class="filter-btn">
+        Voucher Type ▼
+    </div>
+
+    <button class="create-btn">
+        Create a Voucher
+    </button>
+</div>
+
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Voucher Name | Code</th>
+                                <th>Voucher Type</th>
+                                <th>Product Scope</th>
+                                <th>Target Buyer</th>
+                                <th>Discount Amount</th>
+                                <th>Usage</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="voucherTableBody">
+                            <!-- Table rows will be inserted here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">© 2025 Sustainify. All Rights Reserved</footer>
+
+<!-- Create Voucher Modal -->
+<div id="createVoucherModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title">Create a Voucher</h2>
+            <button class="close-btn" onclick="closeCreateVoucherModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="voucherType">Voucher Type</label>
+                <select id="voucherType">
+                    <option value="shop">Shop Voucher</option>
+                    <option value="product">Product Voucher</option>
+                    <option value="private">Private Voucher</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="voucherName">Voucher Name</label>
+                <input type="text" id="voucherName" placeholder="Enter voucher name">
+            </div>
+            <div class="form-group">
+                <label for="voucherCode">Voucher Code</label>
+                <input type="text" id="voucherCode" placeholder="Enter voucher code">
+            </div>
+            <div class="form-group">
+                <label for="discountAmount">Discount Amount</label>
+                <input type="text" id="discountAmount" placeholder="Enter discount amount">
+            </div>
+            <div class="form-group">
+                <label for="validUntil">Valid Until</label>
+                <input type="date" id="validUntil">
+            </div>
+            <div class="form-group">
+                <label for="productScope">Product Scope</label>
+                <select id="productScope">
+                    <option value="all">All Products</option>
+                    <option value="selected">Selected Products</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="targetBuyer">Target Buyer</label>
+                <select id="targetBuyer">
+                    <option value="all">All Buyers</option>
+                    <option value="new">New Buyers Only</option>
+                    <option value="selected">Selected Buyers</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" onclick="closeCreateVoucherModal()">Cancel</button>
+            <button class="btn-submit" onclick="createVoucher()">Create Voucher</button>
+        </div>
+    </div>
+</div>
+
+<!-- Notification -->
+<div id="notification" class="notification">
+    <span id="notificationText"></span>
+</div>
+
+<script>
+// Sample voucher data
+const voucherData = {
+    all: [
+        {
+            id: 'UVNic24',
+            code: 'GHGJHSF',
+            type: 'Shop Voucher',
+            scope: 'All products',
+            target: 'All Buyers',
+            discount: '$1.00',
+            usage: 1,
+            status: 'ongoing'
+        },
+        {
+            id: 'FreshSale30',
+            code: 'FRS30OFF',
+            type: 'Product Voucher',
+            scope: 'Selected products',
+            target: 'All Buyers',
+            discount: '$2.50',
+            usage: 4,
+            status: 'ongoing'
+        },
+        {
+            id: 'Summer2025',
+            code: 'SUMMER25',
+            type: 'Shop Voucher',
+            scope: 'All products',
+            target: 'All Buyers',
+            discount: '$5.00',
+            usage: 12,
+            status: 'ongoing'
+        },
+        {
+            id: 'NewUserSpecial',
+            code: 'NEWUSER10',
+            type: 'Private Voucher',
+            scope: 'All products',
+            target: 'New Buyers Only',
+            discount: '$3.00',
+            usage: 8,
+            status: 'expired'
+        }
+    ],
+    ongoing: [
+        {
+            id: 'UVNic24',
+            code: 'GHGJHSF',
+            type: 'Shop Voucher',
+            scope: 'All products',
+            target: 'All Buyers',
+            discount: '$1.00',
+            usage: 1,
+            status: 'ongoing'
+        },
+        {
+            id: 'FreshSale30',
+            code: 'FRS30OFF',
+            type: 'Product Voucher',
+            scope: 'Selected products',
+            target: 'All Buyers',
+            discount: '$2.50',
+            usage: 4,
+            status: 'ongoing'
+        },
+        {
+            id: 'Summer2025',
+            code: 'SUMMER25',
+            type: 'Shop Voucher',
+            scope: 'All products',
+            target: 'All Buyers',
+            discount: '$5.00',
+            usage: 12,
+            status: 'ongoing'
+        }
+    ],
+    upcoming: [
+        {
+            id: 'FallSale',
+            code: 'FALL15',
+            type: 'Shop Voucher',
+            scope: 'All products',
+            target: 'All Buyers',
+            discount: '$3.00',
+            usage: 0,
+            status: 'upcoming'
+        },
+        {
+            id: 'HolidaySpecial',
+            code: 'HOLIDAY20',
+            type: 'Product Voucher',
+            scope: 'Selected products',
+            target: 'All Buyers',
+            discount: '$4.00',
+            usage: 0,
+            status: 'upcoming'
+        }
+    ],
+    expired: [
+        {
+            id: 'NewUserSpecial',
+            code: 'NEWUSER10',
+            type: 'Private Voucher',
+            scope: 'All products',
+            target: 'New Buyers Only',
+            discount: '$3.00',
+            usage: 8,
+            status: 'expired'
+        },
+        {
+            id: 'SpringSale',
+            code: 'SPRING10',
+            type: 'Shop Voucher',
+            scope: 'All products',
+            target: 'All Buyers',
+            discount: '$2.00',
+            usage: 15,
+            status: 'expired'
+        }
+    ]
+};
+
+// Tab functionality
+const tabs = document.querySelectorAll(".tab");
+const tableBody = document.getElementById("voucherTableBody");
+
+// Function to render table rows
+function renderTableRows(data) {
+    tableBody.innerHTML = '';
+    
+    data.forEach(voucher => {
+        const row = document.createElement('tr');
+        
+        let statusClass = voucher.status;
+        let statusText = voucher.status.charAt(0).toUpperCase() + voucher.status.slice(1);
+        
+        row.innerHTML = `
+            <td>
+                <div class="voucher-info">
+                    <div class="voucher-image">${voucher.type.charAt(0)}</div>
+                    <div class="voucher-details">
+                        <div class="voucher-name">${voucher.id}</div>
+                        <div class="voucher-code">Code: ${voucher.code}</div>
+                        <div class="status-tag ${statusClass}">${statusText}</div>
+                    </div>
+                </div>
+            </td>
+            <td>${voucher.type}</td>
+            <td>${voucher.scope}</td>
+            <td>${voucher.target}</td>
+            <td>${voucher.discount}</td>
+            <td>${voucher.usage}</td>
+        `;
+        
+        tableBody.appendChild(row);
+    });
+}
+
+// Initialize with "All" tab data
+renderTableRows(voucherData.all);
+
+// Tab click event
+tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+        document.querySelector(".tab.active").classList.remove("active");
+        tab.classList.add("active");
+        
+        const tabName = tab.dataset.tab;
+        renderTableRows(voucherData[tabName]);
+    });
+});
+
+// Create voucher modal
+const createVoucherBtn = document.querySelector(".create-btn");
+const createVoucherModal = document.getElementById("createVoucherModal");
+
+createVoucherBtn.addEventListener("click", () => {
+    createVoucherModal.style.display = "flex";
+});
+
+function closeCreateVoucherModal() {
+    createVoucherModal.style.display = "none";
+}
+
+// Create voucher function
+function createVoucher() {
+    const voucherType = document.getElementById("voucherType").value;
+    const voucherName = document.getElementById("voucherName").value;
+    const voucherCode = document.getElementById("voucherCode").value;
+    const discountAmount = document.getElementById("discountAmount").value;
+    const validUntil = document.getElementById("validUntil").value;
+    const productScope = document.getElementById("productScope").value;
+    const targetBuyer = document.getElementById("targetBuyer").value;
+    
+    // Validate form
+    if (!voucherName || !voucherCode || !discountAmount || !validUntil) {
+        showNotification("Please fill in all required fields", "error");
+        return;
+    }
+    
+    // Create new voucher object
+    const newVoucher = {
+        id: voucherName,
+        code: voucherCode,
+        type: voucherType === 'shop' ? 'Shop Voucher' : voucherType === 'product' ? 'Product Voucher' : 'Private Voucher',
+        scope: productScope === 'all' ? 'All products' : 'Selected products',
+        target: targetBuyer === 'all' ? 'All Buyers' : targetBuyer === 'new' ? 'New Buyers Only' : 'Selected Buyers',
+        discount: `$${discountAmount}`,
+        usage: 0,
+        status: 'upcoming'
+    };
+    
+    // Add to appropriate data array
+    if (new Date(validUntil) > new Date()) {
+        voucherData.upcoming.push(newVoucher);
+    } else {
+        voucherData.expired.push(newVoucher);
+    }
+    
+    // Also add to all
+    voucherData.all.push(newVoucher);
+    
+    // Refresh the current tab
+    const activeTab = document.querySelector(".tab.active");
+    if (activeTab) {
+        const tabName = activeTab.dataset.tab;
+        renderTableRows(voucherData[tabName]);
+    }
+    
+    // Close modal and show notification
+    closeCreateVoucherModal();
+    showNotification(`Voucher "${voucherName}" has been created successfully!`, "success");
+    
+    // Reset form
+    document.getElementById("voucherName").value = "";
+    document.getElementById("voucherCode").value = "";
+    document.getElementById("discountAmount").value = "";
+    document.getElementById("validUntil").value = "";
+}
+
+// Search functionality
+document.querySelector('.search-box input').addEventListener('input', function() {
+    const searchTerm = this.value.toLowerCase();
+    const activeTab = document.querySelector(".tab.active");
+    const tabName = activeTab ? activeTab.dataset.tab : 'all';
+    const data = voucherData[tabName];
+    
+    if (!searchTerm) {
+        renderTableRows(data);
+        return;
+    }
+    
+    const filteredData = data.filter(voucher => 
+        voucher.id.toLowerCase().includes(searchTerm) || 
+        voucher.code.toLowerCase().includes(searchTerm) ||
+        voucher.type.toLowerCase().includes(searchTerm)
+    );
+    
+    renderTableRows(filteredData);
+});
+
+// Filter dropdown functionality
+document.querySelectorAll('.dropdown').forEach((dropdown, index) => {
+    dropdown.addEventListener('click', function() {
+        // Create a simple dropdown menu
+        const options = index === 0 ? 
+            ['All Names', 'UVNic24', 'FreshSale30', 'Summer2025', 'FallSale'] : 
+            ['All Types', 'Shop Voucher', 'Product Voucher', 'Private Voucher'];
+            
+        // Simple implementation - in a real app, you'd create a proper dropdown
+        const selectedOption = prompt(`Select ${index === 0 ? 'Voucher Name' : 'Voucher Type'}:\n${options.join('\n')}`);
+        
+        if (selectedOption && options.includes(selectedOption)) {
+            this.textContent = selectedOption + ' ▼';
+            
+            // Filter table based on selection
+            const filterType = index === 0 ? 'name' : 'type';
+            const filterValue = selectedOption.replace('All ', '').toLowerCase();
+            
+            const activeTab = document.querySelector(".tab.active");
+            const tabName = activeTab ? activeTab.dataset.tab : 'all';
+            const data = voucherData[tabName];
+            
+            if (filterValue === '' || filterValue === 'names' || filterValue === 'types') {
+                renderTableRows(data);
+            } else {
+                const filteredData = data.filter(voucher => {
+                    if (filterType === 'name') {
+                        return voucher.id.toLowerCase().includes(filterValue);
+                    } else {
+                        return voucher.type.toLowerCase().includes(filterValue);
+                    }
+                });
+                
+                renderTableRows(filteredData);
+            }
+        }
+    });
+});
+
+// Show notification function
+function showNotification(message, type) {
+    const notification = document.getElementById('notification');
+    const notificationText = document.getElementById('notificationText');
+    
+    // Set notification text and type
+    notificationText.textContent = message;
+    notification.className = 'notification ' + type;
+    
+    // Show notification
+    notification.classList.add('show');
+    
+    // Hide notification after 3 seconds
+    setTimeout(() => {
+        notification.classList.remove('show');
+    }, 3000);
+}
+
+// Add hover effect to sidebar items
+document.querySelectorAll('.sidebar a').forEach(item => {
+    item.addEventListener('click', function(e) {
+        // Don't prevent default for actual navigation
+        // Just handle the active state
+        
+        // Remove active class from all links
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            link.classList.remove('active');
+        });
+        
+        // Add active class to clicked link
+        this.classList.add('active');
+    });
+});
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    if (event.target === createVoucherModal) {
+        closeCreateVoucherModal();
+    }
+}
+</script>
+
+</body>
+</html>

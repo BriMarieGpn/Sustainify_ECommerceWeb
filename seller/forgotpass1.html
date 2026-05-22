@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainify Forgot Password</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles */
+body {
+    margin: 0;
+    font-family: 'Roboto', Arial, sans-serif;
+    background: #f0faf0; /* Soft minty green background */
+    color: #2e3a2f; /* Darker greenish text */
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    height: 65px;
+    background: #a5d6a7; /* Light leafy green */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    box-sizing: border-box;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2e3a2f;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.Sustainify-logo {
+    height: 60px;
+    width: auto;
+    margin-right: 10px;
+}
+
+.logo-box {
+    width: 50px;
+    height: 50px;
+    background: #4caf50; /* Deep green background */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 6px rgba(76, 175, 80, 0.4);
+}
+
+.logo-box:hover {
+    transform: scale(1.15) rotate(10deg);
+    box-shadow: 0 6px 10px rgba(76, 175, 80, 0.7);
+}
+
+.leaf-icon {
+    width: 28px;
+    height: 28px;
+    animation: leaf-sway 3s ease-in-out infinite;
+}
+
+@keyframes leaf-sway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(10deg); }
+}
+
+.nav-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2e3a2f;
+    font-family: 'Montserrat', sans-serif;
+    user-select: none;
+}
+
+.nav-login,
+.start-selling {
+    font-size: 16px;
+    transition: color 0.3s ease;
+    cursor: pointer;
+    user-select: none;
+    color: #2e3a2f;
+    font-weight: 600;
+}
+
+.nav-login:hover,
+.start-selling:hover {
+    color: #145214; /* Dark deeper green */
+    text-decoration: underline;
+}
+
+/* MAIN */
+.main-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 80px 60px;
+    box-sizing: border-box;
+    gap: 40px;
+}
+
+/* Left text with fade in and subtle pulsate */
+.left-text {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.5;
+    color: #395d27;
+    animation: text-fadeIn 2s ease forwards;
+    opacity: 0;
+}
+
+/* Fade-in animation for text */
+@keyframes text-fadeIn {
+    to { opacity: 1; }
+}
+
+.forgot-password-box {
+    width: 420px;
+    padding: 40px 50px;
+    background: #e6f2e6; /* Very light green */
+    border-radius: 10px;
+    box-shadow: 0 8px 15px rgba(38, 166, 91, 0.2);
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInScale 0.7s ease forwards 0.5s;
+}
+
+/* Animates the forgot-password-box on page load */
+@keyframes fadeInScale {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.forgot-password-box:hover {
+    box-shadow: 0 12px 25px rgba(38, 166, 91, 0.4);
+    transform: translateY(-5px) scale(1.02);
+}
+
+/* HEADERS */
+.forgot-password-box h2 {
+    margin-top: 0;
+    font-size: 26px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #2a4620;
+}
+
+.forgot-password-box p {
+    text-align: center;
+    font-size: 16px;
+    color: #395d27;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/* INPUTS */
+input {
+    width: 100%;
+    height: 44px;
+    border: 2px solid #9ccc65;
+    background: #f6fbf6;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    padding-left: 15px;
+    font-size: 16px;
+    color: #395d27;
+    font-weight: 500;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+    box-shadow: inset 2px 2px 5px #d6efc7;
+}
+
+input::placeholder {
+    color: #a0c080;
+}
+
+input:hover,
+input:focus {
+    background: #e2f0d9;
+    border-color: #5ea040;
+    outline: none;
+    box-shadow: 0 0 8px #7bc15c;
+}
+
+/* BUTTONS */
+.reset-btn {
+    width: 100%;
+    height: 48px;
+    border: none;
+    background: #4caf50;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    border-radius: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 6px 12px rgba(76, 175, 80, 0.6);
+}
+
+.reset-btn:hover {
+    background-color: #388e3c;
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(56, 142, 60, 0.7);
+}
+
+.reset-btn:active {
+    transform: scale(0.95);
+}
+
+.reset-btn:disabled {
+    background-color: #9ccc65;
+    cursor: not-allowed;
+    transform: scale(1);
+}
+
+/* Back to Login */
+.back-to-login {
+    margin-top: 20px;
+    font-size: 15px;
+    color: #567d34;
+    text-align: center;
+    user-select: none;
+}
+
+.back-to-login a {
+    color: #4caf50;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.back-to-login a:hover {
+    text-decoration: underline;
+    color: #2e7d32;
+}
+
+/* Error and Success Messages */
+.error-message {
+    color: #f44336;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 14px;
+    display: none;
+}
+
+.success-message {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 14px;
+    display: none;
+    border: 1px solid #c8e6c9;
+}
+
+/* Loading spinner */
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 0.8s linear infinite;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* FOOTER */
+.footer {
+    width: 100%;
+    height: 50px;
+    background: #a5d6a7;
+    color: #2e3a2f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px;
+    font-size: 14px;
+    box-sizing: border-box;
+    box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.3);
+    transition: background-color 0.3s ease;
+}
+
+.footer:hover {
+    background-color: #8bc34a;
+    color: #e8f5e9;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+    .main-wrapper {
+        flex-direction: column;
+        padding: 40px 30px;
+    }
+
+    .left-text,
+    .forgot-password-box {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto 40px auto;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-left">
+           <div class="logo">
+                <img src="logo.png" class="Sustainify-logo">
+                Sustainify
+            </div>
+            <div class="nav-login">LOGIN</div>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="left-text">
+            <div class="fade-in-text">
+                Your products make a difference.<br />
+                Build a greener marketplace with us.
+            </div>
+        </div>
+
+        <form id="forgotPasswordForm" class="forgot-password-box fade-in-scale">
+            <h2>Forgot Password</h2>
+            <p>Enter your email address and we'll send you instructions to reset your password.</p>
+
+            <div class="success-message" id="successMessage">
+                If an account with this email exists, you will receive password reset instructions shortly.
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+
+            <input type="email" name="email" placeholder="Enter your email address" required />
+
+            <button type="submit" class="reset-btn" id="resetButton">Reset Password</button>
+
+            <div class="back-to-login">
+                Remember your password? <a href="login.html">Back to Log In</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="footer">
+        © 2025 Sustainify. All Rights Reserved
+    </div>
+
+    <script>
+        // Email validation function
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Handle form submission
+        document.getElementById('forgotPasswordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const resetButton = document.getElementById('resetButton');
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            const emailInput = document.querySelector('input[name="email"]');
+
+            // Clear previous messages
+            errorMessage.style.display = 'none';
+            errorMessage.textContent = '';
+            successMessage.style.display = 'none';
+
+            // Validate email
+            const email = emailInput.value.trim();
+            if (email === '') {
+                errorMessage.textContent = 'Please enter your email address';
+                errorMessage.style.display = 'block';
+                return;
+            } else if (!validateEmail(email)) {
+                errorMessage.textContent = 'Please enter a valid email address';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            // Show loading state
+            const originalText = resetButton.innerHTML;
+            resetButton.innerHTML = '<span class="spinner"></span>Sending...';
+            resetButton.disabled = true;
+
+            // Create FormData object to send form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+
+            // Send the data to the PHP script
+            fetch('forgot_password.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    // Show success message
+                    successMessage.style.display = 'block';
+                    
+                    // Clear the form
+                    emailInput.value = '';
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(function() {
+                        successMessage.style.display = 'none';
+                    }, 5000);
+                } else {
+                    // Show error message
+                    errorMessage.textContent = result.message || 'An error occurred. Please try again.';
+                    errorMessage.style.display = 'block';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                errorMessage.textContent = 'An unexpected error occurred. Please try again.';
+                errorMessage.style.display = 'block';
+            })
+            .finally(() => {
+                // Reset button state
+                resetButton.innerHTML = originalText;
+                resetButton.disabled = false;
+            });
+        });
+
+        // Clear error message when user starts typing
+        document.querySelector('input[name="email"]').addEventListener('input', function() {
+            document.getElementById('errorMessage').style.display = 'none';
+        });
+    </script>
+</body>
+</html>

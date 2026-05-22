@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Seller Center — My Inventory</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background: #f0faf0;
+    color: #4a6f12;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+.header {
+    background: #e6e7d4;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+}
+
+.header-left { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+}
+
+.logo-box { 
+    width: 45px; 
+    height: 45px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.logo-box:hover {
+    transform: rotate(10deg);
+}
+
+.logo-img {
+    width: 130%;
+    height: 130%;
+    object-fit: contain;
+    animation: leaf-sway 3s ease-in-out infinite;
+}
+
+@keyframes leaf-sway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(10deg); }
+}
+
+.sustainify { 
+    font-size: 22px; 
+    font-weight: 700; 
+    color: #2e3a2f;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+}
+
+.header-title {
+    position: absolute; 
+    left: 50%; 
+    transform: translateX(-50%);
+    font-size: 22px; 
+    font-weight: 700;
+    color: #2e3a2f;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.header-right { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    font-size: 16px; 
+    color: #2e3a2f;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.header-right:hover {
+    color: #4a6f12;
+}
+
+.shop-circle { 
+    width: 18px; 
+    height: 18px; 
+    background: #4caf50; 
+    border-radius: 50%; 
+    box-shadow: 0 2px 4px rgba(76, 175, 80, 0.4);
+}
+
+/* ===== LAYOUT ===== */
+.layout { 
+    display: flex; 
+    flex: 1;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 260px;
+    background: #f2f3e9;
+    padding: 20px;
+    box-shadow: 3px 0 6px rgba(0, 0, 0, 0.05);
+    overflow-y: auto;
+    animation: slideInLeft 0.5s ease;
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.sidebar h3 { 
+    margin: 20px 0 10px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2a4620;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar h3 svg {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+}
+
+/* Updated sidebar link styles */
+.sidebar a { 
+    display: block; 
+    padding: 8px 12px;
+    margin: 5px 0;
+    font-size: 14px; 
+    color: #2a4620;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.sidebar a:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: #4a6f12;
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: rgba(76, 175, 80, 0.1);
+    padding-left: 16px;
+}
+
+.sidebar a.active {
+    font-weight: 600;
+    color: #2a4620;
+    background: rgba(76, 175, 80, 0.15);
+}
+
+.sidebar a.active:before {
+    transform: scaleY(1);
+}
+
+/* ===== MAIN ===== */
+.main {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-title {
+    background: #e6e7d4;
+    padding: 15px 20px;
+    border: 1px solid rgb(194, 202, 187);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 20px;
+    color: #2e3a2f;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.section-title svg {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    fill: #4a6f12;
+}
+
+.controls {
+    margin-top: 15px;
+    background: #e6e7d4;
+    padding: 15px 20px;
+    border: 1px solid rgb(194, 202, 187);
+    border-radius: 8px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.search {
+    width: 250px;
+    background: #fbf6f8;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 2px solid #7abd15;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-shadow: inset 2px 2px 5px #d6efc7;
+}
+
+.search:focus {
+    outline: none;
+    border-color: #7abd15;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.3);
+}
+
+.sort-container {
+    position: relative;
+}
+
+.dropdown {
+    background: #f6fbf6;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 2px solid #7abd15;
+    font-size: 14px;
+    text-align: center;
+    min-width: 120px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: inset 2px 2px 5px #d6efc7;
+}
+
+.dropdown:hover {
+    background: #e5fad9;
+    border-color: #5ea040;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    margin-top: 5px;
+    display: none;
+    overflow: hidden;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+    background: #e5fad9;
+}
+
+.stats { 
+    margin-top: 15px; 
+    display: flex; 
+    gap: 15px; 
+    flex-wrap: wrap;
+}
+
+.pill {
+    background: #e5fad9;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.pill:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: rgba(76, 175, 80, 0.2);
+    transition: width 0.3s ease;
+}
+
+.pill:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.pill:hover:before {
+    width: 100%;
+}
+
+.pill.active {
+    background: #4a6f12;
+    color: white;
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+    font-weight: 600;
+}
+
+.pill .count {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 5px;
+    font-size: 13px;
+}
+
+.content-area { 
+    margin-top: 20px; 
+    position: relative; 
+    min-height: 400px;
+}
+
+.screen {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    overflow: auto;
+    padding-right: 8px;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* ===== TABLE ===== */
+table {
+    margin-top: 15px;
+    width: 100%;
+    border-collapse: collapse;
+    background: #e6f2e6;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+th {
+    background: #4a6f12;
+    color: white;
+    padding: 15px;
+    font-size: 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 15px;
+    border-top: 1px solid #b5d8b5;
+    background: #f6fbf6;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: background 0.3s ease;
+}
+
+tr:hover td {
+    background: #e2f0d9;
+}
+
+.image-placeholder {
+    width: 80px;
+    height: 80px;
+    background: #b5d8b5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.image-placeholder:hover {
+    transform: scale(1.05);
+}
+
+.restock-controls { 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    margin-top: 8px; 
+}
+
+.restock-controls button { 
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #4caf50;
+    background: white;
+    color: #4a6f12;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.restock-controls button:hover {
+    background: #72a824;
+    color: white;
+    transform: scale(1.1);
+}
+
+.restock-controls span {
+    min-width: 30px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.add-btn {
+    margin-top: 8px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 2px solid #4caf50;
+    background: white;
+    color: #4a6f12;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-btn:hover {
+    background: #72a824;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+
+.low-note { 
+    margin-top: 15px;
+    padding: 12px 15px;
+    background: rgba(255, 193, 7, 0.1);
+    border-left: 4px solid #ffc107;
+    font-weight: 600;
+    color: #856404;
+    border-radius: 4px;
+}
+
+.out-note { 
+    margin-top: 15px;
+    padding: 12px 15px;
+    background: rgba(244, 67, 54, 0.1);
+    border-left: 4px solid #f44336;
+    font-weight: 600;
+    color: #a00;
+    border-radius: 4px;
+}
+
+.ondemand-heading { 
+    margin-top: 15px;
+    padding: 12px 15px;
+    background: rgba(3, 169, 244, 0.1);
+    border-left: 4px solid #03a9f4;
+    font-weight: 600;
+    color: #0277bd;
+    border-radius: 4px;
+}
+
+.edit-pill {
+    background: #4caf50;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: 10px;
+}
+
+.edit-pill:hover {
+    background: #72a824;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+
+.stock-input {
+    width: 60px;
+    padding: 5px;
+    border: 1px solid #7abd15;
+    border-radius: 4px;
+    text-align: center;
+    margin-right: 5px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    text-align: center;
+    padding: 14px 20px;
+    font-size: 14px;
+    color: #243b02;
+    background: #e6e7d4;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s ease;
+}
+
+.footer:hover {
+    background-color: #8bc34a;
+    color: #e8f5e9;
+}
+
+/* Notification styles */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #4caf50;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transform: translateX(150%);
+    transition: transform 0.3s ease;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.error {
+    background: #f44336;
+}
+
+/* Loading spinner */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(76, 175, 80, 0.3);
+    border-radius: 50%;
+    border-top-color: #4caf50;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 400px;
+    max-width: 90%;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.modal-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2e3a2f;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #777;
+}
+
+.modal-body {
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn {
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: #4caf50;
+    color: white;
+}
+
+.btn-secondary {
+    background: #ddd;
+    color: #333;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .search {
+        width: 100%;
+    }
+    
+    .stats {
+        justify-content: center;
+    }
+    
+    table {
+        font-size: 14px;
+    }
+    
+    th, td {
+        padding: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-left">
+        <div class="logo-box">
+            <img src="images/logo.png" alt="Sustainify Logo" class="logo-img">
+        </div>
+        <div class="sustainify">Sustainify</div>
+    </div>
+
+    <div class="header-title">Seller Center</div>
+
+    <div class="header-right">
+        <div class="shop-circle"></div>
+        Shop Name
+    </div>
+</div>
+
+<div class="layout">
+
+    <div class="sidebar">
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4caf50" width="18" height="18">
+                <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+            </svg>
+            Shop
+        </h3>
+        <a href="basic-business.html">Shop Information</a>
+        <a href="security.html">Security</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4caf50" width="18" height="18">
+                <path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+            </svg>
+            Products
+        </h3>
+        <a href="my_inventory.html" class="active">My Inventory</a>
+        <a href="add_new_product.html">Add New Product</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4caf50" width="18" height="18">
+                <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+            </svg>
+            Orders
+        </h3>
+        <a href="my_order.html">My Orders</a>
+        <a href="fulfillment.html">Fulfillment</a>
+        <a href="return_refund_cancel.html">Return / Refund / Cancel</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4caf50" width="18" height="18">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+            Marketing
+        </h3>
+        <a href="vouchers.html">Vouchers</a>
+        <a href="wallet.html">My Income</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4caf50" width="18" height="18">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+            </svg>
+            Data
+        </h3>
+        <a href="eco_tracker.html">My EcoTracker</a>
+
+        <h3>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4caf50" width="18" height="18">
+                <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/>
+            </svg>
+            Customer Service
+        </h3>
+        <a href="review_management.html">Review Management</a>
+        <a href="chat_management.html">Chat Management</a>
+    </div>
+
+    <div class="main">
+
+        <div class="section-title">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4caf50" width="24" height="24">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+            </svg>
+            My Inventory
+        </div>
+
+        <div class="controls">
+            <input type="text" class="search" placeholder="Search products...">
+            <div class="sort-container">
+                <div class="dropdown" id="sortDropdown">Sort ▼</div>
+                <div class="dropdown-menu" id="sortMenu">
+                    <div class="dropdown-item" data-sort="name" data-order="ASC">Name (A-Z)</div>
+                    <div class="dropdown-item" data-sort="name" data-order="DESC">Name (Z-A)</div>
+                    <div class="dropdown-item" data-sort="price" data-order="ASC">Price (Low to High)</div>
+                    <div class="dropdown-item" data-sort="price" data-order="DESC">Price (High to Low)</div>
+                    <div class="dropdown-item" data-sort="stock_quantity" data-order="ASC">Stock (Low to High)</div>
+                    <div class="dropdown-item" data-sort="stock_quantity" data-order="DESC">Stock (High to Low)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="pill active" data-tab="total">Total Products <span class="count">0</span></div>
+            <div class="pill" data-tab="low">Low Stock <span class="count">0</span></div>
+            <div class="pill" data-tab="out">Out of Stock <span class="count">0</span></div>
+            <div class="pill" data-tab="ondemand">On-Demand Stock <span class="count">0</span></div>
+        </div>
+
+        <div class="content-area">
+
+            <!-- TOTAL PRODUCTS -->
+            <section id="screen-total" class="screen active">
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Product Name</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="total-products-tbody">
+                        <!-- Products will be loaded via JavaScript -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- LOW STOCK -->
+            <section id="screen-low" class="screen">
+                <div class="low-note">These items are below stock threshold.</div>
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Product Name</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Threshold</th>
+                            <th>Restock</th>
+                        </tr>
+                    </thead>
+                    <tbody id="low-stock-tbody">
+                        <!-- Products will be loaded via JavaScript -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- OUT OF STOCK -->
+            <section id="screen-out" class="screen">
+                <div class="out-note">These items have 0 stock and are hidden from customers.</div>
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Product Name</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Restock</th>
+                        </tr>
+                    </thead>
+                    <tbody id="out-stock-tbody">
+                        <!-- Products will be loaded via JavaScript -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- ON-DEMAND -->
+            <section id="screen-ondemand" class="screen">
+                <div class="ondemand-heading">On Demand Products</div>
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Product Name</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>ETA</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ondemand-tbody">
+                        <!-- Products will be loaded via JavaScript -->
+                    </tbody>
+                </table>
+            </section>
+
+        </div>
+    </div>
+</div>
+
+<footer class="footer">© 2025 Sustainify. All Rights Reserved</footer>
+
+<!-- Edit Stock Modal -->
+<div class="modal" id="editStockModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">Edit Stock</h3>
+            <button class="close-btn" onclick="closeEditStockModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="productName">Product Name</label>
+                <input type="text" id="productName" readonly>
+            </div>
+            <div class="form-group">
+                <label for="currentStock">Current Stock</label>
+                <input type="number" id="currentStock" readonly>
+            </div>
+            <div class="form-group">
+                <label for="newStock">New Stock</label>
+                <input type="number" id="newStock" min="0">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeEditStockModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveStockChanges()">Save Changes</button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit ETA Modal -->
+<div class="modal" id="editETAModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">Edit ETA</h3>
+            <button class="close-btn" onclick="closeETAModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="etaProductName">Product Name</label>
+                <input type="text" id="etaProductName" readonly>
+            </div>
+            <div class="form-group">
+                <label for="currentETA">Current ETA</label>
+                <input type="text" id="currentETA" readonly>
+            </div>
+            <div class="form-group">
+                <label for="newETA">New ETA</label>
+                <input type="text" id="newETA" placeholder="e.g., 3-5 business days">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeETAModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveETAChanges()">Save Changes</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Global variables
+let currentProductId = null;
+let currentTab = 'total';
+let currentSort = 'name';
+let currentOrder = 'ASC';
+let searchTimeout;
+
+// Load product counts from API
+function loadProductCounts() {
+    fetch('inventory_api.php?action=getCounts')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            document.querySelector('[data-tab="total"] .count').textContent = data.total;
+            document.querySelector('[data-tab="low"] .count').textContent = data.low;
+            document.querySelector('[data-tab="out"] .count').textContent = data.out;
+            document.querySelector('[data-tab="ondemand"] .count').textContent = data.ondemand;
+        })
+        .catch(error => {
+            console.error('Error loading product counts:', error);
+            showNotification('Failed to load product counts', 'error');
+        });
+}
+
+// Load products from API
+function loadProducts(tab, searchTerm = '') {
+    currentTab = tab;
+    
+    // Show loading spinner
+    const activeScreen = document.querySelector('.screen.active');
+    const loadingSpinner = activeScreen.querySelector('.loading');
+    if (loadingSpinner) {
+        loadingSpinner.style.display = 'flex';
+    }
+    
+    // Hide table initially
+    const table = activeScreen.querySelector('table');
+    if (table) {
+        table.style.display = 'none';
+    }
+    
+    let action = '';
+    let tbodyId = '';
+    
+    switch(tab) {
+        case 'total':
+            action = 'getAll';
+            tbodyId = 'total-products-tbody';
+            break;
+        case 'low':
+            action = 'getLowStock';
+            tbodyId = 'low-stock-tbody';
+            break;
+        case 'out':
+            action = 'getOutOfStock';
+            tbodyId = 'out-stock-tbody';
+            break;
+        case 'ondemand':
+            action = 'getOnDemand';
+            tbodyId = 'ondemand-tbody';
+            break;
+    }
+    
+    let url = `inventory_api.php?action=${action}&sort=${currentSort}&order=${currentOrder}`;
+    if (searchTerm) {
+        url = `inventory_api.php?action=search&term=${encodeURIComponent(searchTerm)}&sort=${currentSort}&order=${currentOrder}`;
+    }
+    
+    console.log('Loading products from:', url);
+    
+    fetch(url)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Products loaded:', data);
+            renderProducts(data, tab, tbodyId);
+            
+            // Hide loading spinner and show table
+            if (loadingSpinner) {
+                loadingSpinner.style.display = 'none';
+            }
+            if (table) {
+                table.style.display = 'table';
+            }
+        })
+        .catch(error => {
+            console.error('Error loading products:', error);
+            showNotification('Failed to load products', 'error');
+            
+            // Hide loading spinner
+            if (loadingSpinner) {
+                loadingSpinner.style.display = 'none';
+            }
+        });
+}
+
+// Render products in table
+function renderProducts(data, tab, tbodyId) {
+    let html = '';
+    
+    data.forEach(product => {
+        if (tab === 'total') {
+            html += `
+                <tr>
+                    <td><div class="image-placeholder">${product.name}</div></td>
+                    <td>${product.name}</td>
+                    <td>₱ ${product.price}</td>
+                    <td>${product.stock_quantity}</td>
+                    <td>
+                        <button class="edit-pill" onclick="openEditStockModal(${product.id}, '${product.name}', ${product.stock_quantity})">Edit Stock</button>
+                    </td>
+                </tr>
+            `;
+        } else if (tab === 'low') {
+            html += `
+                <tr>
+                    <td><div class="image-placeholder">${product.name}</div></td>
+                    <td>${product.name}</td>
+                    <td>₱ ${product.price}</td>
+                    <td>${product.stock_quantity}</td>
+                    <td>${product.threshold_quantity}</td>
+                    <td>
+                        <div class="restock-controls">
+                            <button onclick="decrementQuantity(this)">-</button>
+                            <span>1</span>
+                            <button onclick="incrementQuantity(this)">+</button>
+                        </div>
+                        <button class="add-btn" onclick="updateStock(${product.id}, this)">Add</button>
+                    </td>
+                </tr>
+            `;
+        } else if (tab === 'out') {
+            html += `
+                <tr>
+                    <td><div class="image-placeholder">${product.name}</div></td>
+                    <td>${product.name}</td>
+                    <td>₱ ${product.price}</td>
+                    <td>${product.stock_quantity}</td>
+                    <td>
+                        <div class="restock-controls">
+                            <button onclick="decrementQuantity(this)">-</button>
+                            <span>1</span>
+                            <button onclick="incrementQuantity(this)">+</button>
+                        </div>
+                        <button class="add-btn" onclick="updateStock(${product.id}, this)">Add</button>
+                    </td>
+                </tr>
+            `;
+        } else if (tab === 'ondemand') {
+            html += `
+                <tr>
+                    <td><div class="image-placeholder">${product.name}</div></td>
+                    <td>${product.name}</td>
+                    <td>₱ ${product.price}</td>
+                    <td>${product.stock_quantity}</td>
+                    <td>
+                        ${product.handling_time}
+                        <button class="edit-pill" onclick="openETAModal(${product.id}, '${product.name}', '${product.handling_time}')">Edit ETA</button>
+                    </td>
+                </tr>
+            `;
+        }
+    });
+    
+    document.getElementById(tbodyId).innerHTML = html;
+}
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+    // Load product counts
+    loadProductCounts();
+    
+    // Load total products
+    loadProducts('total');
+    
+    // Load other tabs when clicked
+    document.querySelectorAll('.pill').forEach(pill => {
+        pill.addEventListener('click', function() {
+            const tab = this.dataset.tab;
+            
+            // Update active states
+            document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+            this.classList.add('active');
+            
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(`screen-${tab}`).classList.add('active');
+            
+            // Load products for this tab
+            loadProducts(tab);
+        });
+    });
+    
+    // Search functionality with debouncing
+    document.querySelector('.search').addEventListener('input', function() {
+        const searchTerm = this.value;
+        
+        // Clear the previous timeout
+        clearTimeout(searchTimeout);
+        
+        // Set a new timeout
+        searchTimeout = setTimeout(() => {
+            loadProducts(currentTab, searchTerm);
+        }, 300); // 300ms delay
+    });
+    
+    // Sort dropdown functionality
+    const sortDropdown = document.getElementById('sortDropdown');
+    const sortMenu = document.getElementById('sortMenu');
+    
+    sortDropdown.addEventListener('click', function() {
+        sortMenu.classList.toggle('show');
+    });
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!sortDropdown.contains(e.target) && !sortMenu.contains(e.target)) {
+            sortMenu.classList.remove('show');
+        }
+    });
+    
+    // Sort items when a sort option is clicked
+    document.querySelectorAll('.dropdown-item').forEach(item => {
+        item.addEventListener('click', function() {
+            currentSort = this.dataset.sort;
+            currentOrder = this.dataset.order;
+            
+            // Update dropdown text
+            sortDropdown.textContent = this.textContent + ' ▼';
+            
+            // Close dropdown
+            sortMenu.classList.remove('show');
+            
+            // Reload products with new sort
+            const searchTerm = document.querySelector('.search').value;
+            loadProducts(currentTab, searchTerm);
+        });
+    });
+});
+
+// Restock controls functionality
+function incrementQuantity(button) {
+    const span = button.parentElement.querySelector('span');
+    let count = parseInt(span.textContent);
+    count++;
+    span.textContent = count;
+}
+
+function decrementQuantity(button) {
+    const span = button.parentElement.querySelector('span');
+    let count = parseInt(span.textContent);
+    if (count > 1) {
+        count--;
+        span.textContent = count;
+    }
+}
+
+// Update stock (add to existing stock)
+function updateStock(productId, button) {
+    const row = button.closest('tr');
+    const stockCell = row.querySelector('td:nth-child(4)');
+    const restockControls = button.previousElementSibling;
+    const quantity = parseInt(restockControls.querySelector('span').textContent);
+    
+    // Disable button to prevent multiple clicks
+    button.disabled = true;
+    button.textContent = 'Updating...';
+    
+    // Send update request to server
+    const formData = new FormData();
+    formData.append('action', 'updateStock');
+    formData.append('productId', productId);
+    formData.append('quantity', quantity);
+    
+    console.log('Updating stock:', productId, quantity);
+    
+    fetch('inventory_api.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('Stock update response:', data);
+        
+        if (data.success) {
+            // Update stock in UI
+            stockCell.textContent = data.newStock;
+            
+            // Reset restock controls
+            restockControls.querySelector('span').textContent = '1';
+            
+            // Show success message
+            showNotification('Stock updated successfully!');
+            
+            // Refresh data after a short delay
+            setTimeout(() => {
+                const activeTab = document.querySelector('.pill.active').dataset.tab;
+                loadProducts(activeTab);
+                loadProductCounts();
+            }, 1000);
+        } else {
+            showNotification('Failed to update stock: ' + (data.message || 'Unknown error'), 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Error updating stock:', error);
+        showNotification('An error occurred while updating stock', 'error');
+    })
+    .finally(() => {
+        // Re-enable button
+        button.disabled = false;
+        button.textContent = 'Add';
+    });
+}
+
+// Modal functions for editing stock
+function openEditStockModal(productId, productName, currentStock) {
+    currentProductId = productId;
+    document.getElementById('productName').value = productName;
+    document.getElementById('currentStock').value = currentStock;
+    document.getElementById('newStock').value = currentStock;
+    document.getElementById('editStockModal').classList.add('show');
+}
+
+function closeEditStockModal() {
+    document.getElementById('editStockModal').classList.remove('show');
+    currentProductId = null;
+}
+
+function saveStockChanges() {
+    const newStock = document.getElementById('newStock').value;
+    
+    if (newStock === '' || parseInt(newStock) < 0) {
+        showNotification('Please enter a valid stock quantity', 'error');
+        return;
+    }
+    
+    // Disable save button to prevent multiple clicks
+    const saveButton = document.querySelector('#editStockModal .btn-primary');
+    saveButton.disabled = true;
+    saveButton.textContent = 'Saving...';
+    
+    // Send update request to server
+    const formData = new FormData();
+    formData.append('action', 'setStock');
+    formData.append('productId', currentProductId);
+    formData.append('quantity', newStock);
+    
+    console.log('Setting stock:', currentProductId, newStock);
+    
+    fetch('inventory_api.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('Stock set response:', data);
+        
+        if (data.success) {
+            // Show success message
+            showNotification('Stock updated successfully!');
+            
+            // Close modal
+            closeEditStockModal();
+            
+            // Refresh data after a short delay
+            setTimeout(() => {
+                const activeTab = document.querySelector('.pill.active').dataset.tab;
+                loadProducts(activeTab);
+                loadProductCounts();
+            }, 500);
+        } else {
+            showNotification('Failed to update stock: ' + (data.message || 'Unknown error'), 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Error updating stock:', error);
+        showNotification('An error occurred while updating stock', 'error');
+    })
+    .finally(() => {
+        // Re-enable save button
+        saveButton.disabled = false;
+        saveButton.textContent = 'Save Changes';
+    });
+}
+
+// Modal functions for editing ETA
+function openETAModal(productId, productName, currentETA) {
+    currentProductId = productId;
+    document.getElementById('etaProductName').value = productName;
+    document.getElementById('currentETA').value = currentETA;
+    document.getElementById('newETA').value = currentETA;
+    document.getElementById('editETAModal').classList.add('show');
+}
+
+function closeETAModal() {
+    document.getElementById('editETAModal').classList.remove('show');
+    currentProductId = null;
+}
+
+function saveETAChanges() {
+    const newETA = document.getElementById('newETA').value;
+    
+    if (newETA.trim() === '') {
+        showNotification('Please enter a valid ETA', 'error');
+        return;
+    }
+    
+    // Disable save button to prevent multiple clicks
+    const saveButton = document.querySelector('#editETAModal .btn-primary');
+    saveButton.disabled = true;
+    saveButton.textContent = 'Saving...';
+    
+    // Send update request to server
+    const formData = new FormData();
+    formData.append('action', 'updateHandlingTime');
+    formData.append('productId', currentProductId);
+    formData.append('handlingTime', newETA);
+    
+    console.log('Updating ETA:', currentProductId, newETA);
+    
+    fetch('inventory_api.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('ETA update response:', data);
+        
+        if (data.success) {
+            // Show success message
+            showNotification('ETA updated successfully!');
+            
+            // Close modal
+            closeETAModal();
+            
+            // Refresh data after a short delay
+            setTimeout(() => {
+                const activeTab = document.querySelector('.pill.active').dataset.tab;
+                loadProducts(activeTab);
+            }, 500);
+        } else {
+            showNotification('Failed to update ETA: ' + (data.message || 'Unknown error'), 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Error updating ETA:', error);
+        showNotification('An error occurred while updating ETA', 'error');
+    })
+    .finally(() => {
+        // Re-enable save button
+        saveButton.disabled = false;
+        saveButton.textContent = 'Save Changes';
+    });
+}
+
+// Notification function
+function showNotification(message, type = 'success') {
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.textContent = message;
+    
+    if (type === 'error') {
+        notification.classList.add('error');
+    }
+    
+    document.body.appendChild(notification);
+    
+    // Animate in
+    setTimeout(() => {
+        notification.classList.add('show');
+    }, 10);
+    
+    // Remove after 3 seconds
+    setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => {
+            document.body.removeChild(notification);
+        }, 300);
+    }, 3000);
+}
+
+// Add hover effect to sidebar items
+document.querySelectorAll('.sidebar a').forEach(item => {
+    item.addEventListener('click', function(e) {
+        // Don't prevent default for actual navigation
+        // Just handle the active state
+        
+        // Remove active class from all links
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            link.classList.remove('active');
+        });
+        
+        // Add active class to clicked link
+        this.classList.add('active');
+    });
+});
+</script>
+
+</body>
+</html>

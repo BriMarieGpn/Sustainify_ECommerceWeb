@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sustainify - Security</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=stylesheet" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    /* GLOBAL COLOR + FONT */
+    * {
+        color: #2e3a2f !important;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Roboto', Arial, sans-serif;
+    }
+
+    body {
+        background: #f0faf0;
+        overflow-x: hidden;
+    }
+
+    /* Animation keyframes */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    @keyframes slideDown {
+        from { 
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes slideUp {
+        from { 
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes slideInLeft {
+        from { 
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes slideInRight {
+        from { 
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    header {
+        background: #a5d6a7;
+        padding: 10px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        border-bottom: 1px solid #8bc34a;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        animation: slideDown 0.5s ease;
+    }
+
+    .header-row1 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header-row1 .start-follow {
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+    
+    .header-row1 .start-follow:hover {
+        color: #145214 !important;
+    }
+
+    .header-row1 .username-dawg {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        padding: 5px 10px;
+        border-radius: 20px;
+        transition: background-color 0.3s ease;
+    }
+    
+    .header-row1 .username-dawg:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .header-row2 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .logo-box {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #4caf50;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 4px 6px rgba(76, 175, 80, 0.4);
+    }
+    
+    .logo-box:hover {
+        transform: scale(1.1) rotate(10deg);
+        box-shadow: 0 6px 10px rgba(76, 175, 80, 0.7);
+    }
+
+    .logo-box img {
+        width: 80%;
+        height: 80%;
+        object-fit: contain;
+    }
+
+    .header-title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-left: 10px;
+        font-family: 'Montserrat', sans-serif;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+    
+    .header-title:hover {
+        color: #145214 !important;
+    }
+
+    .searchbar {
+        flex: 1;
+        display: flex;
+        margin-left: 20px;
+        margin-right: 20px;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+    }
+    
+    .searchbar:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .searchbar input {
+        flex: 1;
+        padding: 12px 15px;
+        border: none;
+        background: white;
+        font-size: 14px;
+        outline: none;
+    }
+
+    .searchbar button {
+        padding: 12px 20px;
+        border: none;
+        background: #4caf50;
+        cursor: pointer;
+        color: white;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+    
+    .searchbar button:hover {
+        background: #388e3c;
+    }
+
+    /* Cart icon styling */
+    .cart-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    .cart-container:hover {
+        transform: scale(1.1);
+    }
+    
+    .cart-icon {
+        font-size: 24px;
+        background: #4caf50;
+        color: white !important;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 6px rgba(76, 175, 80, 0.4);
+        transition: box-shadow 0.3s ease;
+    }
+    
+    .cart-container:hover .cart-icon {
+        box-shadow: 0 6px 10px rgba(76, 175, 80, 0.7);
+    }
+
+    /* ========== MAIN LAYOUT ========== */
+    .main-content {
+        display: flex;
+        padding: 20px;
+        gap: 20px;
+        animation: fadeIn 0.7s ease;
+    }
+
+    /* SIDEBAR */
+    aside {
+        width: 250px;
+        background: white;
+        border: 1px solid #e6f2e6;
+        border-radius: 15px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        animation: slideInLeft 0.7s ease;
+    }
+
+    .profile-header {
+        text-align: center;
+        border-bottom: 1px solid #e6f2e6;
+        padding-bottom: 15px;
+        position: relative;
+    }
+
+    .profile-pic {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background-position: center;
+        background-size: cover;
+        background-color: #e6f2e6;
+        margin: 0 auto 15px;
+        border: 3px solid #4caf50;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .profile-pic:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+    }
+    
+    .profile-pic::after {
+        content: '📷';
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        background: #4caf50;
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .profile-pic:hover::after {
+        opacity: 1;
+    }
+
+    .profile-header p:last-child {
+        font-size: 14px;
+        color: #4caf50;
+        cursor: pointer;
+        font-weight: 500;
+        transition: color 0.3s ease;
+        padding: 8px 15px;
+        border-radius: 20px;
+        background: #e8f5e9;
+        display: inline-block;
+    }
+    
+    .profile-header p:last-child:hover {
+        background: #c8e6c9;
+        color: #388e3c !important;
+    }
+
+    .sidebar-menu {
+        flex: 1;
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar-menu > div {
+        margin-bottom: 10px;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+    
+    .sidebar-menu > div:hover {
+        transform: translateX(5px);
+    }
+
+    .sidebar-menu p {
+        padding: 12px 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        font-weight: 500;
+    }
+    
+    .sidebar-menu p::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 3px;
+        background: #4caf50;
+        transform: scaleY(0);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar-menu p:hover {
+        background: #e8f5e9;
+        color: #388e3c !important;
+        padding-left: 20px;
+    }
+    
+    .sidebar-menu p:hover::before {
+        transform: scaleY(1);
+    }
+
+    .sidebar-menu p.bold {
+        font-weight: 600;
+        color: #2e3a2f;
+    }
+
+    .sidebar-menu p.active-update {
+        background: #e8f5e9;
+        color: #388e3c !important;
+        font-weight: 600;
+        padding-left: 20px;
+    }
+    
+    .sidebar-menu p.active-update::before {
+        transform: scaleY(1);
+    }
+
+    .dropdown .submenu {
+        display: none;
+        padding-left: 20px;
+        background: #f1f8e9;
+        border-radius: 0 0 10px 10px;
+        animation: slideDown 0.3s ease;
+    }
+
+    .dropdown:hover .submenu {
+        display: block;
+    }
+
+    .submenu p {
+        padding: 10px 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        font-size: 14px;
+    }
+    
+    .submenu p::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 3px;
+        background: #4caf50;
+        transform: scaleY(0);
+        transition: transform 0.3s ease;
+    }
+
+    .submenu p:hover {
+        background: #e8f5e9;
+        color: #388e3c !important;
+        padding-left: 25px;
+    }
+    
+    .submenu p:hover::before {
+        transform: scaleY(1);
+    }
+    
+    .submenu p.active-update {
+        background: #e8f5e9;
+        color: #388e3c !important;
+        font-weight: 600;
+        padding-left: 25px;
+    }
+    
+    .submenu p.active-update::before {
+        transform: scaleY(1);
+    }
+
+    /* ========== MAIN CONTENT PANEL ========== */
+    main {
+        flex: 1;
+        background: white;
+        border: 1px solid #e6f2e6;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        animation: slideInRight 0.7s ease;
+    }
+
+    /* Page Title */
+    main h2 {
+        font-size: 24px;
+        margin-bottom: 25px;
+        font-family: 'Montserrat', sans-serif;
+        position: relative;
+        padding-bottom: 10px;
+    }
+    
+    main h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: #4caf50;
+        border-radius: 3px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.5s ease;
+    }
+    
+    main:hover h2::after {
+        transform: scaleX(1);
+    }
+
+    /* Section Box */
+    .section-box {
+        background: #f9f9f9;
+        padding: 25px;
+        border-radius: 15px;
+        border: 1px solid #e6f2e6;
+        margin-bottom: 25px;
+        position: relative;
+        overflow: hidden;
+        animation: slideUp 0.5s ease;
+    }
+    
+    .section-box::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, #4caf50, #388e3c);
+    }
+
+    .section-box h3 {
+        font-size: 18px;
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        color: #2e3a2f;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+    
+    .section-box h3::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: #4caf50;
+        border-radius: 50%;
+    }
+
+    hr {
+        border: none;
+        border-top: 1px solid #e6f2e6;
+        margin: 15px 0;
+    }
+
+    /* Form Styles */
+    .form-group {
+        margin-bottom: 20px;
+        position: relative;
+    }
+    
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        color: #2e3a2f;
+    }
+    
+    .password-input-wrapper {
+        position: relative;
+        width: 100%;
+    }
+    
+    .password-input-wrapper input {
+        width: 100%;
+        padding: 12px 45px 12px 15px;
+        border: 2px solid #e6f2e6;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 15px;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        background: white;
+    }
+    
+    .password-input-wrapper input:focus {
+        border-color: #4caf50;
+        box-shadow: 0 0 8px rgba(76, 175, 80, 0.3);
+        outline: none;
+    }
+    
+    .toggle-password {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #4caf50;
+        cursor: pointer;
+        font-size: 16px;
+        transition: color 0.3s ease;
+    }
+    
+    .toggle-password:hover {
+        color: #388e3c;
+    }
+    
+    .password-strength {
+        margin-top: 8px;
+        height: 5px;
+        border-radius: 3px;
+        background-color: #e6f2e6;
+        overflow: hidden;
+    }
+    
+    .password-strength-bar {
+        height: 100%;
+        width: 0;
+        transition: width 0.3s ease, background-color 0.3s ease;
+    }
+    
+    .password-strength-text {
+        font-size: 12px;
+        margin-top: 5px;
+        color: #666;
+    }
+    
+    .password-requirements {
+        margin-top: 10px;
+        padding: 10px;
+        background: #f1f8e9;
+        border-radius: 8px;
+        font-size: 13px;
+    }
+    
+    .password-requirements ul {
+        padding-left: 20px;
+        margin: 5px 0;
+    }
+    
+    .password-requirements li {
+        margin-bottom: 5px;
+        color: #666;
+    }
+    
+    .password-requirements li.valid {
+        color: #4caf50;
+    }
+    
+    .password-requirements li::before {
+        content: '✓';
+        margin-right: 5px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .password-requirements li.valid::before {
+        opacity: 1;
+    }
+    
+    .save-btn {
+        background: #4caf50;
+        color: white !important;
+        padding: 12px 25px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 30px;
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .save-btn:hover {
+        background: #388e3c;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    .save-btn:active {
+        transform: translateY(1px);
+    }
+    
+    .save-btn:disabled {
+        background: #cccccc;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+
+    /* Notification styles */
+    .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 1000;
+        font-weight: 500;
+        animation: slideInRight 0.3s ease;
+    }
+    
+    .notification.success {
+        background-color: #e8f5e9;
+        color: #2e7d32;
+    }
+    
+    .notification.error {
+        background-color: #ffebee;
+        color: #c62828;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+        background: #a5d6a7;
+        padding: 40px 40px 20px 40px;
+        margin-top: 40px;
+        border-top: none;
+        color: #2e3a2f;
+        font-size: 14px;
+        font-weight: 400;
+        font-family: 'Roboto', Arial, sans-serif;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 10px;
+        align-items: flex-start;
+        box-shadow: 0 -3px 6px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.3s ease;
+    }
+    
+    footer:hover {
+        background-color: #8bc34a;
+    }
+
+    footer > div.footer-section {
+        width: 23%;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    footer > div.footer-section.follow-us {
+        margin-left: auto;
+    }
+
+    footer h3 {
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    footer ul {
+        list-style-type: none;
+        padding-left: 0;
+        margin: 0;
+    }
+
+    footer ul li {
+        margin: 5px 0;
+        font-weight: 400;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    footer ul li:hover {
+        transform: translateX(5px);
+        color: #145214 !important;
+    }
+
+    .payment-logos {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        grid-template-rows: repeat(3, auto);
+        gap: 8px 40px;
+        justify-content: start;
+        align-items: center;
+    }
+
+    .payment-logos img {
+        height: 115px;
+        width: auto;
+        object-fit: contain;
+        cursor: pointer;
+        filter: none;
+        transition: transform 0.3s ease;
+    }
+    
+    .payment-logos img:hover {
+        transform: scale(1.1);
+    }
+
+    .footer-separator {
+        border-top: 1px solid #2e3a2f;
+        margin: 15px 0 10px 0;
+        width: 100%;
+        opacity: 0.6;
+    }
+
+    footer p.copyright {
+        text-align: left;
+        font-size: 13px;
+        margin: 0;
+        color: #2e3a2f;
+        opacity: 0.8;
+        font-weight: 400;
+        width: 100%;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .main-content {
+            flex-direction: column;
+        }
+        
+        aside {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-menu {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .sidebar-menu > div {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .dropdown .submenu {
+            position: absolute;
+            z-index: 10;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            min-width: 200px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-row1">
+        <div class="start-follow">Start Selling | Follow us on</div>
+        <div class="username-dawg">
+            <div role="img" onclick="window.location.href='profile.html?tab=Profile'">👤</div>
+            <p id="headerUsername">Buyer</p>
+        </div>
+    </div>
+
+    <div class="header-row2">
+        <div style="display:flex;align-items:center;">
+            <div class="logo-box" onclick="window.location.href='customer/Homepage.html'">
+                <img src="logoW.png" alt="Sustainify Logo">
+            </div>
+            <div class="header-title" onclick="window.location.href='customer/Homepage.html'">Sustainify</div>
+        </div>
+        <div class="searchbar">
+            <input type="text" id="searchBox" placeholder="Search...">
+            <button onclick="search()">Search</button>
+        </div>
+
+        <div class="cart-container" onclick="window.location.href='cart.html'">
+            <div class="cart-icon">🛒</div>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+    <aside>
+        <div class="profile-header">
+            <div id="sidebarProfilePic" class="profile-pic" style="background-image:url('uploads/profile/default.png');"></div>
+            <p id="sidebarUsername">Buyer</p>
+            <p id="editProfileBtn" onclick="window.location.href='profile.html?tab=Profile'">Edit Profile</p>
+        </div>
+        <div class="sidebar-menu">
+            <div class="dropdown">
+                <p data-side="updates" onclick="window.location.href='profile.html?tab=Profile'">My Account</p>
+                <div class="submenu">
+                    <p onclick="window.location.href='profile.html?tab=Profile'">Profile</p>
+                    <p onclick="window.location.href='bankandcards.html?tab=Banks & Cards'">Bank & Cards</p>
+                    <p onclick="window.location.href='Addresses.html?tab=Addresses'">Addresses</p>
+                    <p data-side="updates" class="active-update" onclick="window.location.href='security.html?tab=Security'">Security</p>
+                </div>
+            </div>
+            <div class="dropdown">
+                <p onclick="window.location.href='mypurchases.html?tab=pay'">My Purchases</p>
+                <div class="submenu">
+                    <p onclick="window.location.href='mypurchases.html?tab=pay'">To Pay</p>
+                    <p onclick="window.location.href='mypurchases.html?tab=ship'">To Ship</p>
+                    <p onclick="window.location.href='mypurchases.html?tab=receive'">To Receive</p>
+                    <p onclick="window.location.href='mypurchases.html?tab=completed'">Completed</p>
+                    <p onclick="window.location.href='mypurchases.html?tab=cancelled'">Cancelled</p>
+                    <p onclick="window.location.href='mypurchases.html?tab=return'">Return/Refund</p>
+                </div>
+            </div>
+            <div class="dropdown">
+                <p onclick="window.location.href='sustainify updates.html?tab=return'">Notifications</p>
+                <div class="submenu">
+                    <p onclick="window.location.href='ecowallet.html'" style="cursor:pointer;">Eco Wallet</p>
+                    <p onclick="window.location.href='sustainify updates.html?tab=return'">Sustainify Updates</p>
+                </div>
+                <p onclick="window.location.href='eco voucher.html'" style="cursor:pointer;">My Eco Vouchers</p>
+                <p onclick="window.location.href='Eco Purchases.html?tab=return'">My Eco Purchases</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN PANEL -->
+    <main>
+        <h2>My Security</h2>
+
+        <div class="section-box">
+            <h3>Change Password</h3>
+            <hr>
+
+            <form id="changePasswordForm">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="currentPassword" name="currentPassword" required>
+                        <button type="button" class="toggle-password" data-target="currentPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="newPassword" name="newPassword" required>
+                        <button type="button" class="toggle-password" data-target="newPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-strength">
+                        <div class="password-strength-bar"></div>
+                    </div>
+                    <div class="password-strength-text">Password strength: <span id="strengthText">None</span></div>
+                    <div class="password-requirements">
+                        <p>Your password must contain:</p>
+                        <ul>
+                            <li id="length">At least 6 characters</li>
+                            <li id="uppercase">At least one uppercase letter</li>
+                            <li id="lowercase">At least one lowercase letter</li>
+                            <li id="number">At least one number</li>
+                            <li id="special">At least one special character</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                        <button type="button" class="toggle-password" data-target="confirmPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="save-btn" id="saveBtn">
+                    <i class="fas fa-lock"></i> Update Password
+                </button>
+            </form>
+        </div>
+    </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-section">
+        <h3>Customer Service</h3>
+        <ul>
+            <li>Addresses</li>
+            <li>Payment Methods</li>
+            <li>Sustainify Coins</li>
+            <li>Return & Refund</li>
+        </ul>
+    </div>
+
+    <div class="footer-section">
+        <h3>About Sustainify</h3>
+        <ul>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="policies.html">Policies</a></li>
+            <li>Flash Deals</li>
+            <li><a href="contactus.html">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <div>
+        <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PAYMENT</strong>
+        <div class="payment-logos" aria-label="Payment methods">
+            <a href="#" aria-label="GCash"><img src="logo2.webp" alt="GCash" style="width: 200px; height: 100px;"/></a>
+        </div>
+    </div>
+
+    <div class="footer-section follow-us">
+        <h3>Follow Us</h3>
+        <ul>
+            <li>Facebook</li>
+            <li>Instagram</li>
+        </ul>
+    </div>
+
+    <div class="footer-separator"></div>
+
+    <p class="copyright">© 2025 Sustainify. All Rights Reserved</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('changePasswordForm');
+    const newPasswordInput = document.getElementById('newPassword');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const strengthBar = document.querySelector('.password-strength-bar');
+    const strengthText = document.getElementById('strengthText');
+    const saveBtn = document.getElementById('saveBtn');
+    
+    const headerUsername = document.getElementById('headerUsername');
+    const sidebarUsername = document.getElementById('sidebarUsername');
+    const sidebarProfilePic = document.getElementById('sidebarProfilePic');
+    
+    // Load user profile data
+    fetch('get_profile.php', {credentials:'include'})
+        .then(res => res.json())
+        .then(data => {
+            if(!data.username) return;
+
+            headerUsername.textContent = data.username || 'Buyer';
+            sidebarUsername.textContent = data.username || 'Buyer';
+
+            const picUrl = data.profile_pic || 'uploads/profile/default.png';
+            sidebarProfilePic.style.backgroundImage = `url('${picUrl}')`;
+        })
+        .catch(e => console.error('Failed loading profile', e));
+    
+    // Password visibility toggle
+    document.querySelectorAll('.toggle-password').forEach(button => {
+        button.addEventListener('click', () => {
+            const targetId = button.getAttribute('data-target');
+            const input = document.getElementById(targetId);
+            const icon = button.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+    });
+    
+    // Password strength checker
+    newPasswordInput.addEventListener('input', () => {
+        const password = newPasswordInput.value;
+        let strength = 0;
+        
+        // Check password requirements
+        const requirements = {
+            length: password.length >= 6,
+            uppercase: /[A-Z]/.test(password),
+            lowercase: /[a-z]/.test(password),
+            number: /[0-9]/.test(password),
+            special: /[^A-Za-z0-9]/.test(password)
+        };
+        
+        // Update requirement indicators
+        Object.keys(requirements).forEach(req => {
+            const element = document.getElementById(req);
+            if (requirements[req]) {
+                element.classList.add('valid');
+            } else {
+                element.classList.remove('valid');
+            }
+        });
+        
+        // Calculate strength
+        Object.values(requirements).forEach(met => {
+            if (met) strength++;
+        });
+        
+        // Update strength bar
+        const strengthPercentage = (strength / 5) * 100;
+        strengthBar.style.width = `${strengthPercentage}%`;
+        
+        // Update strength text and color
+        if (strength === 0) {
+            strengthText.textContent = 'None';
+            strengthBar.style.backgroundColor = '#e6f2e6';
+        } else if (strength <= 2) {
+            strengthText.textContent = 'Weak';
+            strengthBar.style.backgroundColor = '#ffcdd2';
+        } else if (strength <= 3) {
+            strengthText.textContent = 'Fair';
+            strengthBar.style.backgroundColor = '#fff8e1';
+        } else if (strength <= 4) {
+            strengthText.textContent = 'Good';
+            strengthBar.style.backgroundColor = '#e1f5fe';
+        } else {
+            strengthText.textContent = 'Strong';
+            strengthBar.style.backgroundColor = '#e8f5e9';
+        }
+        
+        // Check if passwords match
+        checkPasswordMatch();
+    });
+    
+    // Check if passwords match
+    confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+    
+    function checkPasswordMatch() {
+        const newPassword = newPasswordInput.value;
+        const confirmPassword = confirmPasswordInput.value;
+        
+        if (confirmPassword && newPassword !== confirmPassword) {
+            confirmPasswordInput.style.borderColor = '#f44336';
+            saveBtn.disabled = true;
+        } else {
+            confirmPasswordInput.style.borderColor = '';
+            saveBtn.disabled = false;
+        }
+    }
+    
+    // Handle form submission
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        
+        const currentPassword = form.currentPassword.value.trim();
+        const newPassword = form.newPassword.value.trim();
+        const confirmPassword = form.confirmPassword.value.trim();
+
+        if (newPassword !== confirmPassword) {
+            showNotification('New password and confirmation do not match.', 'error');
+            return;
+        }
+
+        if(newPassword.length < 6) {
+            showNotification('New password must be at least 6 characters long.', 'error');
+            return;
+        }
+        
+        // Disable button to prevent multiple submissions
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating...';
+
+        fetch('change_password.php', {
+            method: 'POST',
+            credentials: 'include',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: new URLSearchParams({currentPassword, newPassword})
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.success){
+                showNotification('Password updated successfully.', 'success');
+                form.reset();
+                strengthBar.style.width = '0';
+                strengthText.textContent = 'None';
+                
+                // Reset requirement indicators
+                document.querySelectorAll('.password-requirements li').forEach(li => {
+                    li.classList.remove('valid');
+                });
+            } else {
+                showNotification('Error: ' + (data.message || 'Unknown error'), 'error');
+            }
+        })
+        .catch(() => {
+            showNotification('Network or server error.', 'error');
+        })
+        .finally(() => {
+            // Re-enable button and restore original text
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = '<i class="fas fa-lock"></i> Update Password';
+        });
+    });
+});
+
+function showNotification(message, type) {
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOutRight 0.3s ease';
+        setTimeout(() => {
+            document.body.removeChild(notification);
+        }, 300);
+    }, 3000);
+}
+
+function search(){
+    let q = document.getElementById("searchBox").value.toLowerCase();
+    if(q.includes("update")) {
+        showNotification('You are already on Sustainify Updates.', 'success');
+    }
+}
+
+document.querySelectorAll(".submenu p").forEach(p => {
+    p.addEventListener("click", () => {
+        document.querySelectorAll(".submenu p").forEach(x => x.classList.remove("active-update"));
+        p.classList.add("active-update");
+    });
+});
+
+// Add slide out animation
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideOutRight {
+        from { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+        to { 
+            opacity: 0;
+            transform: translateX(30px);
+        }
+    }
+`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>

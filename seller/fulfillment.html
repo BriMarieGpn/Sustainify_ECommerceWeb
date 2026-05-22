@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sustainify - Fulfillment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== GLOBAL ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: #f0faf0;
+      color: #2e3a2f;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== HEADER ===== */
+    .top-header {
+      height: 76px;
+      background: #e6e7d4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 100;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 45px;
+      height: 45px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .logo-box:hover {
+      transform: rotate(10deg);
+    }
+
+    .logo-img {
+    width: 130%;
+    height: 130%;
+    object-fit: contain;
+    animation: leaf-sway 3s ease-in-out infinite;
+    }
+
+    @keyframes leaf-sway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2e3a2f;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .header-title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 22px;
+      font-weight: 700;
+      color: #2e3a2f;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .shop-name {
+      font-size: 16px;
+      color: #2e3a2f;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .shop-name:hover {
+      color: #145214;
+    }
+
+    .shop-dot {
+      width: 18px;
+      height: 18px;
+      background: #84A633;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+    }
+
+    /* ===== PAGE LAYOUT ===== */
+    .page {
+      display: flex;
+      align-items: flex-start;
+      flex: 1;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      width: 260px;
+      background: #f2f3e9;
+      padding: 28px 22px;
+      min-height: calc(100vh - 76px);
+      border-right: 1px solid #e4f1c6;
+      box-sizing: border-box;
+      box-shadow: 3px 0 6px rgba(0, 0, 0, 0.05);
+      overflow-y: auto;
+      animation: slideInLeft 0.5s ease;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        transform: translateX(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .sidebar h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 20px 0 10px;
+      color: #2e3a2f;
+      display: flex;
+      align-items: center;
+    }
+
+    .sidebar h3 svg {
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+      fill: #4A6F12;
+    }
+
+    /* Updated CSS for sidebar links */
+    .sidebar a {
+      display: block;
+      margin: 8px 0;
+      color: #2e3a2f;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .sidebar a:before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 3px;
+      background: #4A6F12;
+      transform: scaleY(0);
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background: rgba(76, 175, 80, 0.1);
+      padding-left: 16px;
+    }
+
+    .sidebar a.active {
+      font-weight: 600;
+      color: #2e3a2f;
+      background: rgba(76, 175, 80, 0.15);
+    }
+
+    .sidebar a.active:before {
+      transform: scaleY(1);
+    }
+
+    .sidebar a.small {
+      font-size: 15px;
+      color: #2e3a2f;
+      margin-top: 4px;
+    }
+
+    /* ===== MAIN CENTER COLUMN ===== */
+    .center-col {
+      flex: 1;
+      padding: 30px;
+      box-sizing: border-box;
+      animation: fadeIn 0.7s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .frame-wrapper {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .content-frame {
+      margin: 0 auto;
+      width: 100%;
+      max-width: 880px;
+      box-sizing: border-box;
+    }
+
+    /* Section header label */
+    .panel-label {
+      background: #e6e7d4;
+      padding: 16px 20px;
+      font-size: 20px;
+      font-weight: 700;
+      border: 1px solid #84A633;
+      border-bottom: none;
+      color: #123606;
+      border-radius: 8px 8px 0 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .panel-label svg {
+      width: 24px;
+      height: 24px;
+      margin-right: 10px;
+      fill: #84A633;
+    }
+
+    /* ===== PANEL ===== */
+    .panel {
+      background: #e6e7d4;
+      padding: 0;
+      border: 1px solid #84A633;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+    }
+
+    /* ===== TABS ===== */
+    .tabs {
+      display: flex;
+      background: #dfe0bd;
+      border-bottom: 1px solid #84A633;
+    }
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 16px 0;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      color: #4A6F12;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .tab:hover {
+      color: #123606;
+    }
+
+    .tab.active::after {
+      content: "";
+      position: absolute;
+      height: 4px;
+      left: 20%;
+      right: 20%;
+      bottom: 0;
+      background: #4A6F12;
+      border-radius: 4px;
+    }
+
+    .tab-contents {
+      background: #e6e7d4;
+      padding: 20px;
+      min-height: 500px;
+    }
+
+    /* ===== TABLE ===== */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+
+    thead {
+      background: #4A6F12;
+      color: white;
+    }
+
+    th {
+      padding: 12px 15px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 12px 15px;
+      border-top: 1px solid #84A633;
+      background: white;
+      transition: background 0.3s ease;
+    }
+
+    tr:hover td {
+      background: #f2f3e9;
+    }
+
+    th:nth-child(1), td:nth-child(1) { text-align: left; width: 15%; }
+    th:nth-child(2), td:nth-child(2) { text-align: left; width: 20%; }
+    th:nth-child(3), td:nth-child(3) { text-align: center; width: 10%; }
+    th:nth-child(4), td:nth-child(4) { text-align: left; width: 15%; }
+    th:nth-child(5), td:nth-child(5) { text-align: left; width: 15%; }
+    th:nth-child(6), td:nth-child(6) { text-align: left; width: 25%; }
+
+    .status {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 13px;
+      display: inline-block;
+    }
+
+    .status.pending {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+
+    .status.packed {
+      background-color: #cce5ff;
+      color: #004085;
+    }
+
+    .status.transit {
+      background-color: #d1ecf1;
+      color: #0c5460;
+    }
+
+    .status.completed {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      display: inline-block;
+    }
+
+    .action-btn.primary {
+      background: #70a61f;
+      color: white;
+    }
+
+    .action-btn.primary:hover {
+      background: #70a61f;
+      transform: translateY(-1px);
+    }
+
+    .action-btn.secondary {
+      background: #e9ecef;
+      color: #495057;
+    }
+
+    .action-btn.secondary:hover {
+      background: #dae0e5;
+      transform: translateY(-1px);
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: #e6e7d4;
+      padding: 14px 80px;
+      font-size: 14px;
+      color: #243b02;
+      border-top: 0px solid #84A633;
+      text-align: center;
+      transition: background-color 0.3s ease;
+    }
+
+    .site-footer:hover {
+      background-color: #8bc34a;
+      color: #e8f5e9;
+    }
+
+    /* ===== MODAL ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      animation: modalSlideIn 0.3s ease;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #2e3a2f;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #999;
+      transition: color 0.3s ease;
+    }
+
+    .close-btn:hover {
+      color: #333;
+    }
+
+    .modal-body {
+      margin-bottom: 20px;
+    }
+
+    .order-details {
+      margin-bottom: 15px;
+    }
+
+    .order-details p {
+      margin: 8px 0;
+      font-size: 15px;
+    }
+
+    .order-details strong {
+      color: #2e3a2f;
+      margin-right: 10px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ===== NOTIFICATION ===== */
+    .notification {
+      position: fixed;
+      top: 90px;
+      right: 20px;
+      padding: 15px 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      transform: translateX(150%);
+      transition: transform 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .notification.show {
+      transform: translateX(0);
+    }
+
+    .notification.success {
+      background: #4caf50;
+      color: white;
+    }
+
+    .notification.error {
+      background: #dc3545;
+      color: white;
+    }
+
+    .notification.info {
+      background: #17a2b8;
+      color: white;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 200px;
+      }
+      
+      .tab-contents {
+        padding: 10px;
+      }
+      
+      table {
+        font-size: 14px;
+      }
+      
+      th, td {
+        padding: 10px;
+      }
+      
+      .actions {
+        flex-direction: column;
+        gap: 5px;
+      }
+      
+      .site-footer {
+        padding: 14px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top-header">
+    <div class="logo-area">
+      <div class="logo-box" aria-hidden="true">
+        <img src="images/logo.png" alt="Sustainify Logo" class="logo-img">
+      </div>
+      <div class="brand">Sustainify</div>
+    </div>
+    <div class="header-title">Seller Center</div>
+    <div class="shop-name"><span class="shop-dot" aria-hidden="true"></span> Shop Name</div>
+  </header>
+
+  <div class="page">
+    <!-- sidebar -->
+    <aside class="sidebar" role="navigation" aria-label="Sidebar">
+      <h3>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+          <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+        </svg>
+        Shop
+      </h3>
+      <a href="basic-business.html">Shop Information</a>
+      <a href="security.html">Security</a>
+
+      <h3>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+          <path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+        </svg>
+        Products
+      </h3>
+
+      <a href="my_inventory.html">My Inventory</a>
+      <a href="add_new_product.html">Add New Product</a>
+
+      <h3>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+          <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+        </svg>
+        Orders
+      </h3>
+      <a href="my_order.html">My Orders</a>
+      <a href="fulfillment.html" class="active">Fulfillment</a>
+      <a href="return_refund_cancel.html">Return/Refund/Cancel</a>
+
+      <h3>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+          <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+        </svg>
+        Marketing
+      </h3>
+      <a href="vouchers.html">Vouchers</a>
+      <a href="wallet.html">My Income</a>
+
+      <h3>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
+        Data
+      </h3>
+      <a href="eco_tracker.html">My EcoTracker</a>
+
+      <h3>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="18" height="18">
+          <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+        </svg>
+        Customer Service
+      </h3>
+      <a href="review_management.html">Review Management</a>
+      <a href="chat_management.html">Chat Management</a>
+    </aside>
+
+    <!-- center -->
+    <main class="center-col" role="main">
+      <div class="frame-wrapper">
+        <div class="content-frame">
+          <div class="panel-label">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4A6F12" width="24" height="24">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+            Fulfillment
+          </div>
+
+          <div class="panel">
+            <div class="tabs" role="tablist" aria-label="Fulfillment tabs">
+              <div class="tab active" data-tab="prepare">To Prepare</div>
+              <div class="tab" data-tab="ship">To Ship</div>
+              <div class="tab" data-tab="send">To Send</div>
+              <div class="tab" data-tab="completed">Completed</div>
+            </div>
+
+            <div class="tab-contents">
+              <div class="table-container">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Customer Name</th>
+                      <th>Items</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="table-body">
+                    <!-- Table rows will be inserted here by JavaScript -->
+                  </tbody>
+                </table>
+              </div>
+            </div><!-- tab-contents -->
+          </div><!-- panel -->
+
+        </div><!-- content-frame -->
+      </div><!-- frame-wrapper -->
+    </main>
+
+  </div>
+
+  <footer class="site-footer">
+    © 2025 Sustainify. All Rights Reserved
+  </footer>
+
+  <!-- Order Details Modal -->
+  <div id="orderModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Order Details</h2>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="order-details">
+          <p><strong>Order ID:</strong> <span id="modalOrderId"></span></p>
+          <p><strong>Customer Name:</strong> <span id="modalCustomerName"></span></p>
+          <p><strong>Items:</strong> <span id="modalItems"></span></p>
+          <p><strong>Total:</strong> <span id="modalTotal"></span></p>
+          <p><strong>Status:</strong> <span id="modalStatus"></span></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn primary" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification -->
+  <div id="notification" class="notification">
+    <span id="notificationText"></span>
+  </div>
+
+  <script>
+    // Order data for different tabs
+    const orderData = {
+      prepare: [
+        {
+          id: '#0000',
+          customer: 'Juan Dela Cruz',
+          items: '00',
+          total: '₱000',
+          status: 'Pending',
+          statusClass: 'pending',
+          actions: [
+            { text: 'Send', class: 'primary', action: 'send' },
+            { text: 'Waiting', class: 'secondary', action: 'waiting' }
+          ]
+        },
+        {
+          id: '#0001',
+          customer: 'Maria Santos',
+          items: '02',
+          total: '₱500',
+          status: 'Pending',
+          statusClass: 'pending',
+          actions: [
+            { text: 'Send', class: 'primary', action: 'send' },
+            { text: 'Waiting', class: 'secondary', action: 'waiting' }
+          ]
+        }
+      ],
+      ship: [
+        {
+          id: '#0000',
+          customer: 'Juan Dela Cruz',
+          items: '00',
+          total: '₱000',
+          status: 'Packed',
+          statusClass: 'packed',
+          actions: [
+            { text: 'Ship', class: 'primary', action: 'ship' },
+            { text: 'Waiting', class: 'secondary', action: 'waiting' }
+          ]
+        },
+        {
+          id: '#0002',
+          customer: 'Jose Reyes',
+          items: '03',
+          total: '₱750',
+          status: 'Packed',
+          statusClass: 'packed',
+          actions: [
+            { text: 'Ship', class: 'primary', action: 'ship' },
+            { text: 'Waiting', class: 'secondary', action: 'waiting' }
+          ]
+        }
+      ],
+      send: [
+        {
+          id: '#0000',
+          customer: 'Juan Dela Cruz',
+          items: '00',
+          total: '₱000',
+          status: 'In Transit',
+          statusClass: 'transit',
+          actions: [
+            { text: 'Waiting for Confirmation', class: 'secondary', action: 'waiting-confirm' }
+          ]
+        },
+        {
+          id: '#0003',
+          customer: 'Ana Garcia',
+          items: '01',
+          total: '₱350',
+          status: 'In Transit',
+          statusClass: 'transit',
+          actions: [
+            { text: 'Waiting for Confirmation', class: 'secondary', action: 'waiting-confirm' }
+          ]
+        }
+      ],
+      completed: [
+        {
+          id: '#0000',
+          customer: 'Juan Dela Cruz',
+          items: '00',
+          total: '₱000',
+          status: 'Completed',
+          statusClass: 'completed',
+          actions: [
+            { text: 'See Review', class: 'primary', action: 'review' }
+          ]
+        },
+        {
+          id: '#0004',
+          customer: 'Carlos Mendoza',
+          status: 'Completed',
+          statusClass: 'completed',
+          items: '02',
+          total: '₱600',
+          actions: [
+            { text: 'See Review', class: 'primary', action: 'review' }
+          ]
+        }
+      ]
+    };
+
+    // Tab functionality
+    const tabs = document.querySelectorAll(".tab");
+    const tbody = document.getElementById("table-body");
+
+    // Function to render table rows
+    function renderTableRows(data) {
+      tbody.innerHTML = '';
+      
+      data.forEach(order => {
+        const row = document.createElement('tr');
+        
+        // Create actions HTML
+        let actionsHtml = '';
+        order.actions.forEach(action => {
+          actionsHtml += `<button class="action-btn ${action.class}" onclick="handleAction('${action.action}', '${order.id}')">${action.text}</button>`;
+        });
+        
+        row.innerHTML = `
+          <td>${order.id}</td>
+          <td><b>${order.customer}</b></td>
+          <td>${order.items}</td>
+          <td>${order.total}</td>
+          <td><span class="status ${order.statusClass}">${order.status}</span></td>
+          <td class="actions">${actionsHtml}</td>
+        `;
+        
+        tbody.appendChild(row);
+      });
+    }
+
+    // Initialize with "To Prepare" tab data
+    renderTableRows(orderData.prepare);
+
+    // Tab click event
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelector(".tab.active").classList.remove("active");
+        tab.classList.add("active");
+        
+        const tabName = tab.dataset.tab;
+        renderTableRows(orderData[tabName]);
+      });
+    });
+
+    // Handle action button clicks
+    function handleAction(action, orderId) {
+      let message = '';
+      
+      switch(action) {
+        case 'send':
+          message = `Order ${orderId} has been sent for packing.`;
+          break;
+        case 'waiting':
+          message = `Order ${orderId} has been put on waiting status.`;
+          break;
+        case 'ship':
+          message = `Order ${orderId} has been shipped.`;
+          break;
+        case 'waiting-confirm':
+          message = `Waiting for confirmation of delivery for order ${orderId}.`;
+          break;
+        case 'review':
+          // Open modal to show review
+          viewOrder(orderId);
+          return;
+      }
+      
+      showNotification(message, 'success');
+    }
+
+    // View order function
+    function viewOrder(orderId) {
+      // Find the order in all tabs
+      let order = null;
+      
+      for (const tab in orderData) {
+        const found = orderData[tab].find(o => o.id === orderId);
+        if (found) {
+          order = found;
+          break;
+        }
+      }
+      
+      if (order) {
+        // Populate modal with order details
+        document.getElementById('modalOrderId').textContent = order.id;
+        document.getElementById('modalCustomerName').textContent = order.customer;
+        document.getElementById('modalItems').textContent = order.items;
+        document.getElementById('modalTotal').textContent = order.total;
+        document.getElementById('modalStatus').textContent = order.status;
+        
+        // Show modal
+        document.getElementById('orderModal').style.display = 'flex';
+      }
+    }
+
+    // Close modal function
+    function closeModal() {
+      document.getElementById('orderModal').style.display = 'none';
+    }
+
+    // Show notification function
+    function showNotification(message, type) {
+      const notification = document.getElementById('notification');
+      const notificationText = document.getElementById('notificationText');
+      
+      // Set notification text and type
+      notificationText.textContent = message;
+      notification.className = 'notification ' + type;
+      
+      // Show notification
+      notification.classList.add('show');
+      
+      // Hide notification after 3 seconds
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 3000);
+    }
+
+    // Add hover effect to sidebar items
+    document.querySelectorAll('.sidebar a').forEach(item => {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modal = document.getElementById('orderModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>

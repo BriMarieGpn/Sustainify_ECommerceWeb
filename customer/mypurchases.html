@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sustainify - My Purchases</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=stylesheet" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    /* GLOBAL COLOR + FONT */
+    * {
+        color: #2e3a2f !important;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Roboto', Arial, sans-serif;
+    }
+
+    body {
+        background: #f0faf0;
+        overflow-x: hidden;
+    }
+
+    /* Animation keyframes */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    @keyframes slideDown {
+        from { 
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes slideUp {
+        from { 
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes slideInLeft {
+        from { 
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes slideInRight {
+        from { 
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    header {
+        background: #a5d6a7;
+        padding: 10px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        border-bottom: 1px solid #8bc34a;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        animation: slideDown 0.5s ease;
+    }
+
+    .header-row1 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header-row1 .start-follow {
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+    
+    .header-row1 .start-follow:hover {
+        color: #145214 !important;
+    }
+
+    .header-row1 .username-dawg {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        padding: 5px 10px;
+        border-radius: 20px;
+        transition: background-color 0.3s ease;
+    }
+    
+    .header-row1 .username-dawg:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .header-row2 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .logo-box {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #4caf50;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 4px 6px rgba(76, 175, 80, 0.4);
+    }
+    
+    .logo-box:hover {
+        transform: scale(1.1) rotate(10deg);
+        box-shadow: 0 6px 10px rgba(76, 175, 80, 0.7);
+    }
+
+    .logo-box img {
+        width: 80%;
+        height: 80%;
+        object-fit: contain;
+    }
+
+    .header-title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-left: 10px;
+        font-family: 'Montserrat', sans-serif;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+    
+    .header-title:hover {
+        color: #145214 !important;
+    }
+
+    .searchbar {
+        flex: 1;
+        display: flex;
+        margin-left: 20px;
+        margin-right: 20px;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+    }
+    
+    .searchbar:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .searchbar input {
+        flex: 1;
+        padding: 12px 15px;
+        border: none;
+        background: white;
+        font-size: 14px;
+        outline: none;
+    }
+
+    .searchbar button {
+        padding: 12px 20px;
+        border: none;
+        background: #4caf50;
+        cursor: pointer;
+        color: white;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+    
+    .searchbar button:hover {
+        background: #388e3c;
+    }
+
+    /* Cart icon styling */
+    .cart-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    .cart-container:hover {
+        transform: scale(1.1);
+    }
+    
+    .cart-icon {
+        font-size: 24px;
+        background: #4caf50;
+        color: white !important;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 6px rgba(76, 175, 80, 0.4);
+        transition: box-shadow 0.3s ease;
+    }
+    
+    .cart-container:hover .cart-icon {
+        box-shadow: 0 6px 10px rgba(76, 175, 80, 0.7);
+    }
+
+    /* ========== MAIN LAYOUT ========== */
+    .main-content {
+        display: flex;
+        padding: 20px;
+        gap: 20px;
+        animation: fadeIn 0.7s ease;
+    }
+
+    /* SIDEBAR */
+    aside {
+        width: 250px;
+        background: white;
+        border: 1px solid #e6f2e6;
+        border-radius: 15px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        animation: slideInLeft 0.7s ease;
+    }
+
+    .profile-header {
+        text-align: center;
+        border-bottom: 1px solid #e6f2e6;
+        padding-bottom: 15px;
+        position: relative;
+    }
+
+    .profile-pic {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background-position: center;
+        background-size: cover;
+        background-color: #e6f2e6;
+        margin: 0 auto 15px;
+        border: 3px solid #4caf50;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .profile-pic:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+    }
+    
+    .profile-pic::after {
+        content: '📷';
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        background: #4caf50;
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .profile-pic:hover::after {
+        opacity: 1;
+    }
+
+    .profile-header p:last-child {
+        font-size: 14px;
+        color: #4caf50;
+        cursor: pointer;
+        font-weight: 500;
+        transition: color 0.3s ease;
+        padding: 8px 15px;
+        border-radius: 20px;
+        background: #e8f5e9;
+        display: inline-block;
+    }
+    
+    .profile-header p:last-child:hover {
+        background: #c8e6c9;
+        color: #388e3c !important;
+    }
+
+    .sidebar-menu {
+        flex: 1;
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar-menu > div {
+        margin-bottom: 10px;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+    
+    .sidebar-menu > div:hover {
+        transform: translateX(5px);
+    }
+
+    .sidebar-menu p {
+        padding: 12px 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        font-weight: 500;
+    }
+    
+    .sidebar-menu p::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 3px;
+        background: #4caf50;
+        transform: scaleY(0);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar-menu p:hover {
+        background: #e8f5e9;
+        color: #388e3c !important;
+        padding-left: 20px;
+    }
+    
+    .sidebar-menu p:hover::before {
+        transform: scaleY(1);
+    }
+
+    .sidebar-menu p.bold {
+        font-weight: 600;
+        color: #2e3a2f;
+    }
+
+    .sidebar-menu p.active-update {
+        background: #e8f5e9;
+        color: #388e3c !important;
+        font-weight: 600;
+        padding-left: 20px;
+    }
+    
+    .sidebar-menu p.active-update::before {
+        transform: scaleY(1);
+    }
+
+    .dropdown .submenu {
+        display: none;
+        padding-left: 20px;
+        background: #f1f8e9;
+        border-radius: 0 0 10px 10px;
+        animation: slideDown 0.3s ease;
+    }
+
+    .dropdown:hover .submenu {
+        display: block;
+    }
+
+    .submenu p {
+        padding: 10px 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        font-size: 14px;
+    }
+    
+    .submenu p::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 3px;
+        background: #4caf50;
+        transform: scaleY(0);
+        transition: transform 0.3s ease;
+    }
+
+    .submenu p:hover {
+        background: #e8f5e9;
+        color: #388e3c !important;
+        padding-left: 25px;
+    }
+    
+    .submenu p:hover::before {
+        transform: scaleY(1);
+    }
+    
+    .submenu p.active-update {
+        background: #e8f5e9;
+        color: #388e3c !important;
+        font-weight: 600;
+        padding-left: 25px;
+    }
+    
+    .submenu p.active-update::before {
+        transform: scaleY(1);
+    }
+
+    /* ========== MAIN CONTENT PANEL ========== */
+    main {
+        flex: 1;
+        background: white;
+        border: 1px solid #e6f2e6;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        animation: slideInRight 0.7s ease;
+    }
+
+    /* Page Title */
+    main h2 {
+        font-size: 24px;
+        margin-bottom: 25px;
+        font-family: 'Montserrat', sans-serif;
+        position: relative;
+        padding-bottom: 10px;
+    }
+    
+    main h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: #4caf50;
+        border-radius: 3px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.5s ease;
+    }
+    
+    main:hover h2::after {
+        transform: scaleX(1);
+    }
+
+    /* Order Tabs */
+    .order-tabs {
+        display: flex;
+        background: #f1f8e9;
+        border-radius: 10px;
+        padding: 5px;
+        margin-bottom: 25px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .order-tabs button {
+        flex: 1;
+        background: none;
+        border: none;
+        padding: 12px 15px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: 'Montserrat', sans-serif;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    
+    .order-tabs button::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 3px;
+        background: #4caf50;
+        border-radius: 3px;
+        transform: translateX(-50%);
+        transition: width 0.3s ease;
+    }
+
+    .order-tabs button.active {
+        background: white;
+        color: #388e3c !important;
+        font-weight: 600;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    
+    .order-tabs button.active::after {
+        width: 70%;
+    }
+    
+    .order-tabs button:hover:not(.active) {
+        background: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Order Card */
+    .order-card {
+        background: #f9f9f9;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        border: 1px solid #e6f2e6;
+        position: relative;
+        overflow: hidden;
+        animation: slideUp 0.5s ease;
+        transition: all 0.3s ease;
+    }
+    
+    .order-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, #4caf50, #388e3c);
+    }
+    
+    .order-card:hover {
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transform: translateY(-3px);
+    }
+
+    .order-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #e6f2e6;
+    }
+    
+    .order-header p {
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 16px;
+    }
+    
+    .order-header span {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+    
+    .status-orange {
+        background: #fff3e0;
+        color: #e65100 !important;
+    }
+    
+    .status-blue {
+        background: #e3f2fd;
+        color: #0277bd !important;
+    }
+    
+    .status-green {
+        background: #e8f5e9;
+        color: #2e7d32 !important;
+    }
+    
+    .status-red {
+        background: #ffebee;
+        color: #c62828 !important;
+    }
+    
+    .status-gray {
+        background: #f5f5f5;
+        color: #616161 !important;
+    }
+
+    .order-body {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+        margin-bottom: 15px;
+    }
+    
+    .product-image {
+        width: 120px;
+        height: 120px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #e6f2e6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        transition: transform 0.3s ease;
+    }
+    
+    .product-image:hover {
+        transform: scale(1.05);
+    }
+    
+    .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .product-image i {
+        font-size: 40px;
+        color: #4caf50;
+    }
+    
+    .product-details {
+        flex: 1;
+    }
+    
+    .product-details p {
+        margin-bottom: 5px;
+    }
+    
+    .product-details p:first-child {
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 16px;
+    }
+    
+    .product-price {
+        text-align: right;
+        min-width: 100px;
+    }
+    
+    .product-price p {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+    
+    .product-price h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #4caf50;
+    }
+    
+    .order-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding-top: 15px;
+        border-top: 1px solid #e6f2e6;
+    }
+    
+    .order-btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: 500;
+        font-family: 'Montserrat', sans-serif;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .order-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+    
+    .order-btn:active {
+        transform: translateY(1px);
+    }
+    
+    .btn-gray {
+        background: #e0e0e0;
+        color: #333 !important;
+    }
+    
+    .btn-gray:hover {
+        background: #bdbdbd;
+    }
+    
+    .btn-orange {
+        background: #ff9800;
+        color: white !important;
+    }
+    
+    .btn-orange:hover {
+        background: #f57c00;
+    }
+    
+    .btn-green {
+        background: #4caf50;
+        color: white !important;
+    }
+    
+    .btn-green:hover {
+        background: #388e3c;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #666;
+    }
+    
+    .empty-state i {
+        font-size: 48px;
+        margin-bottom: 15px;
+        color: #4caf50;
+        opacity: 0.5;
+    }
+    
+    .empty-state p {
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+        background: #a5d6a7;
+        padding: 40px 40px 20px 40px;
+        margin-top: 40px;
+        border-top: none;
+        color: #2e3a2f;
+        font-size: 14px;
+        font-weight: 400;
+        font-family: 'Roboto', Arial, sans-serif;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 10px;
+        align-items: flex-start;
+        box-shadow: 0 -3px 6px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.3s ease;
+    }
+    
+    footer:hover {
+        background-color: #8bc34a;
+    }
+
+    footer > div.footer-section {
+        width: 23%;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    footer > div.footer-section.follow-us {
+        margin-left: auto;
+    }
+
+    footer h3 {
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    footer ul {
+        list-style-type: none;
+        padding-left: 0;
+        margin: 0;
+    }
+
+    footer ul li {
+        margin: 5px 0;
+        font-weight: 400;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    
+    footer ul li:hover {
+        transform: translateX(5px);
+        color: #145214 !important;
+    }
+
+    .payment-logos {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        grid-template-rows: repeat(3, auto);
+        gap: 8px 40px;
+        justify-content: start;
+        align-items: center;
+    }
+
+    .payment-logos img {
+        height: 115px;
+        width: auto;
+        object-fit: contain;
+        cursor: pointer;
+        filter: none;
+        transition: transform 0.3s ease;
+    }
+    
+    .payment-logos img:hover {
+        transform: scale(1.1);
+    }
+
+    .footer-separator {
+        border-top: 1px solid #2e3a2f;
+        margin: 15px 0 10px 0;
+        width: 100%;
+        opacity: 0.6;
+    }
+
+    footer p.copyright {
+        text-align: left;
+        font-size: 13px;
+        margin: 0;
+        color: #2e3a2f;
+        opacity: 0.8;
+        font-weight: 400;
+        width: 100%;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .main-content {
+            flex-direction: column;
+        }
+        
+        aside {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-menu {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .sidebar-menu > div {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .dropdown .submenu {
+            position: absolute;
+            z-index: 10;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            min-width: 200px;
+        }
+        
+        .order-tabs {
+            flex-wrap: wrap;
+        }
+        
+        .order-tabs button {
+            flex: 1 0 33.33%;
+            margin-bottom: 5px;
+        }
+        
+        .order-body {
+            flex-direction: column;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+        }
+        
+        .product-price {
+            text-align: left;
+            margin-top: 10px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-row1">
+        <div class="start-follow">Start Selling | Follow us on</div>
+        <div class="username-dawg">
+            <div role="img" onclick="window.location.href='profile.html?tab=Profile'">👤</div>
+            <p id="headerUsername">Buyer</p>
+        </div>
+    </div>
+
+    <div class="header-row2">
+        <div style="display:flex;align-items:center;">
+            <div class="logo-box" onclick="window.location.href='customer/Homepage.html'">
+                <img src="logoW.png" alt="Sustainify Logo">
+            </div>
+            <div class="header-title" onclick="window.location.href='customer/Homepage.html'">Sustainify</div>
+        </div>
+        <div class="searchbar">
+            <input type="text" id="searchBox" placeholder="Search...">
+            <button onclick="search()">Search</button>
+        </div>
+
+        <div class="cart-container" onclick="window.location.href='cart.html'">
+            <div class="cart-icon">🛒</div>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+    <aside>
+        <div class="profile-header">
+            <div id="sidebarProfilePic" class="profile-pic" style="background-image:url('uploads/profile/default.png');"></div>
+            <p id="sidebarUsername">Buyer</p>
+            <p id="editProfileBtn" onclick="window.location.href='profile.html?tab=Profile'">Edit Profile</p>
+        </div>
+        <div class="sidebar-menu">
+            <div class="dropdown">
+                <p onclick="window.location.href='profile.html?tab=Profile'">My Account</p>
+                <div class="submenu">
+                    <p onclick="window.location.href='profile.html?tab=Profile'">Profile</p>
+                    <p onclick="window.location.href='bankandcards.html?tab=Banks & Cards'">Bank & Cards</p>
+                    <p onclick="window.location.href='Addresses.html?tab=Addresses'">Addresses</p>
+                    <p onclick="window.location.href='security.html?tab=Security'">Security</p>
+                </div>
+            </div>
+            <div class="dropdown">
+                <p data-side="updates" class="active-update" onclick="window.location.href='mypurchases.html'; switchTabFromOutside('pay');">My Purchases</p>
+                <div class="submenu">
+                    <p data-side="pay" class="active-update">To Pay</p>
+                    <p data-side="ship">To Ship</p>
+                    <p data-side="receive">To Receive</p>
+                    <p data-side="completed">Completed</p>
+                    <p data-side="cancelled">Cancelled</p>
+                    <p data-side="return">Return/Refund</p>
+                </div>
+            </div>
+            <div class="dropdown">
+                <p onclick="window.location.href='sustainify updates.html?tab=return'">Notifications</p>
+                <div class="submenu">
+                    <p onclick="window.location.href='ecowallet.html'" style="cursor:pointer;">Eco Wallet</p>
+                    <p onclick="window.location.href='sustainify updates.html?tab=return'">Sustainify Updates</p>
+                </div>
+                <p onclick="window.location.href='eco voucher.html'" style="cursor:pointer;">My Eco Vouchers</p>
+                <p onclick="window.location.href='Eco Purchases.html?tab=return'">My Eco Purchases</p>
+            </div>
+        </div>
+    </aside>
+    <main>
+        <h2>My Purchases</h2>
+        
+        <div class="order-tabs">
+            <button class="active" data-tab="pay" onclick="switchTab('pay')">To Pay</button>
+            <button data-tab="ship" onclick="switchTab('ship')">To Ship</button>
+            <button data-tab="receive" onclick="switchTab('receive')">To Receive</button>
+            <button data-tab="completed" onclick="switchTab('completed')">Completed</button>
+            <button data-tab="cancelled" onclick="switchTab('cancelled')">Cancelled</button>
+            <button data-tab="return" onclick="switchTab('return')">Return/Refund</button>
+        </div>
+
+        
+        <section id="pay" class="tab-page" style="display:block;">
+            <div class="order-card">
+                <div class="order-header">
+                    <p>ShopSellerName</p>
+                    <span class="status-orange">TO PAY</span>
+                </div>
+                <div class="order-body">
+                    <div class="product-image">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="product-details">
+                        <p>Eco Bag</p>
+                        <p>Organic Cotton – Beige</p>
+                        <p>Qty: 1</p>
+                    </div>
+                    <div class="product-price">
+                        <p>Total:</p>
+                        <h3>₱999</h3>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <button class="order-btn btn-gray">Cancel Order</button>
+                    <button class="order-btn btn-orange">Proceed to Pay</button>
+                </div>
+            </div>
+        </section>
+
+      
+        <section id="ship" class="tab-page" style="display:none;">
+            <div class="order-card">
+                <div class="order-header">
+                    <p>ShopSellerName</p>
+                    <span class="status-blue">TO SHIP</span>
+                </div>
+                <div class="order-body">
+                    <div class="product-image">
+                        <i class="fas fa-wine-bottle"></i>
+                    </div>
+                    <div class="product-details">
+                        <p>Eco Bottle</p>
+                        <p>Reusable – Blue</p>
+                        <p>Qty: 2</p>
+                    </div>
+                    <div class="product-price">
+                        <p>Total:</p>
+                        <h3>₱499</h3>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <button class="order-btn btn-gray" onclick="contactSeller('ShopSellerName')">Contact Seller</button>
+                </div>
+            </div>
+        </section>
+
+       
+        <section id="receive" class="tab-page" style="display:none;">
+            <div class="order-card">
+                <div class="order-header">
+                    <p>ShopSellerName</p>
+                    <span class="status-green">TO RECEIVE</span>
+                </div>
+                <div class="order-body">
+                    <div class="product-image">
+                        <i class="fas fa-mug-hot"></i>
+                    </div>
+                    <div class="product-details">
+                        <p>Eco Cup</p>
+                        <p>Reusable – Green</p>
+                        <p>Qty: 1</p>
+                    </div>
+                    <div class="product-price">
+                        <p>Total:</p>
+                        <h3>₱299</h3>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <button class="order-btn btn-gray">Request for Return/Refund</button>
+                    <button class="order-btn btn-green">Order Received</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="completed" class="tab-page" style="display:none;">
+            <div class="order-card">
+                <div class="order-header">
+                    <p>ShopSellerName</p>
+                    <span class="status-green">COMPLETED</span>
+                </div>
+                <div class="order-body">
+                    <div class="product-image">
+                        <i class="fas fa-blender"></i>
+                    </div>
+                    <div class="product-details">
+                        <p>Reusable Straw Set</p>
+                        <p>Bamboo – 5 pcs</p>
+                        <p>Qty: 2</p>
+                    </div>
+                    <div class="product-price">
+                        <p>Total:</p>
+                        <h3>₱350</h3>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <button class="order-btn btn-gray" onclick="rateProduct(1)">Rate</button>
+                    <button class="order-btn btn-green">Buy Again</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="cancelled" class="tab-page" style="display:none;">
+            <div class="order-card">
+                <div class="order-header">
+                    <p>ShopSellerName</p>
+                    <span class="status-red">CANCELLED</span>
+                </div>
+                <div class="order-body">
+                    <div class="product-image">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="product-details">
+                        <p>Eco Bag Large</p>
+                        <p>Black – Large</p>
+                        <p>Qty: 1</p>
+                    </div>
+                    <div class="product-price">
+                        <p>Total:</p>
+                        <h3>₱499</h3>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <button class="order-btn btn-gray">Buy Again</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="return" class="tab-page" style="display:none;">
+            <div class="order-card">
+                <div class="order-header">
+                    <p>ShopSellerName</p>
+                    <span class="status-orange">RETURN/REFUND</span>
+                </div>
+                <div class="order-body">
+                    <div class="product-image">
+                        <i class="fas fa-mug-hot"></i>
+                    </div>
+                    <div class="product-details">
+                        <p>Reusable Cup</p>
+                        <p>Green – 350ml</p>
+                        <p>Qty: 1</p>
+                    </div>
+                    <div class="product-price">
+                        <p>Total:</p>
+                        <h3>₱250</h3>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <button class="order-btn btn-gray">Cancel Refund</button>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-section">
+        <h3>Customer Service</h3>
+        <ul>
+            <li>Addresses</li>
+            <li>Payment Methods</li>
+            <li>Sustainify Coins</li>
+            <li>Return & Refund</li>
+        </ul>
+    </div>
+
+    <div class="footer-section">
+        <h3>About Sustainify</h3>
+        <ul>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="policies.html">Policies</a></li>
+            <li>Flash Deals</li>
+            <li><a href="contactus.html">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <div>
+        <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PAYMENT</strong>
+        <div class="payment-logos" aria-label="Payment methods">
+            <a href="#" aria-label="GCash"><img src="logo2.webp" alt="GCash" style="width: 200px; height: 100px;"/></a>
+        </div>
+    </div>
+
+    <div class="footer-section follow-us">
+        <h3>Follow Us</h3>
+        <ul>
+            <li>Facebook</li>
+            <li>Instagram</li>
+        </ul>
+    </div>
+
+    <div class="footer-separator"></div>
+
+    <p class="copyright">© 2025 Sustainify. All Rights Reserved</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const headerUsername = document.getElementById('headerUsername');
+    const sidebarUsername = document.getElementById('sidebarUsername');
+    const sidebarProfilePic = document.getElementById('sidebarProfilePic');
+    
+    // Load user profile data
+    fetch('get_profile.php', {credentials:'include'})
+        .then(res => res.json())
+        .then(data => {
+            if(!data.username) return;
+
+            headerUsername.textContent = data.username || 'Buyer';
+            sidebarUsername.textContent = data.username || 'Buyer';
+
+            const picUrl = data.profile_pic || 'uploads/profile/default.png';
+            sidebarProfilePic.style.backgroundImage = `url('${picUrl}')`;
+        })
+        .catch(e => console.error('Failed loading profile', e));
+    
+    // Load orders for each tab
+    loadOrders('pay');
+});
+
+function loadOrders(tab) {
+    // In a real application, you would fetch orders from the server
+    // For now, we'll just show the existing HTML
+    
+    // Add animation to order cards
+    const orderCards = document.querySelectorAll(`#${tab} .order-card`);
+    orderCards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+    });
+}
+
+function switchTabFromOutside(tab) {
+    // Load tab when coming from another page
+    localStorage.setItem("forceTab", tab);
+}
+
+window.onload = () => {
+    let tab = localStorage.getItem("forceTab");
+    if(tab){
+        switchTab(tab); // already exists
+        localStorage.removeItem("forceTab"); 
+    }
+    
+    const params = new URLSearchParams(window.location.search);
+    const urlTab = params.get("tab");
+    
+    if(urlTab){
+        switchTab(urlTab);
+    }
+    
+    // Load orders for the initial tab
+    loadOrders(document.querySelector('.order-tabs button.active').getAttribute('data-tab'));
+}
+
+function switchTab(tab){
+    // Hide all tab pages
+    document.querySelectorAll(".tab-page").forEach(t => t.style.display = "none");
+    document.getElementById(tab).style.display = "block";
+
+    // Remove active from top buttons
+    document.querySelectorAll(".order-tabs button").forEach(b => b.classList.remove("active"));
+    document.querySelector(`[data-tab="${tab}"]`).classList.add("active");
+
+    // Remove bold on sidebar submenu
+    document.querySelectorAll(".submenu p").forEach(p => p.classList.remove("active-update"));
+
+    // Add bold to the correct submenu item
+    let sideTarget = document.querySelector(`.submenu p[data-side="${tab}"]`);
+    if(sideTarget) sideTarget.classList.add("active-update");
+    
+    // Load orders for this tab
+    loadOrders(tab);
+}
+
+function rateProduct(productId) {
+    // Redirect to the rate page with the product ID
+    window.location.href = `rate.html?id=${productId}`;
+}
+
+function contactSeller(sellerName) {
+    // Redirect to the chat management page with the seller name
+    window.location.href = `chatseller.html?seller=${encodeURIComponent(sellerName)}`;
+}
+
+function search(){
+    let q = document.getElementById("searchBox").value.toLowerCase();
+    if(q.includes("pay")) return switchTab("pay");
+    if(q.includes("ship")) return switchTab("ship");
+    if(q.includes("receive")) return switchTab("receive");
+    if(q.includes("completed")) return switchTab("completed");
+    if(q.includes("cancelled")) return switchTab("cancelled");
+    if(q.includes("return")) return switchTab("return");
+    
+    // Create a better notification instead of alert
+    const notification = document.createElement('div');
+    notification.style.position = 'fixed';
+    notification.style.top = '20px';
+    notification.style.right = '20px';
+    notification.style.backgroundColor = '#ffebee';
+    notification.style.color = '#c62828';
+    notification.style.padding = '15px 20px';
+    notification.style.borderRadius = '8px';
+    notification.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+    notification.style.zIndex = '1000';
+    notification.style.fontWeight = '500';
+    notification.style.animation = 'slideInRight 0.3s ease';
+    notification.textContent = 'No matching result found.';
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOutRight 0.3s ease';
+        setTimeout(() => {
+            document.body.removeChild(notification);
+        }, 300);
+    }, 3000);
+}
+
+// Sidebar submenu click → switch tabs
+document.querySelectorAll(".submenu p").forEach(p => {
+    p.addEventListener("click", () => {
+        const tab = p.getAttribute("data-side");
+        if(tab) switchTab(tab);
+    });
+});
+
+// Add slide out animation
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideOutRight {
+        from { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+        to { 
+            opacity: 0;
+            transform: translateX(30px);
+        }
+    }
+`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>

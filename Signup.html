@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sustainify - Sign Up</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* --- YOUR CSS (cleaned & formatted) --- */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+}
+header {
+    background: #ddd;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.title b {
+    font-weight: bold;
+}
+.container {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+.left {
+    text-align: center;
+    margin-right: 40px;
+}
+.img-box {
+    width: 280px;
+    height: 280px;
+    background: #cfcfcf;
+    border: 1px solid #aaa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.right {
+    width: 320px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 0 6px rgba(0,0,0,0.1);
+}
+.steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.steps div {
+    width: 32%;
+    background: #e6e6e6;
+    padding: 6px;
+    text-align: center;
+    border-radius: 5px;
+}
+.active {
+    background: #bdbdbd;
+    font-weight: bold;
+}
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    background: #bcbcbc;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover {
+    background: black;
+    color: white;
+}
+.hidden {
+    display: none;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <div class="title"><b>Sustainify</b> SIGN UP</div>
+</header>
+
+<div class="container">
+    <div class="left">
+        <div class="img-box">Image</div>
+    </div>
+
+    <div class="right">
+
+        <div class="steps">
+            <div id="step1tab" class="active">1. Basic</div>
+            <div id="step2tab">2. Contact</div>
+            <div id="step3tab">3. Confirm</div>
+        </div>
+
+        <form id="signupForm" action="signup.php" method="POST">
+
+            <!-- STEP 1 BASIC -->
+            <div id="step1">
+                <h3>Basic Information</h3>
+                <input type="text" name="firstname" placeholder="First Name" required>
+                <input type="text" name="lastname" placeholder="Last Name" required>
+
+                <select name="gender" required>
+                    <option value="">Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+
+                <input type="date" name="birthdate" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+
+                <input type="password" name="password" placeholder="Password" required>
+                <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+                <button type="button" onclick="nextStep(2)">Next →</button>
+            </div>
+
+            <!-- STEP 2 CONTACT -->
+            <div id="step2" class="hidden">
+                <h3>Contact Information</h3>
+
+                <input type="text" name="cellphone" placeholder="Cellphone Number" required>
+                <input type="text" name="address" placeholder="House No. / City" required>
+                <input type="text" name="street" placeholder="Street" required>
+                <input type="text" name="barangay" placeholder="Barangay" required>
+                <input type="text" name="zipcode" placeholder="ZIP Code" required>
+
+                <button type="button" onclick="nextStep(1)">← Back</button>
+                <button type="button" onclick="nextStep(3)">Next →</button>
+            </div>
+
+            <!-- STEP 3 CONFIRM -->
+            <div id="step3" class="hidden">
+                <h3>Confirm Your Details</h3>
+
+                <div id="confirmData"></div>
+
+                <button type="button" onclick="nextStep(2)">← Back</button>
+                <button type="submit">Create Account</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+// HANDLE STEPS
+function nextStep(step) {
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("step3").classList.add("hidden");
+
+    document.getElementById("step" + step).classList.remove("hidden");
+
+    document.getElementById("step1tab").classList.remove("active");
+    document.getElementById("step2tab").classList.remove("active");
+    document.getElementById("step3tab").classList.remove("active");
+
+    document.getElementById("step" + step + "tab").classList.add("active");
+
+    if(step === 3) fillConfirm();
+}
+
+// Fill confirmation data
+function fillConfirm() {
+    const form = document.getElementById("signupForm");
+    const data = `
+        <p><b>Name:</b> ${form.firstname.value} ${form.lastname.value}</p>
+        <p><b>Gender:</b> ${form.gender.value}</p>
+        <p><b>Birthdate:</b> ${form.birthdate.value}</p>
+        <p><b>Email:</b> ${form.email.value}</p>
+
+        <p><b>Cellphone:</b> ${form.cellphone.value}</p>
+        <p><b>Address:</b> ${form.address.value}</p>
+        <p><b>Street:</b> ${form.street.value}</p>
+        <p><b>Barangay:</b> ${form.barangay.value}</p>
+        <p><b>ZIP Code:</b> ${form.zipcode.value}</p>
+    `;
+    document.getElementById("confirmData").innerHTML = data;
+}
+</script>
+
+</body>
+</html>
